@@ -222,6 +222,7 @@ h3{margin:0 0 10px;font-size:17px}
   <h3 data-i="logH">Журнал вечера</h3>
   <ul class="log" id="log"></ul>
   <div class="end"><span class="mut" id="logEmpty"></span><button class="btn blue" id="finish" data-i="finish">Закончить вечер и сделать отчёт</button></div>
+  <button class="btn ghost" id="delCur" data-i="delCur" style="margin-top:10px">Удалить пьянку</button>
 </div>
 <a class="jar" href="https://send.monobank.ua/jar/9yfL5f2vm4" target="_blank" rel="noopener"><span>🍺</span><span><b data-i="jarB">Скинуться на опохмел</b><small data-i="jarS">Банка monobank — любая сумма</small></span></a>
 </section>
@@ -286,7 +287,8 @@ h3{margin:0 0 10px;font-size:17px}
 #rep .r{text-align:right}
 #rep .box{display:inline-block;border:2px solid #d7262e;border-radius:10px;padding:8px 14px;margin:6px 8px 0 0}
 </style>
-<div class="modal" id="dlg" hidden><div class="card" id="dbody"></div></div>
+<div class="modal" id="hed" hidden><div class="card" id="hbody"></div></div>
+<div class="modal" id="dlg" hidden style="z-index:7"><div class="card" id="dbody"></div></div>
 <div class="modal" id="modal" hidden><div class="card" id="mbody"></div></div>
 <div id="rep"></div>
 
@@ -297,7 +299,7 @@ h3{margin:0 0 10px;font-size:17px}
 <script>
 {
 const L={
-ru:{loc:'ru-RU',delQ:'Вы действительно хотите удалить подход?',delQs:'Вы действительно хотите удалить закусь?',yes:'Да, удалить',no:'Нет',edit:'Редактировать подход',editS:'Редактировать закусь',time:'Время',save:'Сохранить',cancel:'Отмена',drinkL:'Напиток',mlL:'Объём, мл',abvL2:'Крепость, %',snackL:'Закусь',total:'Вечер идёт',up:'Выше',down:'Ниже',restIn:'или впиши минуты (до 180)',vB:'▶ Видеоинструкция',vS:'Как пользоваться — за 1 минуту (на украинском)',disc:'⚠ Дисклеймер: приложение носит шуточный характер. Нормы, приведённые в нём, — лишь среднестатистические параметры ВОЗ. Любая доза алкоголя вредит вашему здоровью.',
+ru:{loc:'ru-RU',hDel:'🗑 Удалить пьянку',delEvQ:'Вы действительно хотите удалить эту пьянку?',delEvNote:'Удалить пьянку можно только в день пьянки. Это действие не отменить.',hEdH:'Пьянка за ',onlyToday:'Прошлый день: подходы можно редактировать и переставлять, а удалять — только в день пьянки.',delCur:'🗑 Удалить пьянку',delQ:'Вы действительно хотите удалить подход?',delQs:'Вы действительно хотите удалить закусь?',yes:'Да, удалить',no:'Нет',edit:'Редактировать подход',editS:'Редактировать закусь',time:'Время',save:'Сохранить',cancel:'Отмена',drinkL:'Напиток',mlL:'Объём, мл',abvL2:'Крепость, %',snackL:'Закусь',total:'Вечер идёт',up:'Выше',down:'Ниже',restIn:'или впиши минуты (до 180)',vB:'▶ Видеоинструкция',vS:'Как пользоваться — за 1 минуту (на украинском)',disc:'⚠ Дисклеймер: приложение носит шуточный характер. Нормы, приведённые в нём, — лишь среднестатистические параметры ВОЗ. Любая доза алкоголя вредит вашему здоровью.',
  gateH:'⚠ Внимание!',gateP:'По данным ВОЗ, безопасной дозы алкоголя не существует. Приложение только для взрослых (18+) и не заменяет врача. Не садись за руль выпившим.',gateOk:'Мне есть 18, понятно',
  dang:'ОПАСНАЯ ДОЗА!!!',dangSub:l=>'Превышен порог ВОЗ — '+l+' г чистого спирта за раз',
  cons:['резко растёт риск травм, падений, ДТП и драк','риск острого алкогольного отравления','нагрузка на сердце: аритмия, скачки давления','провалы в памяти, рискованные поступки'],
@@ -344,7 +346,7 @@ jarB:'Скинуться на опохмел',jarS:'Банка monobank — за
  ['Всё сразу и по максимуму: голова, тряска, частая рвота, сильная слабость.','не опохмеляться. Если несколько часов не получается удержать воду — врач или 103.'],
  ['Отходняк затянулся на два дня и больше: бессонница, тревога, давление скачет.','это уже не шутки — к врачу, сам не вытянешь.'],
  ['Трясёт, страшно без причины, не спится, может что-то мерещиться.','опасно для жизни — сразу звонить 103.']]},
-uk:{loc:'uk-UA',delQ:'Ви дійсно хочете видалити підхід?',delQs:'Ви дійсно хочете видалити закусь?',yes:'Так, видалити',no:'Ні',edit:'Редагувати підхід',editS:'Редагувати закусь',time:'Час',save:'Зберегти',cancel:'Скасувати',drinkL:'Напій',mlL:'Об’єм, мл',abvL2:'Міцність, %',snackL:'Закусь',total:'Вечір триває',up:'Вище',down:'Нижче',restIn:'або впиши хвилини (до 180)',vB:'▶ Відеоінструкція',vS:'Як користуватися — за 1 хвилину',disc:'⚠ Дисклеймер: застосунок має жартівливий характер. Норми, наведені в ньому, — лише середньостатистичні параметри ВООЗ. Будь-яка доза алкоголю шкодить вашому здоров’ю.',
+uk:{loc:'uk-UA',hDel:'🗑 Видалити пиятику',delEvQ:'Ви дійсно хочете видалити цю пиятику?',delEvNote:'Видалити пиятику можна лише в день пиятики. Цю дію не скасувати.',hEdH:'Пиятика за ',onlyToday:'Минулий день: підходи можна редагувати й переставляти, а видаляти — лише в день пиятики.',delCur:'🗑 Видалити пиятику',delQ:'Ви дійсно хочете видалити підхід?',delQs:'Ви дійсно хочете видалити закусь?',yes:'Так, видалити',no:'Ні',edit:'Редагувати підхід',editS:'Редагувати закусь',time:'Час',save:'Зберегти',cancel:'Скасувати',drinkL:'Напій',mlL:'Об’єм, мл',abvL2:'Міцність, %',snackL:'Закусь',total:'Вечір триває',up:'Вище',down:'Нижче',restIn:'або впиши хвилини (до 180)',vB:'▶ Відеоінструкція',vS:'Як користуватися — за 1 хвилину',disc:'⚠ Дисклеймер: застосунок має жартівливий характер. Норми, наведені в ньому, — лише середньостатистичні параметри ВООЗ. Будь-яка доза алкоголю шкодить вашому здоров’ю.',
  gateH:'⚠ Увага!',gateP:'За даними ВООЗ, безпечної дози алкоголю не існує. Застосунок лише для дорослих (18+) і не замінює лікаря. Не сідай за кермо напідпитку.',gateOk:'Мені є 18, зрозуміло',
  dang:'НЕБЕЗПЕЧНА ДОЗА!!!',dangSub:l=>'Перевищено поріг ВООЗ — '+l+' г чистого спирту за раз',
  cons:['різко зростає ризик травм, падінь, ДТП і бійок','ризик гострого алкогольного отруєння','навантаження на серце: аритмія, стрибки тиску','провали в пам’яті, ризиковані вчинки'],
@@ -484,6 +486,12 @@ function applyLang(){
  render();tick();
 }
 
+const itemsOf=sid=>sid?(S.hist.find(x=>x.id===sid)||{items:[]}).items:(S.cur?S.cur.items:[]);
+const isToday=ts=>dkey(ts)===dkey(Date.now());
+function logRows(items,sid,canDel){return items.map((it,i)=>'<li><span class="t">'+tm(it.ts)+'</span>'+(it.k==='snack'?'<span class="snack">'+T.snack+esc(itName(it))+'</span><span></span>':'<span><b>'+esc(itName(it))+'</b> <span class="mut">'+pct(it.abv)+'%</span></span><span class="n">'+it.ml+' мл</span>')+'<span class="acts"><button class="x" data-sid="'+sid+'" data-ed="'+i+'" aria-label="'+T.edit+'">✎</button><button class="x" data-sid="'+sid+'" data-up="'+i+'" aria-label="'+T.up+'"'+(i?'':' disabled')+'>↑</button><button class="x" data-sid="'+sid+'" data-dn="'+i+'" aria-label="'+T.down+'"'+(i<items.length-1?'':' disabled')+'>↓</button>'+(canDel?'<button class="x del" data-sid="'+sid+'" data-del="'+i+'" aria-label="'+T.del+'">×</button>':'')+'</span></li>').join('')}
+function afterChange(sid){if(sid){const s=S.hist.find(x=>x.id===sid);if(s){s.items.sort((a,b)=>a.ts-b.ts);if(s.items.length){s.start=Math.min(s.start,s.items[0].ts);s.end=Math.max(s.end,s.items[s.items.length-1].ts)}s.score=calc(s.items,s.end,s.p||{w:80,sex:'m'}).peak}}save();render();if(sid&&!$('#hed').hidden)openHist(sid)}
+function openHist(sid){const s=S.hist.find(x=>x.id===sid);if(!s){$('#hed').hidden=true;return}const td=isToday(s.start);
+ $('#hbody').innerHTML='<h3 style="font-size:20px">'+T.hEdH+dt(s.start)+'</h3><p class="mut" style="margin:0 0 6px">'+(td?'':T.onlyToday)+'</p><ul class="log">'+logRows(s.items,sid,td&&s.items.length>1)+'</ul><div class="row" style="margin-top:14px">'+(td?'<button class="btn" data-delev="'+sid+'">'+T.hDel+'</button>':'')+'<button class="btn ghost" id="hClose">'+T.close+'</button></div>';$('#hed').hidden=false}
 function render(){
  const cur=S.cur,items=cur?cur.items:[],r=calc(items);
  const pr=TH.filter(x=>(r.body+r.pend)/.4/r.k>=x).length; // стадия по всему выпитому (с учётом того, что ещё всасывается)
@@ -503,7 +511,8 @@ function render(){
  $('#sVol').textContent=fmt(r.vol);$('#sPure').textContent=Math.round(r.pure)+' мл';$('#sVodka').textContent=Math.round(r.bodyV)+' мл';
  $('#belly').innerHTML=T.belly+'<strong>'+(r.food<.3?T.b0:r.food<1.2?T.b1:T.b2)+'</strong>';
  $('#startedAt').textContent=cur?T.startedAt+tm(cur.start):T.notStarted;
- $('#log').innerHTML=items.map((it,i)=>'<li><span class="t">'+tm(it.ts)+'</span>'+(it.k==='snack'?'<span class="snack">'+T.snack+esc(itName(it))+'</span><span></span>':'<span><b>'+esc(itName(it))+'</b> <span class="mut">'+pct(it.abv)+'%</span></span><span class="n">'+it.ml+' мл</span>')+'<span class="acts"><button class="x" data-ed="'+i+'" aria-label="'+T.edit+'">✎</button><button class="x" data-up="'+i+'" aria-label="'+T.up+'"'+(i?'':' disabled')+'>↑</button><button class="x" data-dn="'+i+'" aria-label="'+T.down+'"'+(i<items.length-1?'':' disabled')+'>↓</button><button class="x del" data-del="'+i+'" aria-label="'+T.del+'">×</button></span></li>').join('');
+ $('#log').innerHTML=logRows(items,'',true);
+ $('#delCur').hidden=!cur;
  $('#logEmpty').textContent=items.length?T.sets(items.filter(i=>i.k==='set').length,items.filter(i=>i.k==='snack').length):T.logEmpty;
  $('#cats').innerHTML=CATS.map((c,i)=>'<button data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+T.cats[i]+'</button>').join('');
  $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
@@ -528,12 +537,18 @@ document.addEventListener('click',e=>{
  if(b.dataset.tm){setMin(+b.dataset.tm);return}
  if(b.id==='tStart'){unlockAudio();if(S.tEnd&&S.tEnd>Date.now()){S.tEnd=null}else startTimer();save();tick();return}
  if(b.dataset.s){add({k:'snack',n:b.dataset.s});return}
- if(b.dataset.del!=null){const i=+b.dataset.del,it=S.cur.items[i];dlg('<h3 style="font-size:20px">'+(it.k==='snack'?T.delQs:T.delQ)+'</h3><p class="mut" style="margin:0 0 14px">'+tm(it.ts)+' · '+esc(itName(it))+(it.k==='set'?' · '+it.ml+' мл':'')+'</p><div class="row"><button class="btn" id="dYes" data-i2="'+i+'">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
- if(b.id==='dYes'){S.cur.items.splice(+b.dataset.i2,1);if(!S.cur.items.length)S.cur.warned=0;save();$('#dlg').hidden=true;render();return}
+ if(b.dataset.del!=null){const sid=b.dataset.sid||'',i=+b.dataset.del,it=itemsOf(sid)[i];dlg('<h3 style="font-size:20px">'+(it.k==='snack'?T.delQs:T.delQ)+'</h3><p class="mut" style="margin:0 0 14px">'+tm(it.ts)+' · '+esc(itName(it))+(it.k==='set'?' · '+it.ml+' мл':'')+'</p><div class="row"><button class="btn" id="dYes" data-sid="'+sid+'" data-i2="'+i+'">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
+ if(b.id==='dYes'){const sid=b.dataset.sid||'';itemsOf(sid).splice(+b.dataset.i2,1);if(!sid&&!S.cur.items.length)S.cur=null;$('#dlg').hidden=true;afterChange(sid);return}
+ if(b.id==='delCur'){if(!S.cur)return;dlg('<h3 style="font-size:20px">'+T.delEvQ+'</h3><p class="mut" style="margin:0 0 14px">'+T.delEvNote+'</p><div class="row"><button class="btn" id="dCurYes">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
+ if(b.id==='dCurYes'){S.cur=null;S.tEnd=null;$('#dlg').hidden=true;save();render();tick();return}
+ if(b.dataset.hed){openHist(b.dataset.hed);return}
+ if(b.id==='hClose'){$('#hed').hidden=true;return}
+ if(b.dataset.delev){const s=S.hist.find(x=>x.id===b.dataset.delev);if(!s||!isToday(s.start))return;dlg('<h3 style="font-size:20px">'+T.delEvQ+'</h3><p class="mut" style="margin:0 0 14px">'+dt(s.start)+' · '+T.delEvNote+'</p><div class="row"><button class="btn" id="dEvYes" data-sid="'+s.id+'">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
+ if(b.id==='dEvYes'){const s=S.hist.find(x=>x.id===b.dataset.sid);if(s&&isToday(s.start))S.hist=S.hist.filter(x=>x!==s);$('#dlg').hidden=true;$('#hed').hidden=true;save();render();return}
  if(b.id==='dNo'||b.id==='eNo'){$('#dlg').hidden=true;return}
- if(b.dataset.up!=null||b.dataset.dn!=null){const a=+(b.dataset.up??b.dataset.dn),c=b.dataset.up!=null?a-1:a+1,I=S.cur.items;if(c<0||c>=I.length)return;const t=I[a].ts;I[a].ts=I[c].ts;I[c].ts=t;[I[a],I[c]]=[I[c],I[a]];save();render();return}
- if(b.dataset.ed!=null){openEdit(+b.dataset.ed);return}
- if(b.id==='eSave'){saveEdit(+b.dataset.i2);return}
+ if(b.dataset.up!=null||b.dataset.dn!=null){const sid=b.dataset.sid||'',a=+(b.dataset.up??b.dataset.dn),c=b.dataset.up!=null?a-1:a+1,I=itemsOf(sid);if(c<0||c>=I.length)return;const t=I[a].ts;I[a].ts=I[c].ts;I[c].ts=t;[I[a],I[c]]=[I[c],I[a]];afterChange(sid);return}
+ if(b.dataset.ed!=null){openEdit(+b.dataset.ed,b.dataset.sid||'');return}
+ if(b.id==='eSave'){saveEdit(+b.dataset.i2,b.dataset.sid||'');return}
  if(b.dataset.h){const s=S.hist.find(x=>x.id===b.dataset.sid);if(s){s.hang=+b.dataset.h;save();render()}return}
  if(b.dataset.rep){openReport(S.hist.find(x=>x.id===b.dataset.rep));return}
  if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96){add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});startTimer();save();tick()}return}
@@ -547,16 +562,16 @@ document.addEventListener('click',e=>{
 
 function dlg(h){$('#dbody').innerHTML=h;$('#dlg').hidden=false}
 const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-function openEdit(i){const it=S.cur.items[i],tf='<label class="fld"><span class="mut">'+T.time+'</span><input id="eT" type="time" value="'+hhmm(it.ts)+'"></label>';
- if(it.k==='snack'){const si=Math.max(0,L.ru.sn.indexOf(it.n));dlg('<h3 style="font-size:20px">'+T.editS+'</h3><label class="fld"><span class="mut">'+T.snackL+'</span><select id="eS">'+L.ru.sn.map((x,k)=>'<option value="'+k+'"'+(k===si?' selected':'')+'>'+T.sn[k]+'</option>').join('')+'</select></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');return}
+function openEdit(i,sid){const it=itemsOf(sid)[i],tf='<label class="fld"><span class="mut">'+T.time+'</span><input id="eT" type="time" value="'+hhmm(it.ts)+'"></label>';
+ if(it.k==='snack'){const si=Math.max(0,L.ru.sn.indexOf(it.n));dlg('<h3 style="font-size:20px">'+T.editS+'</h3><label class="fld"><span class="mut">'+T.snackL+'</span><select id="eS">'+L.ru.sn.map((x,k)=>'<option value="'+k+'"'+(k===si?' selected':'')+'>'+T.sn[k]+'</option>').join('')+'</select></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-sid="'+sid+'" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');return}
  const cd=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n)||drink;
- dlg('<h3 style="font-size:20px">'+T.edit+'</h3><label class="fld"><span class="mut">'+T.drinkL+'</span><select id="eD">'+DR.map(d=>'<option value="'+d.id+'"'+(d===cd?' selected':'')+'>'+dn(d)+' ('+String(d.abv).replace('.',',')+'%)</option>').join('')+'</select></label><label class="fld"><span class="mut">'+T.mlL+'</span><input id="eM" type="number" inputmode="numeric" min="1" max="5000" value="'+it.ml+'"></label><label class="fld"><span class="mut">'+T.abvL2+'</span><input id="eA" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="'+(+(it.abv*100).toFixed(1))+'"></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');
+ dlg('<h3 style="font-size:20px">'+T.edit+'</h3><label class="fld"><span class="mut">'+T.drinkL+'</span><select id="eD">'+DR.map(d=>'<option value="'+d.id+'"'+(d===cd?' selected':'')+'>'+dn(d)+' ('+String(d.abv).replace('.',',')+'%)</option>').join('')+'</select></label><label class="fld"><span class="mut">'+T.mlL+'</span><input id="eM" type="number" inputmode="numeric" min="1" max="5000" value="'+it.ml+'"></label><label class="fld"><span class="mut">'+T.abvL2+'</span><input id="eA" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="'+(+(it.abv*100).toFixed(1))+'"></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-sid="'+sid+'" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');
  $('#eD').onchange=e=>{const d=DR.find(x=>x.id===e.target.value);$('#eA').value=d.abv}}
 function setTime(ts,v){if(!/^\d\d:\d\d$/.test(v||''))return ts;const d=new Date(ts),[h,m]=v.split(':');d.setHours(+h,+m,0,0);let t=d.getTime();if(t>Date.now()+60000)t-=86400000;return t}
-function saveEdit(i){const it=S.cur.items[i];
+function saveEdit(i,sid){const it=itemsOf(sid)[i];
  if(it.k==='snack'){it.n=L.ru.sn[+$('#eS').value]}
  else{const d=DR.find(x=>x.id===$('#eD').value),ml=Math.round(+$('#eM').value),ab=+$('#eA').value;if(!(ml>0&&ml<5000&&ab>0&&ab<=96))return;it.id=d.id;it.n=d.n;it.ml=ml;it.abv=ab/100}
- it.ts=setTime(it.ts,$('#eT').value);S.cur.items.sort((a,b)=>a.ts-b.ts);S.cur.start=Math.min(S.cur.start,S.cur.items[0].ts);save();$('#dlg').hidden=true;render()}
+ it.ts=setTime(it.ts,$('#eT').value);$('#dlg').hidden=true;if(!sid){S.cur.items.sort((a,b)=>a.ts-b.ts);S.cur.start=Math.min(S.cur.start,S.cur.items[0].ts)}afterChange(sid)}
 function renderProf(){$('#wt').value=S.w;document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===S.sex));$('#profP').textContent=T.profP(Math.round(whoMl(prof())*.789))}
 function renderMorning(){
  const s=S.hist[0];
@@ -579,7 +594,7 @@ function renderHist(){
  $('#calSum').textContent=nDays?T.calSum(nDays,w,fmt(vol)):T.calNone;
  const list=selDay?(by[selDay]||[]):S.hist;const P=s=>s.p||{w:80,sex:'m'};
  $('#histHead').textContent=selDay?(list.length?T.selDay:T.noDay)+T.again:T.all;
- $('#histList').innerHTML=list.length?list.map(s=>{const r=calc(s.items,0,P(s));return'<div class="card hcard"><div><b>'+dt(s.start)+'</b> <span class="mut">'+tm(s.start)+'–'+tm(s.end)+'</span><div style="margin-top:6px"><span class="pill">'+T.pVol+fmt(r.vol)+'</span><span class="pill" style="background:'+scaleAt(Math.max(s.score,1))+';color:#fff">'+T.pDrunk+s.score+'/10</span><span class="pill">'+T.pHang+(s.hang?s.hang+'/10':'—')+'</span>'+(r.pure>=r.who?'<span class="pill" style="background:#d7262e;color:#fff">'+T.who+'</span>':'')+'</div></div><button class="btn ghost" data-rep="'+s.id+'">PDF</button></div>'}).join(''):(selDay?'':'<div class="card mut">'+T.histNone+'</div>');
+ $('#histList').innerHTML=list.length?list.map(s=>{const r=calc(s.items,0,P(s));return'<div class="card hcard"><div><b>'+dt(s.start)+'</b> <span class="mut">'+tm(s.start)+'–'+tm(s.end)+'</span><div style="margin-top:6px"><span class="pill">'+T.pVol+fmt(r.vol)+'</span><span class="pill" style="background:'+scaleAt(Math.max(s.score,1))+';color:#fff">'+T.pDrunk+s.score+'/10</span><span class="pill">'+T.pHang+(s.hang?s.hang+'/10':'—')+'</span>'+(r.pure>=r.who?'<span class="pill" style="background:#d7262e;color:#fff">'+T.who+'</span>':'')+'</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost" data-rep="'+s.id+'">PDF</button><button class="btn ghost" data-hed="'+s.id+'" aria-label="edit">✎</button></div></div>'}).join(''):(selDay?'':'<div class="card mut">'+T.histNone+'</div>');
 }
 
 let repS=null;
