@@ -57,7 +57,7 @@ header h1 span+span{color:var(--red)}
   </div>
 </header>
 <p class="disc" data-i="disc">Приложение носит шуточный характер.</p>
-<div class="gate" id="gate" hidden><div class="card"><h2 style="margin:0 0 8px;font-size:24px" data-i="gateH">Сначала прочитай</h2><p style="margin:0 0 10px" data-i="disc"></p><p class="mut" style="margin:0 0 14px" data-i="gateP"></p><button class="btn" id="gateOk" data-i="gateOk">Мне есть 18, понятно</button></div></div>
+<div class="gate" id="gate" hidden><div class="card"><h2 style="margin:0 0 8px;font-size:26px" data-i="gateH">Сначала прочитай</h2><p style="margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.4" data-i="disc"></p><p class="mut" style="margin:0 0 14px" data-i="gateP"></p><button class="btn" id="gateOk" data-i="gateOk">Мне есть 18, понятно</button></div></div>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
@@ -96,7 +96,12 @@ header h1 span+span{color:var(--red)}
 .alarm ul{margin:6px 0 0;padding-left:18px}
 .gate{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px}
 .gate[hidden]{display:none}
-.gate .card{max-width:460px}
+.gate .card{max-width:460px;background:#7a0e14;border:2px solid #ff3b44;box-shadow:0 0 40px rgba(255,40,50,.45);animation:gpop .35s ease-out}
+.gate .card h2{color:#fff}
+.gate .card p{color:#fff}
+.gate .card .mut{color:#ffd6d8}
+.gate .card .btn{background:#fff;color:#b3121a}
+@keyframes gpop{from{transform:scale(.9);opacity:0}}
 .belly{margin-top:10px;font-size:14px;color:var(--mut)}
 .belly strong{color:var(--ink)}
 </style>
@@ -274,7 +279,7 @@ h3{margin:0 0 10px;font-size:17px}
 {
 const L={
 ru:{loc:'ru-RU',disc:'⚠ Дисклеймер: приложение носит шуточный характер. Нормы, приведённые в нём, — лишь среднестатистические параметры ВОЗ. Любая доза алкоголя вредит вашему здоровью.',
- gateH:'Сначала прочитай',gateP:'По данным ВОЗ, безопасной дозы алкоголя не существует. Приложение только для взрослых (18+) и не заменяет врача. Не садись за руль выпившим.',gateOk:'Мне есть 18, понятно',
+ gateH:'⚠ Внимание!',gateP:'По данным ВОЗ, безопасной дозы алкоголя не существует. Приложение только для взрослых (18+) и не заменяет врача. Не садись за руль выпившим.',gateOk:'Мне есть 18, понятно',
  dang:'ОПАСНАЯ ДОЗА!!!',dangSub:l=>'Превышен порог ВОЗ — '+l+' г чистого спирта за раз',
  cons:['резко растёт риск травм, падений, ДТП и драк','риск острого алкогольного отравления','нагрузка на сердце: аритмия, скачки давления','провалы в памяти, рискованные поступки'],
  wi0:['ВОЗ: безопасной дозы нет','Алкоголь — канцероген 1-й группы: повышает риск минимум 7 видов рака, бьёт по печени, сердцу и мозгу. Риск растёт с каждой порцией.'],
@@ -321,7 +326,7 @@ jarB:'Скинуться на опохмел',jarS:'Банка monobank — за
  ['Отходняк затянулся на два дня и больше: бессонница, тревога, давление скачет.','это уже не шутки — к врачу, сам не вытянешь.'],
  ['Трясёт, страшно без причины, не спится, может что-то мерещиться.','опасно для жизни — сразу звонить 103.']]},
 uk:{loc:'uk-UA',disc:'⚠ Дисклеймер: застосунок має жартівливий характер. Норми, наведені в ньому, — лише середньостатистичні параметри ВООЗ. Будь-яка доза алкоголю шкодить вашому здоров’ю.',
- gateH:'Спершу прочитай',gateP:'За даними ВООЗ, безпечної дози алкоголю не існує. Застосунок лише для дорослих (18+) і не замінює лікаря. Не сідай за кермо напідпитку.',gateOk:'Мені є 18, зрозуміло',
+ gateH:'⚠ Увага!',gateP:'За даними ВООЗ, безпечної дози алкоголю не існує. Застосунок лише для дорослих (18+) і не замінює лікаря. Не сідай за кермо напідпитку.',gateOk:'Мені є 18, зрозуміло',
  dang:'НЕБЕЗПЕЧНА ДОЗА!!!',dangSub:l=>'Перевищено поріг ВООЗ — '+l+' г чистого спирту за раз',
  cons:['різко зростає ризик травм, падінь, ДТП і бійок','ризик гострого алкогольного отруєння','навантаження на серце: аритмія, стрибки тиску','провали в пам’яті, ризиковані вчинки'],
  wi0:['ВООЗ: безпечної дози немає','Алкоголь — канцероген 1-ї групи: підвищує ризик щонайменше 7 видів раку, б’є по печінці, серцю й мозку. Ризик зростає з кожною порцією.'],
@@ -585,7 +590,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;instText()});
 addEventListener('appinstalled',()=>{dp=null;instText()});
 document.addEventListener('click',async e=>{if(e.target.closest('#instB')&&dp){dp.prompt();await dp.userChoice;dp=null;instText()}});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(!S.agreed)$('#gate').hidden=false;
+$('#gate').hidden=false;
 document.addEventListener('click',e=>{if(e.target.closest('#gateOk')){S.agreed=1;save();$('#gate').hidden=true}});
 applyLang();
 {const h=new Date().getHours(),s=S.hist[0];if(!S.cur&&s&&!s.hang&&Date.now()-s.end<20*3600000&&h>=5&&h<16)showTab('morning')}
