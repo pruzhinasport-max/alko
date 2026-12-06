@@ -56,6 +56,8 @@ header h1 span+span{color:var(--red)}
   <div class="tabs lang" aria-label="Язык / Мова"><button data-lang="ru" aria-pressed="true">RU</button><button data-lang="uk" aria-pressed="false">UA</button></div>
   </div>
 </header>
+<button class="vbtn" id="vOpen"><span class="th"></span><span><b data-i="vB">Видеоинструкция</b><small data-i="vS">Как пользоваться — за 1 минуту</small></span></button>
+<div class="vmod" id="vMod" hidden><video id="vid" src="guide.mp4" poster="guide.jpg" controls playsinline preload="none"></video><button class="btn ghost" id="vClose" data-i="close">Закрыть</button></div>
 <p class="disc" data-i="disc">Приложение носит шуточный характер.</p>
 <div class="gate" id="gate" hidden><div class="card"><h2 style="margin:0 0 8px;font-size:26px" data-i="gateH">Сначала прочитай</h2><p style="margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.4" data-i="disc"></p><p class="mut" style="margin:0 0 14px" data-i="gateP"></p><button class="btn" id="gateOk" data-i="gateOk">Мне есть 18, понятно</button></div></div>
 
@@ -88,6 +90,14 @@ header h1 span+span{color:var(--red)}
 .jar b{display:block;font-size:17px}
 .jar small{color:var(--mut);font-size:13px}
 .jar:hover,.jar:focus-visible{border-color:#e0b33a}
+.vbtn{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:10px 14px 10px 10px;border-radius:16px;border:2px solid var(--red);background:linear-gradient(135deg,#3a0d10,#18181c);text-align:left;box-shadow:0 0 22px rgba(215,38,46,.35)}
+.vbtn .th{position:relative;flex:0 0 auto;width:54px;height:96px;border-radius:10px;background:#000 url(guide.jpg) center/cover}
+.vbtn .th::after{content:'▶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;background:rgba(0,0,0,.35);border-radius:10px}
+.vbtn b{display:block;font-size:19px}
+.vbtn small{color:var(--mut);font-size:14px}
+.vmod{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.vmod[hidden]{display:none}
+.vmod video{max-width:100%;max-height:calc(100vh - 90px);border-radius:14px;background:#000}
 .disc{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#2a1215;border:1px solid #5a1d22;font-size:13px;line-height:1.45;color:#f0c9cb}
 .disc b{color:#fff}
 .whoi{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45;background:#111114;border:1px solid var(--line)}
@@ -278,7 +288,7 @@ h3{margin:0 0 10px;font-size:17px}
 <script>
 {
 const L={
-ru:{loc:'ru-RU',disc:'⚠ Дисклеймер: приложение носит шуточный характер. Нормы, приведённые в нём, — лишь среднестатистические параметры ВОЗ. Любая доза алкоголя вредит вашему здоровью.',
+ru:{loc:'ru-RU',vB:'▶ Видеоинструкция',vS:'Как пользоваться — за 1 минуту (на украинском)',disc:'⚠ Дисклеймер: приложение носит шуточный характер. Нормы, приведённые в нём, — лишь среднестатистические параметры ВОЗ. Любая доза алкоголя вредит вашему здоровью.',
  gateH:'⚠ Внимание!',gateP:'По данным ВОЗ, безопасной дозы алкоголя не существует. Приложение только для взрослых (18+) и не заменяет врача. Не садись за руль выпившим.',gateOk:'Мне есть 18, понятно',
  dang:'ОПАСНАЯ ДОЗА!!!',dangSub:l=>'Превышен порог ВОЗ — '+l+' г чистого спирта за раз',
  cons:['резко растёт риск травм, падений, ДТП и драк','риск острого алкогольного отравления','нагрузка на сердце: аритмия, скачки давления','провалы в памяти, рискованные поступки'],
@@ -325,7 +335,7 @@ jarB:'Скинуться на опохмел',jarS:'Банка monobank — за
  ['Всё сразу и по максимуму: голова, тряска, частая рвота, сильная слабость.','не опохмеляться. Если несколько часов не получается удержать воду — врач или 103.'],
  ['Отходняк затянулся на два дня и больше: бессонница, тревога, давление скачет.','это уже не шутки — к врачу, сам не вытянешь.'],
  ['Трясёт, страшно без причины, не спится, может что-то мерещиться.','опасно для жизни — сразу звонить 103.']]},
-uk:{loc:'uk-UA',disc:'⚠ Дисклеймер: застосунок має жартівливий характер. Норми, наведені в ньому, — лише середньостатистичні параметри ВООЗ. Будь-яка доза алкоголю шкодить вашому здоров’ю.',
+uk:{loc:'uk-UA',vB:'▶ Відеоінструкція',vS:'Як користуватися — за 1 хвилину',disc:'⚠ Дисклеймер: застосунок має жартівливий характер. Норми, наведені в ньому, — лише середньостатистичні параметри ВООЗ. Будь-яка доза алкоголю шкодить вашому здоров’ю.',
  gateH:'⚠ Увага!',gateP:'За даними ВООЗ, безпечної дози алкоголю не існує. Застосунок лише для дорослих (18+) і не замінює лікаря. Не сідай за кермо напідпитку.',gateOk:'Мені є 18, зрозуміло',
  dang:'НЕБЕЗПЕЧНА ДОЗА!!!',dangSub:l=>'Перевищено поріг ВООЗ — '+l+' г чистого спирту за раз',
  cons:['різко зростає ризик травм, падінь, ДТП і бійок','ризик гострого алкогольного отруєння','навантаження на серце: аритмія, стрибки тиску','провали в пам’яті, ризиковані вчинки'],
@@ -591,6 +601,7 @@ addEventListener('appinstalled',()=>{dp=null;instText()});
 document.addEventListener('click',async e=>{if(e.target.closest('#instB')&&dp){dp.prompt();await dp.userChoice;dp=null;instText()}});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('#gate').hidden=false;
+document.addEventListener('click',e=>{if(e.target.closest('#vOpen')){$('#vMod').hidden=false;const v=$('#vid');v.currentTime=0;v.play().catch(()=>{})}if(e.target.closest('#vClose')||e.target.id==='vMod'){const v=$('#vid');v.pause();$('#vMod').hidden=true}});
 document.addEventListener('click',e=>{if(e.target.closest('#gateOk')){S.agreed=1;save();$('#gate').hidden=true}});
 applyLang();
 {const h=new Date().getHours(),s=S.hist[0];if(!S.cur&&s&&!s.hang&&Date.now()-s.end<20*3600000&&h>=5&&h<16)showTab('morning')}
