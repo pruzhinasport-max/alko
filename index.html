@@ -76,7 +76,8 @@ header h1 span+span{color:var(--red)}
 .fc{display:flex;gap:14px;align-items:center}#fcWhy b{font-size:17px}.fc>b{font-family:"Russo One";font-weight:400;font-size:56px;min-width:72px;text-align:center;border-radius:16px;padding:4px 10px;color:#fff}
 .aid{display:grid;gap:8px}.aid button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#111114;color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit}.aid button[aria-pressed=true]{border-color:#3fae4a;background:#12261a}.aid small{display:block;color:var(--mut);font-size:13px}.aid em{font-style:normal;font-weight:800;white-space:nowrap}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.menu button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:#16161b;color:var(--ink);border-radius:18px;padding:16px;font:inherit;min-height:120px}.menu button span{font-size:34px;line-height:1}.menu button b{font-size:19px}.menu button small{color:var(--mut);font-size:13px}.menu button:active{transform:scale(.98)}
-.back{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 0;margin-bottom:10px;background:var(--bg,#0b0b0d)}.back .btn{white-space:nowrap;flex:none;padding:9px 14px}.back .mini{font-size:13px;line-height:1.3;flex:1;min-width:0}
+.back{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 0;margin-bottom:10px;background:var(--bg,#0b0b0d)}.prof h3{margin:0 0 8px}.prof .row{margin-top:0}
+.back .btn{white-space:nowrap;flex:none;padding:9px 14px}.back .mini{font-size:13px;line-height:1.3;flex:1;min-width:0}
 .prg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prg div{background:#111114;border:1px solid var(--line);border-radius:12px;padding:10px}.prg small{display:block;color:var(--mut);font-size:13px}.prg b{font-size:19px;font-variant-numeric:tabular-nums}.prg .w{grid-column:1/-1}
 .hmeter button{height:34px;border:0;border-radius:6px;font:inherit;font-weight:800;font-size:14px;color:#fff;opacity:.35;padding:0}.hmeter button[aria-pressed=true]{opacity:1;outline:3px solid #fff;outline-offset:1px}.hmeter button.fc{opacity:.75}
 .hverd{margin-top:8px;padding:6px 16px;border-radius:10px;font-family:"Russo One";font-size:18px;color:#fff;text-transform:uppercase}
@@ -130,6 +131,11 @@ header h1 span+span{color:var(--red)}
 </style>
 <section id="home">
 <div class="alarm" id="alarm" role="alert"></div>
+<div class="card prof" style="margin-bottom:14px">
+  <h3 data-i="profH">Твои данные</h3>
+  <div class="row" style="margin-top:0"><input id="wt" type="number" inputmode="decimal" min="30" max="250" step="1" aria-label="kg"><span class="mut" data-i="wL">Вес, кг</span><span class="chips"><button class="chip" data-sex="m" data-i="male">Мужчина</button><button class="chip" data-sex="f" data-i="female">Женщина</button></span></div>
+  <details style="margin-top:8px"><summary class="mut" data-i="profMore">Почему это важно?</summary><p class="mut" id="profP" style="margin:6px 0 0"></p></details>
+</div>
 <div class="hero">
   <div class="card stage">
     <div class="pic" id="guy"><img id="pic" src="img/s1.webp" alt="1"><div class="tint" id="tint"></div><span class="stg" id="stg">1</span></div>
@@ -159,11 +165,6 @@ header h1 span+span{color:var(--red)}
   <button data-t="hist"><span>📅</span><b data-i="mHist">Календарь пьянок</b><small data-i="mHistS">История и отчёты</small></button>
   <button data-t="morning"><span>🌅</span><b data-i="mMorning">Утро</b><small data-i="mMorningS">Шкала хуёвости и прогноз</small></button>
   <button data-t="toasts"><span>🥂</span><b data-i="mToasts">Тосты</b><small data-i="mToastsS">На каждый подход</small></button>
-</div>
-<div class="card" style="margin-top:14px">
-  <h3 data-i="profH">Твои данные</h3>
-  <div class="row" style="margin-top:0"><input id="wt" type="number" inputmode="decimal" min="30" max="250" step="1" aria-label="kg"><span class="mut" data-i="wL">Вес, кг</span><span class="chips"><button class="chip" data-sex="m" data-i="male">Мужчина</button><button class="chip" data-sex="f" data-i="female">Женщина</button></span></div>
-  <p class="mut" id="profP" style="margin:8px 0 0"></p>
 </div>
 </section>
 <section id="party" hidden>
@@ -386,7 +387,7 @@ ru:{loc:'ru-RU',toastsF:["За нас, красивых! Остальные пу
  wi1:['Скоро опасная доза','Выпито больше половины порога ВОЗ. Реакция и координация уже снижены — за руль нельзя, риск травм растёт.'],
  wi2:['ОПАСНАЯ ДОЗА!!!','Ты за порогом ВОЗ. Дальше — только хуже: остановись, пей воду, не оставайся один.'],
  wiN:'Порог ВОЗ для тебя: ',
-jarB:'Скинуться на опохмел',jarS:'Банка monobank — закинь автору любую сумму',profH:'Твои данные',wL:'Вес, кг',male:'Мужчина',female:'Женщина',profP:l=>'Чем больше вес, тем больше воды в теле — спирт сильнее разбавляется, и пьянеешь медленнее. У женщин воды в теле меньше, поэтому они пьянеют быстрее. Шкала, промилле и протрезвление считаются под твой вес по формуле Видмарка. Порог ВОЗ — 60 г чистого спирта за раз; при весе меньше 70 кг (у женщин — меньше ~87 кг) дневник снижает его под тебя. Твой порог: '+l+' г.',prom:x=>'В крови ≈ '+x+' ‰. ',instH:'Установить на телефон',instB:'Установить',instDone:'Приложение установлено — ищи иконку на экране телефона.',instIos:'iPhone: открой в Safari → кнопка «Поделиться» → «На экран Домой».',instAnd:'Android: нажми «Установить» или меню Chrome ⋮ → «Добавить на гл. экран». Записи хранятся только на твоём телефоне — у каждого свой дневник.',title:'Дневник алкаша',h1a:'Дневник',h1b:'алкаша',tParty:'Пьянка',tMorning:'Утро',tHist:'История',
+jarB:'Скинуться на опохмел',jarS:'Банка monobank — закинь автору любую сумму',profH:'Твои данные',profMore:'Почему это важно?',wL:'Вес, кг',male:'Мужчина',female:'Женщина',profP:l=>'Чем больше вес, тем больше воды в теле — спирт сильнее разбавляется, и пьянеешь медленнее. У женщин воды в теле меньше, поэтому они пьянеют быстрее. Шкала, промилле и протрезвление считаются под твой вес по формуле Видмарка. Порог ВОЗ — 60 г чистого спирта за раз; при весе меньше 70 кг (у женщин — меньше ~87 кг) дневник снижает его под тебя. Твой порог: '+l+' г.',prom:x=>'В крови ≈ '+x+' ‰. ',instH:'Установить на телефон',instB:'Установить',instDone:'Приложение установлено — ищи иконку на экране телефона.',instIos:'iPhone: открой в Safari → кнопка «Поделиться» → «На экран Домой».',instAnd:'Android: нажми «Установить» или меню Chrome ⋮ → «Добавить на гл. экран». Записи хранятся только на твоём телефоне — у каждого свой дневник.',title:'Дневник алкаша',h1a:'Дневник',h1b:'алкаша',tParty:'Пьянка',tMorning:'Утро',tHist:'История',
  meterH:'Шкала опьянения',sVolL:'Литраж',sPureL:'Чистый спирт',sVodkaL:'В крови сейчас, на водку',sWeakL:'🍺 Слабоалкогольные',sStrL:'🥃 Крепкие',setH:'Подход: выбери напиток',abvL:'% крепость',
  addSet:'+ Подход',undo:'Отменить последнее',snackH:'Закусь между подходами',
  snackP:'С закусью спирт всасывается медленнее (до 75 мин вместо 20) и частично не доходит до крови. Закусь в желудке со временем «уходит», так что её надо обновлять.',
@@ -438,7 +439,7 @@ uk:{loc:'uk-UA',toastsF:["За нас, красивих! Решта хай за�
  wi1:['Скоро небезпечна доза','Випито понад половину порогу ВООЗ. Реакція й координація вже знижені — за кермо не можна, ризик травм зростає.'],
  wi2:['НЕБЕЗПЕЧНА ДОЗА!!!','Ти за порогом ВООЗ. Далі — тільки гірше: зупинись, пий воду, не залишайся сам.'],
  wiN:'Поріг ВООЗ для тебе: ',
-jarB:'Скинутися на похмілля',jarS:'Банка monobank — закинь автору будь-яку суму',profH:'Твої дані',wL:'Вага, кг',male:'Чоловік',female:'Жінка',profP:l=>'Що більша вага, то більше води в тілі — спирт сильніше розбавляється, і п’янієш повільніше. У жінок води в тілі менше, тому вони п’яніють швидше. Шкала, проміле й протверезіння рахуються під твою вагу за формулою Відмарка. Поріг ВООЗ — 60 г чистого спирту за раз; при вазі менше 70 кг (у жінок — менше ~87 кг) щоденник знижує його під тебе. Твій поріг: '+l+' г.',prom:x=>'У крові ≈ '+x+' ‰. ',instH:'Встановити на телефон',instB:'Встановити',instDone:'Застосунок встановлено — шукай іконку на екрані телефона.',instIos:'iPhone: відкрий у Safari → кнопка «Поділитися» → «На початковий екран».',instAnd:'Android: натисни «Встановити» або меню Chrome ⋮ → «Додати на головний екран». Записи зберігаються лише на твоєму телефоні — у кожного свій щоденник.',title:'Щоденник алкаша',h1a:'Щоденник',h1b:'алкаша',tParty:'Пиятика',tMorning:'Ранок',tHist:'Історія',
+jarB:'Скинутися на похмілля',jarS:'Банка monobank — закинь автору будь-яку суму',profH:'Твої дані',profMore:'Чому це важливо?',wL:'Вага, кг',male:'Чоловік',female:'Жінка',profP:l=>'Що більша вага, то більше води в тілі — спирт сильніше розбавляється, і п’янієш повільніше. У жінок води в тілі менше, тому вони п’яніють швидше. Шкала, проміле й протверезіння рахуються під твою вагу за формулою Відмарка. Поріг ВООЗ — 60 г чистого спирту за раз; при вазі менше 70 кг (у жінок — менше ~87 кг) щоденник знижує його під тебе. Твій поріг: '+l+' г.',prom:x=>'У крові ≈ '+x+' ‰. ',instH:'Встановити на телефон',instB:'Встановити',instDone:'Застосунок встановлено — шукай іконку на екрані телефона.',instIos:'iPhone: відкрий у Safari → кнопка «Поділитися» → «На початковий екран».',instAnd:'Android: натисни «Встановити» або меню Chrome ⋮ → «Додати на головний екран». Записи зберігаються лише на твоєму телефоні — у кожного свій щоденник.',title:'Щоденник алкаша',h1a:'Щоденник',h1b:'алкаша',tParty:'Пиятика',tMorning:'Ранок',tHist:'Історія',
  meterH:'Шкала сп’яніння',sVolL:'Літраж',sPureL:'Чистий спирт',sVodkaL:'У крові зараз, на горілку',sWeakL:'🍺 Слабоалкогольні',sStrL:'🥃 Міцні',setH:'Підхід: обери напій',abvL:'% міцність',
  addSet:'+ Підхід',undo:'Скасувати останнє',snackH:'Закусь між підходами',
  snackP:'Із закуссю спирт всмоктується повільніше (до 75 хв замість 20) і частково не доходить до крові. Закусь у шлунку з часом «іде», тож її треба оновлювати.',
