@@ -192,23 +192,30 @@ h3{margin:0 0 10px;font-size:17px}
   </div>
 </div>
 <div class="card timer">
-  <div><div class="tbig" id="tLeft">05:00</div><div class="mut" id="tState"></div></div>
+  <div><div class="tot"><span class="mut" data-i="total">Вечер идёт</span><b id="tTot">0:00:00</b></div><div class="tbig" id="tLeft">05:00</div><div class="mut" id="tState"></div></div>
   <div>
     <label class="mut" for="tMin"><span data-i="restL">Отдых:</span> <b id="tMinL" style="color:var(--ink)">5</b> (1–30)</label>
     <input type="range" id="tMin" min="1" max="30" step="1" value="5">
-    <div class="row" style="margin-top:6px"><span class="chips" id="tChips"></span><button class="btn" id="tStart">Старт</button></div>
+    <div class="row" style="margin-top:6px"><span class="chips" id="tChips"></span></div><div class="row"><input id="tMinIn" type="number" inputmode="numeric" min="1" max="180" step="1" aria-label="min" style="width:96px"><span class="mut" data-i="restIn">или впиши минуты</span><button class="btn" id="tStart">Старт</button></div>
     <div class="mut" id="tSince" style="margin-top:8px"></div>
   </div>
 </div>
 
 <style>
 .log{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .log li:first-child{border-top:0}
 .log .t{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
 .log .n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .log .snack{color:#9fd18b}
-.x{border:0;background:none;color:var(--mut);width:36px;height:36px;border-radius:8px;font-size:20px}
+.x{border:0;background:#1f1f25;color:var(--ink);width:40px;height:40px;border-radius:10px;font-size:18px}
+.x:disabled{opacity:.25}
+.x.del{color:#ff6b72}
+.acts{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;margin-top:-2px}
+.tot{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tot b{font-family:"Russo One";font-weight:400;font-size:clamp(26px,7vw,34px);font-variant-numeric:tabular-nums;color:#ffd23f}
+.fld{display:grid;gap:4px;margin-top:10px}
+.fld input,.fld select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0b0d;color:var(--ink);width:100%}
 .end{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}
 </style>
 <div class="card" style="margin-top:14px">
@@ -279,6 +286,7 @@ h3{margin:0 0 10px;font-size:17px}
 #rep .r{text-align:right}
 #rep .box{display:inline-block;border:2px solid #d7262e;border-radius:10px;padding:8px 14px;margin:6px 8px 0 0}
 </style>
+<div class="modal" id="dlg" hidden><div class="card" id="dbody"></div></div>
 <div class="modal" id="modal" hidden><div class="card" id="mbody"></div></div>
 <div id="rep"></div>
 
@@ -289,7 +297,7 @@ h3{margin:0 0 10px;font-size:17px}
 <script>
 {
 const L={
-ru:{loc:'ru-RU',vB:'▶ Видеоинструкция',vS:'Как пользоваться — за 1 минуту (на украинском)',disc:'⚠ Дисклеймер: приложение носит шуточный характер. Нормы, приведённые в нём, — лишь среднестатистические параметры ВОЗ. Любая доза алкоголя вредит вашему здоровью.',
+ru:{loc:'ru-RU',delQ:'Вы действительно хотите удалить подход?',delQs:'Вы действительно хотите удалить закусь?',yes:'Да, удалить',no:'Нет',edit:'Редактировать подход',editS:'Редактировать закусь',time:'Время',save:'Сохранить',cancel:'Отмена',drinkL:'Напиток',mlL:'Объём, мл',abvL2:'Крепость, %',snackL:'Закусь',total:'Вечер идёт',up:'Выше',down:'Ниже',restIn:'или впиши минуты (до 180)',vB:'▶ Видеоинструкция',vS:'Как пользоваться — за 1 минуту (на украинском)',disc:'⚠ Дисклеймер: приложение носит шуточный характер. Нормы, приведённые в нём, — лишь среднестатистические параметры ВОЗ. Любая доза алкоголя вредит вашему здоровью.',
  gateH:'⚠ Внимание!',gateP:'По данным ВОЗ, безопасной дозы алкоголя не существует. Приложение только для взрослых (18+) и не заменяет врача. Не садись за руль выпившим.',gateOk:'Мне есть 18, понятно',
  dang:'ОПАСНАЯ ДОЗА!!!',dangSub:l=>'Превышен порог ВОЗ — '+l+' г чистого спирта за раз',
  cons:['резко растёт риск травм, падений, ДТП и драк','риск острого алкогольного отравления','нагрузка на сердце: аритмия, скачки давления','провалы в памяти, рискованные поступки'],
@@ -336,7 +344,7 @@ jarB:'Скинуться на опохмел',jarS:'Банка monobank — за
  ['Всё сразу и по максимуму: голова, тряска, частая рвота, сильная слабость.','не опохмеляться. Если несколько часов не получается удержать воду — врач или 103.'],
  ['Отходняк затянулся на два дня и больше: бессонница, тревога, давление скачет.','это уже не шутки — к врачу, сам не вытянешь.'],
  ['Трясёт, страшно без причины, не спится, может что-то мерещиться.','опасно для жизни — сразу звонить 103.']]},
-uk:{loc:'uk-UA',vB:'▶ Відеоінструкція',vS:'Як користуватися — за 1 хвилину',disc:'⚠ Дисклеймер: застосунок має жартівливий характер. Норми, наведені в ньому, — лише середньостатистичні параметри ВООЗ. Будь-яка доза алкоголю шкодить вашому здоров’ю.',
+uk:{loc:'uk-UA',delQ:'Ви дійсно хочете видалити підхід?',delQs:'Ви дійсно хочете видалити закусь?',yes:'Так, видалити',no:'Ні',edit:'Редагувати підхід',editS:'Редагувати закусь',time:'Час',save:'Зберегти',cancel:'Скасувати',drinkL:'Напій',mlL:'Об’єм, мл',abvL2:'Міцність, %',snackL:'Закусь',total:'Вечір триває',up:'Вище',down:'Нижче',restIn:'або впиши хвилини (до 180)',vB:'▶ Відеоінструкція',vS:'Як користуватися — за 1 хвилину',disc:'⚠ Дисклеймер: застосунок має жартівливий характер. Норми, наведені в ньому, — лише середньостатистичні параметри ВООЗ. Будь-яка доза алкоголю шкодить вашому здоров’ю.',
  gateH:'⚠ Увага!',gateP:'За даними ВООЗ, безпечної дози алкоголю не існує. Застосунок лише для дорослих (18+) і не замінює лікаря. Не сідай за кермо напідпитку.',gateOk:'Мені є 18, зрозуміло',
  dang:'НЕБЕЗПЕЧНА ДОЗА!!!',dangSub:l=>'Перевищено поріг ВООЗ — '+l+' г чистого спирту за раз',
  cons:['різко зростає ризик травм, падінь, ДТП і бійок','ризик гострого алкогольного отруєння','навантаження на серце: аритмія, стрибки тиску','провали в пам’яті, ризиковані вчинки'],
@@ -495,7 +503,7 @@ function render(){
  $('#sVol').textContent=fmt(r.vol);$('#sPure').textContent=Math.round(r.pure)+' мл';$('#sVodka').textContent=Math.round(r.bodyV)+' мл';
  $('#belly').innerHTML=T.belly+'<strong>'+(r.food<.3?T.b0:r.food<1.2?T.b1:T.b2)+'</strong>';
  $('#startedAt').textContent=cur?T.startedAt+tm(cur.start):T.notStarted;
- $('#log').innerHTML=items.map((it,i)=>it.k==='snack'?'<li><span class="t">'+tm(it.ts)+'</span><span class="snack">'+T.snack+esc(itName(it))+'</span><span></span><button class="x" data-del="'+i+'" aria-label="'+T.del+'">×</button></li>':'<li><span class="t">'+tm(it.ts)+'</span><span><b>'+esc(itName(it))+'</b> <span class="mut">'+pct(it.abv)+'%</span></span><span class="n">'+it.ml+' мл</span><button class="x" data-del="'+i+'" aria-label="'+T.del+'">×</button></li>').join('');
+ $('#log').innerHTML=items.map((it,i)=>'<li><span class="t">'+tm(it.ts)+'</span>'+(it.k==='snack'?'<span class="snack">'+T.snack+esc(itName(it))+'</span><span></span>':'<span><b>'+esc(itName(it))+'</b> <span class="mut">'+pct(it.abv)+'%</span></span><span class="n">'+it.ml+' мл</span>')+'<span class="acts"><button class="x" data-ed="'+i+'" aria-label="'+T.edit+'">✎</button><button class="x" data-up="'+i+'" aria-label="'+T.up+'"'+(i?'':' disabled')+'>↑</button><button class="x" data-dn="'+i+'" aria-label="'+T.down+'"'+(i<items.length-1?'':' disabled')+'>↓</button><button class="x del" data-del="'+i+'" aria-label="'+T.del+'">×</button></span></li>').join('');
  $('#logEmpty').textContent=items.length?T.sets(items.filter(i=>i.k==='set').length,items.filter(i=>i.k==='snack').length):T.logEmpty;
  $('#cats').innerHTML=CATS.map((c,i)=>'<button data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+T.cats[i]+'</button>').join('');
  $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
@@ -520,7 +528,12 @@ document.addEventListener('click',e=>{
  if(b.dataset.tm){setMin(+b.dataset.tm);return}
  if(b.id==='tStart'){unlockAudio();if(S.tEnd&&S.tEnd>Date.now()){S.tEnd=null}else startTimer();save();tick();return}
  if(b.dataset.s){add({k:'snack',n:b.dataset.s});return}
- if(b.dataset.del!=null){S.cur.items.splice(+b.dataset.del,1);save();render();return}
+ if(b.dataset.del!=null){const i=+b.dataset.del,it=S.cur.items[i];dlg('<h3 style="font-size:20px">'+(it.k==='snack'?T.delQs:T.delQ)+'</h3><p class="mut" style="margin:0 0 14px">'+tm(it.ts)+' · '+esc(itName(it))+(it.k==='set'?' · '+it.ml+' мл':'')+'</p><div class="row"><button class="btn" id="dYes" data-i2="'+i+'">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
+ if(b.id==='dYes'){S.cur.items.splice(+b.dataset.i2,1);if(!S.cur.items.length)S.cur.warned=0;save();$('#dlg').hidden=true;render();return}
+ if(b.id==='dNo'||b.id==='eNo'){$('#dlg').hidden=true;return}
+ if(b.dataset.up!=null||b.dataset.dn!=null){const a=+(b.dataset.up??b.dataset.dn),c=b.dataset.up!=null?a-1:a+1,I=S.cur.items;if(c<0||c>=I.length)return;const t=I[a].ts;I[a].ts=I[c].ts;I[c].ts=t;[I[a],I[c]]=[I[c],I[a]];save();render();return}
+ if(b.dataset.ed!=null){openEdit(+b.dataset.ed);return}
+ if(b.id==='eSave'){saveEdit(+b.dataset.i2);return}
  if(b.dataset.h){const s=S.hist.find(x=>x.id===b.dataset.sid);if(s){s.hang=+b.dataset.h;save();render()}return}
  if(b.dataset.rep){openReport(S.hist.find(x=>x.id===b.dataset.rep));return}
  if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96){add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});startTimer();save();tick()}return}
@@ -532,6 +545,18 @@ document.addEventListener('click',e=>{
  if(b.id==='pdf'){makePdf(b);return}
 });
 
+function dlg(h){$('#dbody').innerHTML=h;$('#dlg').hidden=false}
+const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function openEdit(i){const it=S.cur.items[i],tf='<label class="fld"><span class="mut">'+T.time+'</span><input id="eT" type="time" value="'+hhmm(it.ts)+'"></label>';
+ if(it.k==='snack'){const si=Math.max(0,L.ru.sn.indexOf(it.n));dlg('<h3 style="font-size:20px">'+T.editS+'</h3><label class="fld"><span class="mut">'+T.snackL+'</span><select id="eS">'+L.ru.sn.map((x,k)=>'<option value="'+k+'"'+(k===si?' selected':'')+'>'+T.sn[k]+'</option>').join('')+'</select></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');return}
+ const cd=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n)||drink;
+ dlg('<h3 style="font-size:20px">'+T.edit+'</h3><label class="fld"><span class="mut">'+T.drinkL+'</span><select id="eD">'+DR.map(d=>'<option value="'+d.id+'"'+(d===cd?' selected':'')+'>'+dn(d)+' ('+String(d.abv).replace('.',',')+'%)</option>').join('')+'</select></label><label class="fld"><span class="mut">'+T.mlL+'</span><input id="eM" type="number" inputmode="numeric" min="1" max="5000" value="'+it.ml+'"></label><label class="fld"><span class="mut">'+T.abvL2+'</span><input id="eA" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="'+(+(it.abv*100).toFixed(1))+'"></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');
+ $('#eD').onchange=e=>{const d=DR.find(x=>x.id===e.target.value);$('#eA').value=d.abv}}
+function setTime(ts,v){if(!/^\d\d:\d\d$/.test(v||''))return ts;const d=new Date(ts),[h,m]=v.split(':');d.setHours(+h,+m,0,0);let t=d.getTime();if(t>Date.now()+60000)t-=86400000;return t}
+function saveEdit(i){const it=S.cur.items[i];
+ if(it.k==='snack'){it.n=L.ru.sn[+$('#eS').value]}
+ else{const d=DR.find(x=>x.id===$('#eD').value),ml=Math.round(+$('#eM').value),ab=+$('#eA').value;if(!(ml>0&&ml<5000&&ab>0&&ab<=96))return;it.id=d.id;it.n=d.n;it.ml=ml;it.abv=ab/100}
+ it.ts=setTime(it.ts,$('#eT').value);S.cur.items.sort((a,b)=>a.ts-b.ts);S.cur.start=Math.min(S.cur.start,S.cur.items[0].ts);save();$('#dlg').hidden=true;render()}
 function renderProf(){$('#wt').value=S.w;document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===S.sex));$('#profP').textContent=T.profP(Math.round(whoMl(prof())*.789))}
 function renderMorning(){
  const s=S.hist[0];
@@ -579,7 +604,7 @@ async function makePdf(b){
 let ac=null;function unlockAudio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}if(ac.state==='suspended')ac.resume()}catch(e){}}
 function beep(){try{if(!ac)return;[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.3);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
 if(!S.tMin)S.tMin=5;
-function setMin(m){S.tMin=Math.min(30,Math.max(1,m));$('#tMin').value=S.tMin;$('#tMinL').textContent=S.tMin+' '+T.min;if(S.tEnd&&S.tEnd>Date.now())startTimer();save();tick()}
+function setMin(m){m=Math.round(m);if(!(m>=1))return;S.tMin=Math.min(180,m);$('#tMin').value=Math.min(30,S.tMin);$('#tMinIn').value=S.tMin;$('#tMinL').textContent=S.tMin+' '+T.min;if(S.tEnd&&S.tEnd>Date.now())startTimer();save();tick()}
 function startTimer(){S.tEnd=Date.now()+S.tMin*60000;S.tRang=false}
 const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 function tick(){
@@ -587,14 +612,16 @@ function tick(){
  if(left!=null&&left>0){el.textContent=mmss(left);el.classList.remove('done');$('#tState').textContent=T.tRun;$('#tStart').textContent=T.tStop}
  else if(left!=null&&left>-600000){el.textContent='00:00';el.classList.add('done');$('#tState').textContent=T.tDone;$('#tStart').textContent=T.tAgain;if(!S.tRang){S.tRang=true;save();beep()}}
  else{el.textContent=mmss(S.tMin*60000);el.classList.remove('done');$('#tState').textContent=T.tRest;$('#tStart').textContent=T.tStart}
+ {const e=S.cur?Math.max(0,Math.floor((now-S.cur.start)/1000)):0;$('#tTot').textContent=Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0')}
  const last=S.cur&&[...S.cur.items].reverse().find(i=>i.k==='set');
  $('#tSince').textContent=last?T.tSince(Math.floor((now-last.ts)/60000)):'';
 }
 $('#tMin').addEventListener('input',e=>setMin(+e.target.value));
+$('#tMinIn').addEventListener('change',e=>setMin(+e.target.value));
 $('#wt').addEventListener('change',e=>{const w=Math.round(+e.target.value);if(w>=30&&w<=250){S.w=w;save()}render()});
 $('#ml').addEventListener('input',render);$('#abv').addEventListener('input',render);
 $('#tChips').innerHTML=[1,3,5,10,15,20,30].map(m=>'<button class="chip" data-tm="'+m+'">'+m+'</button>').join('');
-$('#tMin').value=S.tMin;$('#abv').value=drink.abv;
+$('#tMin').value=Math.min(30,S.tMin);$('#tMinIn').value=S.tMin;$('#abv').value=drink.abv;
 let dp=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function instText(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('#instT').textContent=standalone()?T.instDone:ios?T.instIos+' '+T.instAnd.split('. ').slice(-1)[0]:T.instAnd;$('#instB').hidden=!dp}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;instText()});
