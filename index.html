@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дневник алкаша</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0e0e10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Дневник алкаша">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: шуточный, бодрый, как тренировочный дневник Pruzhina Sport, только про застолье
+   IDEA: тренировочный дневник: упражнения = напитки, тоннаж = литраж, отдых = закусь
+   PICTURE: мужичок в майке-алкоголичке, синеет от белого к красному, синему и тёмно-синему
+   COLOUR and TYPE: чёрный фон, фирменный красный, синий как цель вечера; Russo One + Manrope
+   LAYOUT: персонаж и шкала сверху, дальше подходы, закусь, журнал; вкладки Пьянка / Утро / История; RU / UA */
+:root{color-scheme:dark;--bg:#0e0e10;--card:#18181c;--line:#2a2a31;--ink:#f3f1ee;--mut:#9a98a3;--red:#d7262e;--blue:#3b6fd4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Russo One",Manrope,sans-serif;font-weight:400;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mut{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05}
+header h1 span+span{color:var(--red)}
+.hr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;padding:9px 16px;border-radius:999px;min-height:40px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.lang button{padding:9px 12px;font-weight:800}
+.lang button[aria-pressed=true]{background:var(--ink);color:#111}
+</style>
+<div class="wrap">
+<header>
+  <h1><span data-i="h1a">Дневник</span> <span data-i="h1b">алкаша</span></h1>
+  <div class="hr">
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-t="party" aria-selected="true" data-i="tParty">Пьянка</button>
+    <button role="tab" data-t="morning" aria-selected="false" data-i="tMorning">Утро</button>
+    <button role="tab" data-t="hist" aria-selected="false" data-i="tHist">История</button>
+  </nav>
+  <div class="tabs lang" aria-label="Язык / Мова"><button data-lang="ru" aria-pressed="true">RU</button><button data-lang="uk" aria-pressed="false">UA</button></div>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:330px;background:radial-gradient(circle at 50% 40%,#2a1416,#121214 70%)}
+.pic{position:relative;width:min(210px,60%);aspect-ratio:166/335;border-radius:14px;overflow:hidden;box-shadow:0 18px 30px -12px #000;transform-origin:50% 100%;animation:sway var(--d,6s) ease-in-out infinite}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tint{position:absolute;inset:0;mix-blend-mode:color;opacity:0;transition:opacity .5s,background .5s}
+.stg{position:absolute;left:8px;top:8px;font-family:"Russo One";font-size:18px;background:var(--red);color:#fff;border-radius:8px;padding:2px 9px}
+@keyframes sway{0%,100%{transform:rotate(calc(var(--a,0deg)*-1))}50%{transform:rotate(var(--a,0deg))}}
+.mood{font-family:"Russo One";font-size:22px;text-align:center;margin-top:6px}
+.meter{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0 4px}
+.meter i{height:26px;border-radius:5px;background:#26262c;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#8a8892;transition:background .4s}
+.meter i.on{color:#fff;box-shadow:0 0 12px var(--g),0 0 2px var(--g) inset}
+.meter i.soon{color:#fff;opacity:.55;animation:soon 1.6s ease-in-out infinite}
+@keyframes soon{50%{opacity:.25}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:#111114;border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font-family:"Russo One";font-size:clamp(20px,4vw,28px);font-weight:400;white-space:nowrap}
+.stat small{color:var(--mut);font-size:13px}
+.alarm{display:none;margin-bottom:14px;border-radius:16px;padding:14px 16px;background:#3a0d10;border:2px solid var(--red);font-size:15px}
+.alarm.show{display:block;animation:pulse 1.4s ease-in-out infinite}
+.alarm.crit{background:#0c1a45;border-color:#5b8cff}
+.alarm b{font-family:"Russo One";font-weight:400;font-size:20px;display:block;margin-bottom:4px}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(215,38,46,.3)}}
+.belly{margin-top:10px;font-size:14px;color:var(--mut)}
+.belly strong{color:var(--ink)}
+</style>
+<section id="party">
+<div class="alarm" id="alarm" role="alert"></div>
+<div class="hero">
+  <div class="card stage">
+    <div class="pic" id="guy"><img id="pic" src="img/s1.webp" alt="1"><div class="tint" id="tint"></div><span class="stg" id="stg">1</span></div>
+    <div class="mood" id="mood"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:22px" data-i="meterH">Шкала опьянения</h2>
+      <span class="mut" id="startedAt"></span>
+    </div>
+    <div class="meter" id="meter"></div>
+    <div class="mut" id="nextLvl"></div>
+    <div class="stats">
+      <div class="stat"><small data-i="sVolL">Литраж</small><b id="sVol">0 мл</b></div>
+      <div class="stat"><small data-i="sPureL">Чистый спирт</small><b id="sPure">0 мл</b></div>
+      <div class="stat"><small data-i="sVodkaL">В крови сейчас, на водку</small><b id="sVodka">0 мл</b></div>
+    </div>
+    <div class="belly" id="belly"></div>
+  </div>
+</div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#111114;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--red);background:#2a1215}
+.chip small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.row input{width:110px;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0b0d;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;font-weight:800;background:var(--red);color:#fff}
+.btn.ghost{background:#222228;color:var(--ink);font-weight:600}
+.btn.blue{background:var(--blue)}
+h3{margin:0 0 10px;font-size:17px}
+.cats{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.cats button{border:0;background:#222228;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600}
+.cats button[aria-pressed=true]{background:var(--ink);color:#111}
+.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px}
+@media(max-width:600px){.timer{grid-template-columns:minmax(0,1fr)}}
+.tbig{font-family:"Russo One";font-size:clamp(48px,12vw,72px);line-height:1;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.tbig.done{color:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.timer input[type=range]{width:100%;accent-color:var(--red);height:30px}
+</style>
+<div class="two">
+  <div class="card">
+    <h3 data-i="setH">Подход: выбери напиток</h3>
+    <div class="cats" id="cats"></div>
+    <div class="chips" id="drinks"></div>
+    <div class="row">
+      <input id="ml" type="number" inputmode="numeric" min="1" step="10" value="50" aria-label="ml"><span class="mut">мл</span>
+      <span class="chips" id="presets"></span>
+    </div>
+    <div class="row">
+      <input id="abv" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="40" aria-label="%"><span class="mut" data-i="abvL">% крепость</span>
+      <span class="chips" id="abvs"></span>
+    </div>
+    <div class="mut" id="dnote" style="margin-top:6px"></div>
+    <div class="row"><button class="btn" id="addSet" data-i="addSet">+ Подход</button><button class="btn ghost" id="undo" data-i="undo">Отменить последнее</button></div>
+  </div>
+  <div class="card">
+    <h3 data-i="snackH">Закусь между подходами</h3>
+    <div class="chips" id="snacks"></div>
+    <p class="mut" style="margin:10px 0 0" data-i="snackP">С закусью спирт всасывается медленнее.</p>
+  </div>
+</div>
+<div class="card timer">
+  <div><div class="tbig" id="tLeft">05:00</div><div class="mut" id="tState"></div></div>
+  <div>
+    <label class="mut" for="tMin"><span data-i="restL">Отдых:</span> <b id="tMinL" style="color:var(--ink)">5</b> (1–30)</label>
+    <input type="range" id="tMin" min="1" max="30" step="1" value="5">
+    <div class="row" style="margin-top:6px"><span class="chips" id="tChips"></span><button class="btn" id="tStart">Старт</button></div>
+    <div class="mut" id="tSince" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<style>
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.log li:first-child{border-top:0}
+.log .t{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.log .n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.log .snack{color:#9fd18b}
+.x{border:0;background:none;color:var(--mut);width:36px;height:36px;border-radius:8px;font-size:20px}
+.end{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}
+</style>
+<div class="card" style="margin-top:14px">
+  <h3 data-i="logH">Журнал вечера</h3>
+  <ul class="log" id="log"></ul>
+  <div class="end"><span class="mut" id="logEmpty"></span><button class="btn blue" id="finish" data-i="finish">Закончить вечер и сделать отчёт</button></div>
+</div>
+</section>
+
+<style>
+.hang{display:grid;gap:8px}
+.hang button small{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:4px;font-weight:400}
+.hang button small em{font-style:normal;color:#9fd18b}
+.hang button span{font-weight:700}
+.hang button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;text-align:left;border:1px solid var(--line);background:#111114;border-radius:12px;padding:10px 12px;min-height:56px}
+.hang button b{font-family:"Russo One";font-weight:400;font-size:22px;text-align:center;border-radius:10px;padding:4px 0;color:#fff}
+.hang button[aria-pressed=true]{border-color:var(--red);background:#2a1215}
+</style>
+<section id="morning" hidden>
+  <div class="card">
+    <h2 style="margin:0 0 4px;font-size:26px" data-i="hangH">Шкала хуёвости</h2>
+    <p class="mut" id="mFor" style="margin:0 0 12px"></p>
+    <div class="hang" id="hang"></div>
+  </div>
+</section>
+
+<style>
+.hist{display:grid;gap:10px}
+.hcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.hcard b{font-family:"Russo One";font-weight:400}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;margin-right:6px;background:#26262c}
+.cal{margin-bottom:12px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.calh b{font-family:"Russo One";font-weight:400;font-size:20px;text-transform:capitalize}
+.calh button{border:1px solid var(--line);background:#111114;border-radius:10px;width:44px;height:44px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.grid .wd{text-align:center;font-size:12px;color:var(--mut);padding:2px 0}
+.grid button{aspect-ratio:1;border:1px solid var(--line);background:#111114;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.grid button.drunk{color:#fff;border-color:transparent}
+.grid button.today{outline:2px solid var(--red);outline-offset:-2px}
+.grid button.sel{box-shadow:0 0 0 3px #fff inset}
+.grid button small{font-size:10px;opacity:.9;line-height:1}
+.grid .empty{visibility:hidden}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+</style>
+<section id="hist" hidden>
+  <div class="card cal">
+    <div class="calh"><button id="prevM" aria-label="‹">‹</button><b id="calT"></b><button id="nextM" aria-label="›">›</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i style="background:#2fb84a"></i><span data-i="lgN">в норме</span></span><span><i style="background:#e5483a"></i><span data-i="lgR">покраснел</span></span><span><i style="background:#3b6fd4"></i><span data-i="lgB">посинел</span></span><span><i style="background:#13265e"></i><span data-i="lgD">тёмно-синий</span></span><span data-i="lgH">маленькая цифра — похмелье</span></div>
+    <div class="mut" id="calSum" style="margin-top:8px"></div>
+  </div>
+  <div class="mut" id="histHead" style="margin:0 0 8px"></div>
+  <div class="hist" id="histList"></div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+.modal[hidden]{display:none}
+.modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto}
+#rep{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#111;padding:36px;font:14px/1.45 Manrope,Arial,sans-serif}
+#rep h1{font-family:"Russo One";font-weight:400;font-size:30px;margin:0;color:#111}
+#rep table{width:100%;border-collapse:collapse;margin:14px 0}
+#rep td,#rep th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left}
+#rep .r{text-align:right}
+#rep .box{display:inline-block;border:2px solid #d7262e;border-radius:10px;padding:8px 14px;margin:6px 8px 0 0}
+</style>
+<div class="modal" id="modal" hidden><div class="card" id="mbody"></div></div>
+<div id="rep"></div>
+
+<div class="card" id="inst" style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="icon-192.png" alt="" width="56" height="56" style="border-radius:14px"><div style="flex:1 1 220px"><b data-i="instH">Установить на телефон</b><div class="mut" id="instT"></div></div><button class="btn" id="instB" hidden data-i="instB">Установить</button></div>
+<p class="mut" style="margin-top:22px;font-size:13px" data-i="foot"></p>
+</div>
+
+<script>
+{
+const L={
+ru:{loc:'ru-RU',instH:'Установить на телефон',instB:'Установить',instDone:'Приложение установлено — ищи иконку на экране телефона.',instIos:'iPhone: открой в Safari → кнопка «Поделиться» → «На экран Домой».',instAnd:'Android: нажми «Установить» или меню Chrome ⋮ → «Добавить на гл. экран». Записи хранятся только на твоём телефоне — у каждого свой дневник.',title:'Дневник алкаша',h1a:'Дневник',h1b:'алкаша',tParty:'Пьянка',tMorning:'Утро',tHist:'История',
+ meterH:'Шкала опьянения',sVolL:'Литраж',sPureL:'Чистый спирт',sVodkaL:'В крови сейчас, на водку',setH:'Подход: выбери напиток',abvL:'% крепость',
+ addSet:'+ Подход',undo:'Отменить последнее',snackH:'Закусь между подходами',
+ snackP:'С закусью спирт всасывается медленнее (до 75 мин вместо 20) и частично не доходит до крови. Закусь в желудке со временем «уходит», так что её надо обновлять.',
+ restL:'Отдых:',logH:'Журнал вечера',finish:'Закончить вечер и сделать отчёт',hangH:'Шкала хуёвости',
+ lgN:'в норме',lgR:'покраснел',lgB:'посинел',lgD:'тёмно-синий',lgH:'маленькая цифра — похмелье',
+ foot:'Шуточный дневник, не медицинский прибор. Баллы — мл водки (40%) в крови: 1 = 100 мл … 10 = 800 мл. Опасный уровень — по ВОЗ: 60 г чистого спирта за один раз (≈ 6 стандартных порций по 10 г, ≈ 190 мл водки) считается эпизодом тяжёлого пьянства. Крепость — по таблице ВОЗ и классическим рецептам коктейлей; печень выводит ~10 г спирта в час, полное действие напитка — через 15–45 мин. Если реально дошёл до 9–10 — это уже не к дневнику, а к врачу.',
+ min:'мин',hr:'ч',notStarted:'Вечер ещё не начат',startedAt:'Начало: ',stage:'Стадия',
+ toNext:(n,x)=>'До '+n+' балла: ещё ~'+x+' мл водки в крови. ',max:'Максимум. Дальше только скорая. ',pend:x=>'Ещё всасывается ~'+x+' мл водки. ',
+ sober:(h,m)=>'Протрезвеешь примерно через '+h+' ч '+m+' мин.',toWho:x=>' До опасного уровня по ВОЗ (60 г спирта): ещё ~'+x+' мл водки.',
+ belly:'Закусь в желудке: ',b0:'пусто — всасывается за ~20 мин, бьёт быстро',b1:'есть — всасывается за ~45 мин',b2:'плотно — всасывается за ~75 мин',
+ aWho:'Опасный уровень по ВОЗ',aCrit:'Риск отравления',
+ aBody:g=>'Выпито '+g+' г чистого спирта — больше 60 г за раз. ВОЗ считает это тяжёлым эпизодом пьянства: резко растёт риск травм, отравления и проблем с сердцем. ',
+ aC:n=>'Уже '+n+' стадия — хватит. Вода и спать, а если стало плохо — звони 103.',aN:'Пора тормозить: вода, закусь, пауза.',
+ soon:'ещё всасывается',snack:'Закусь: ',del:'Удалить',sets:(a,b)=>'Подходов: '+a+' · закусей: '+b,logEmpty:'Пока ни одного подхода. Разминка — 50 водки.',
+ dnote:(n,a,ml,p,v)=>n+' '+a+'%: в '+ml+' мл — '+p+' мл чистого спирта (≈'+v+' мл водки)',
+ tRest:'Отдых между подходами',tRun:'Отдыхаем до следующего подхода',tDone:'Отдых окончен — к следующему подходу!',tStart:'Старт',tStop:'Стоп',tAgain:'Заново',tSince:m=>'С последнего подхода прошло '+m+' мин',
+ mFor:(d,s,v)=>'Утро после '+d+' · опьянение было '+s+'/10 · '+v+' · нажми свой пункт',mNone:'Закончи вечер на вкладке «Пьянка» — и утром отметишь тут свой пункт.',todo:'Что делать:',
+ wd:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],eve:['вечер','вечера','вечеров'],calSum:(n,w,v)=>'За месяц: '+n+' '+w+', литраж '+v,calNone:'В этом месяце трезвость. Красавчик.',
+ selDay:'Выбранный день',noDay:'В этот день ничего не пил',again:' · нажми день ещё раз, чтобы показать все',all:'Все вечера',
+ pVol:'Литраж ',pDrunk:'Опьянение ',pHang:'Похмелье ',who:'⚠ ВОЗ',histNone:'Здесь будут твои вечера. Пока чисто — как печень спортсмена.',
+ rH:'Дневник алкаша — отчёт',rPure:'Чистый спирт',rVodka:'На водку',rPeak:'Пик опьянения',rMorning:'Утро',rWho:g=>'⚠ Превышен порог ВОЗ: <b>'+g+' г</b> спирта при пределе 60 г',
+ rTime:'Время',rWhat:'Что',rVol:'Объём',rAlc:'Спирт',rFoot:'Шуточный отчёт. 1 балл = 100 мл водки … 10 баллов = 800 мл.',
+ mH:'Отчёт за вечер',mSets:n=>'подходов: '+n,mDrunk:'опьянение',mTip:'Утром зайди во вкладку «Утро» и отметь шкалу хуёвости — она попадёт в PDF.',
+ pdf:'Скачать PDF',close:'Закрыть',pBuild:'Собираю отчёт…',pOk:'Готово.',pOkDl:'Готово — PDF в загрузках.',pErr:'Не получилось сделать PDF: ',pCancel:'отменено',file:'Дневник алкаша ',
+ cats:['Основное','Коктейли','Шоты'],
+ mood:['Трезвый как стёклышко','Пошло тепло','Расслабон','Душа нараспашку','Красноречие попёрло','Тянет на песни','Обнимашки со всеми','Штормит','Вертолёты','Мордой в оливье','Синий-синий иней'],
+ sn:['Селёдка','Огурец','Оливье','Шуба'],
+ hg:['Лёгкий перегар','Лёгкий перегар, лёгкая головная боль','Средний перегар, умеренная головная боль','Средний перегар, умеренная головная боль, лёгкий тремор','Перегар, сильная головная боль, умеренный тремор','Жёсткий перегар, сильная головная боль, лёгкая тошнота','Конкретный перегар, сильная головная боль, жёсткая тошнота и рвота, конкретный тремор','Жесточайший перегар, головная боль, жесточайший тремор, сильная тошнота, частые позывы рвоты','Всё вышеперечисленное — только пару дней','Околобелочное состояние'],
+ hd:[['Голова ясная, тело бодрое, выдаёт только запах. Работать и тренироваться можно.','стакан воды, нормальный завтрак, жвачка.'],
+ ['Голова чуть тяжёлая, сушит, хочется пить. День в целом рабочий.','0,5–1 л воды, завтрак с белком, прогулка на свежем воздухе.'],
+ ['Голова гудит, сосредоточиться тяжело, во рту сухо, реакция замедлена.','вода или минералка, лёгкая еда, тренировка — только лёгкая кардиошка.'],
+ ['Руки слегка подрагивают, раздражают яркий свет и громкие звуки, настроение на нуле.','вода с электролитами, бульон, отдых. Силовую — на завтра.'],
+ ['Голова раскалывается, слабость, потливость, сердце стучит чаще обычного.','лежать, пить понемногу и часто. Никаких тренировок, за руль нельзя.'],
+ ['К голове добавилась тошнота, на еду смотреть не хочется, всё тело ватное.','вода маленькими глотками, сухарики или бульон, сон. За руль нельзя.'],
+ ['Рвёт, трясёт, организм теряет воду и соли. Сегодня ты не боец.','регидратация по глотку каждые пару минут. Если рвота не стихает и вода не держится — к врачу.'],
+ ['Всё сразу и по максимуму: голова, тряска, частая рвота, сильная слабость.','не опохмеляться. Если несколько часов не получается удержать воду — врач или 103.'],
+ ['Отходняк затянулся на два дня и больше: бессонница, тревога, давление скачет.','это уже не шутки — к врачу, сам не вытянешь.'],
+ ['Трясёт, страшно без причины, не спится, может что-то мерещиться.','опасно для жизни — сразу звонить 103.']]},
+uk:{loc:'uk-UA',instH:'Встановити на телефон',instB:'Встановити',instDone:'Застосунок встановлено — шукай іконку на екрані телефона.',instIos:'iPhone: відкрий у Safari → кнопка «Поділитися» → «На початковий екран».',instAnd:'Android: натисни «Встановити» або меню Chrome ⋮ → «Додати на головний екран». Записи зберігаються лише на твоєму телефоні — у кожного свій щоденник.',title:'Щоденник алкаша',h1a:'Щоденник',h1b:'алкаша',tParty:'Пиятика',tMorning:'Ранок',tHist:'Історія',
+ meterH:'Шкала сп’яніння',sVolL:'Літраж',sPureL:'Чистий спирт',sVodkaL:'У крові зараз, на горілку',setH:'Підхід: обери напій',abvL:'% міцність',
+ addSet:'+ Підхід',undo:'Скасувати останнє',snackH:'Закусь між підходами',
+ snackP:'Із закуссю спирт всмоктується повільніше (до 75 хв замість 20) і частково не доходить до крові. Закусь у шлунку з часом «іде», тож її треба оновлювати.',
+ restL:'Відпочинок:',logH:'Журнал вечора',finish:'Завершити вечір і зробити звіт',hangH:'Шкала хуйовості',
+ lgN:'у нормі',lgR:'почервонів',lgB:'посинів',lgD:'темно-синій',lgH:'маленька цифра — похмілля',
+ foot:'Жартівливий щоденник, не медичний прилад. Бали — мл горілки (40%) у крові: 1 = 100 мл … 10 = 800 мл. Небезпечний рівень — за ВООЗ: 60 г чистого спирту за один раз (≈ 6 стандартних порцій по 10 г, ≈ 190 мл горілки) вважається епізодом важкого пияцтва. Міцність — за таблицею ВООЗ і класичними рецептами коктейлів; печінка виводить ~10 г спирту на годину, повна дія напою — через 15–45 хв. Якщо реально дійшов до 9–10 — це вже не до щоденника, а до лікаря.',
+ min:'хв',hr:'год',notStarted:'Вечір ще не почато',startedAt:'Початок: ',stage:'Стадія',
+ toNext:(n,x)=>'До '+n+' бала: ще ~'+x+' мл горілки в крові. ',max:'Максимум. Далі тільки швидка. ',pend:x=>'Ще всмоктується ~'+x+' мл горілки. ',
+ sober:(h,m)=>'Протверезієш приблизно через '+h+' год '+m+' хв.',toWho:x=>' До небезпечного рівня за ВООЗ (60 г спирту): ще ~'+x+' мл горілки.',
+ belly:'Закусь у шлунку: ',b0:'порожньо — всмоктується за ~20 хв, б’є швидко',b1:'є — всмоктується за ~45 хв',b2:'щільно — всмоктується за ~75 хв',
+ aWho:'Небезпечний рівень за ВООЗ',aCrit:'Ризик отруєння',
+ aBody:g=>'Випито '+g+' г чистого спирту — понад 60 г за раз. ВООЗ вважає це важким епізодом пияцтва: різко зростає ризик травм, отруєння та проблем із серцем. ',
+ aC:n=>'Уже '+n+' стадія — досить. Вода і спати, а якщо стало погано — дзвони 103.',aN:'Час гальмувати: вода, закусь, пауза.',
+ soon:'ще всмоктується',snack:'Закусь: ',del:'Видалити',sets:(a,b)=>'Підходів: '+a+' · закусей: '+b,logEmpty:'Поки жодного підходу. Розминка — 50 горілки.',
+ dnote:(n,a,ml,p,v)=>n+' '+a+'%: у '+ml+' мл — '+p+' мл чистого спирту (≈'+v+' мл горілки)',
+ tRest:'Відпочинок між підходами',tRun:'Відпочиваємо до наступного підходу',tDone:'Відпочинок закінчено — до наступного підходу!',tStart:'Старт',tStop:'Стоп',tAgain:'Знову',tSince:m=>'Від останнього підходу минуло '+m+' хв',
+ mFor:(d,s,v)=>'Ранок після '+d+' · сп’яніння було '+s+'/10 · '+v+' · натисни свій пункт',mNone:'Заверши вечір на вкладці «Пиятика» — і зранку відмітиш тут свій пункт.',todo:'Що робити:',
+ wd:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],eve:['вечір','вечори','вечорів'],calSum:(n,w,v)=>'За місяць: '+n+' '+w+', літраж '+v,calNone:'Цього місяця тверезість. Красень.',
+ selDay:'Обраний день',noDay:'Цього дня нічого не пив',again:' · натисни день ще раз, щоб показати всі',all:'Усі вечори',
+ pVol:'Літраж ',pDrunk:'Сп’яніння ',pHang:'Похмілля ',who:'⚠ ВООЗ',histNone:'Тут будуть твої вечори. Поки чисто — як печінка спортсмена.',
+ rH:'Щоденник алкаша — звіт',rPure:'Чистий спирт',rVodka:'На горілку',rPeak:'Пік сп’яніння',rMorning:'Ранок',rWho:g=>'⚠ Перевищено поріг ВООЗ: <b>'+g+' г</b> спирту при межі 60 г',
+ rTime:'Час',rWhat:'Що',rVol:'Об’єм',rAlc:'Спирт',rFoot:'Жартівливий звіт. 1 бал = 100 мл горілки … 10 балів = 800 мл.',
+ mH:'Звіт за вечір',mSets:n=>'підходів: '+n,mDrunk:'сп’яніння',mTip:'Зранку зайди у вкладку «Ранок» і відміть шкалу хуйовості — вона потрапить у PDF.',
+ pdf:'Завантажити PDF',close:'Закрити',pBuild:'Збираю звіт…',pOk:'Готово.',pOkDl:'Готово — PDF у завантаженнях.',pErr:'Не вдалося зробити PDF: ',pCancel:'скасовано',file:'Щоденник алкаша ',
+ cats:['Основне','Коктейлі','Шоти'],
+ mood:['Тверезий як скельце','Пішло тепло','Розслабон','Душа навстіж','Красномовство поперло','Тягне на пісні','Обіймашки з усіма','Штормить','Вертольоти','Мордою в олів’є','Синій-синій іній'],
+ sn:['Оселедець','Огірок','Олів’є','Шуба'],
+ hg:['Легкий перегар','Легкий перегар, легкий головний біль','Середній перегар, помірний головний біль','Середній перегар, помірний головний біль, легкий тремор','Перегар, сильний головний біль, помірний тремор','Жорсткий перегар, сильний головний біль, легка нудота','Конкретний перегар, сильний головний біль, жорстка нудота й блювання, конкретний тремор','Найжорстокіший перегар, головний біль, найжорстокіший тремор, сильна нудота, часті позиви до блювання','Усе вищеперелічене — тільки пару днів','Передбілочний стан'],
+ hd:[['Голова ясна, тіло бадьоре, видає тільки запах. Працювати й тренуватися можна.','склянка води, нормальний сніданок, жуйка.'],
+ ['Голова трохи важка, сушить, хочеться пити. День загалом робочий.','0,5–1 л води, сніданок із білком, прогулянка на свіжому повітрі.'],
+ ['Голова гуде, зосередитися важко, у роті сухо, реакція сповільнена.','вода або мінералка, легка їжа, тренування — тільки легке кардіо.'],
+ ['Руки злегка тремтять, дратують яскраве світло й гучні звуки, настрій на нулі.','вода з електролітами, бульйон, відпочинок. Силове — на завтра.'],
+ ['Голова розколюється, слабкість, пітливість, серце б’ється частіше, ніж зазвичай.','лежати, пити потроху й часто. Жодних тренувань, за кермо не можна.'],
+ ['До голови додалася нудота, на їжу дивитися не хочеться, усе тіло ватне.','вода маленькими ковтками, сухарики або бульйон, сон. За кермо не можна.'],
+ ['Блює, трусить, організм втрачає воду й солі. Сьогодні ти не боєць.','регідратація по ковтку кожні кілька хвилин. Якщо блювання не вщухає і вода не тримається — до лікаря.'],
+ ['Усе одразу й по максимуму: голова, трусіння, часте блювання, сильна слабкість.','не похмелятися. Якщо кілька годин не вдається втримати воду — лікар або 103.'],
+ ['Відходняк затягнувся на два дні й більше: безсоння, тривога, тиск скаче.','це вже не жарти — до лікаря, сам не витягнеш.'],
+ ['Трусить, страшно без причини, не спиться, може щось ввижатися.','небезпечно для життя — одразу дзвонити 103.']]}};
+const DR=[
+ {c:'base',id:'beer',n:'Пиво',u:'Пиво',abv:5,ml:500,p:[330,500,1000],a:[4.5,5,8]},
+ {c:'base',id:'wine',n:'Вино',u:'Вино',abv:12,ml:150,p:[100,150,250],a:[11,12,13]},
+ {c:'base',id:'champ',n:'Шампанское',u:'Шампанське',abv:11.5,ml:150,p:[100,150,200],a:[10.5,11.5,12.5]},
+ {c:'base',id:'fort',n:'Креплёное вино',u:'Кріплене вино',abv:18,ml:100,p:[60,100,200],a:[16,18,20,22]},
+ {c:'base',id:'cognac',n:'Коньяк',u:'Коньяк',abv:40,ml:50,p:[30,50,100],a:[40,42]},
+ {c:'base',id:'whisky',n:'Виски',u:'Віскі',abv:40,ml:50,p:[30,50,100],a:[40,43]},
+ {c:'base',id:'vodka',n:'Водка',u:'Горілка',abv:40,ml:50,p:[50,100,150],a:[38,40,45]},
+ {c:'base',id:'rum',n:'Ром',u:'Ром',abv:40,ml:50,p:[30,50,100],a:[37.5,40]},
+ {c:'cock',id:'mojito',n:'Мохито',u:'Мохіто',abv:8,ml:250,p:[250,350],a:[8]},
+ {c:'cock',id:'cuba',n:'Куба либре',u:'Куба лібре',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'gt',n:'Джин-тоник',u:'Джин-тонік',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'screw',n:'Отвёртка',u:'Викрутка',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'lit',n:'Лонг-Айленд',u:'Лонг-Айленд',abv:14,ml:250,p:[250,350],a:[14]},
+ {c:'cock',id:'marg',n:'Маргарита',u:'Маргарита',abv:22,ml:120,p:[120,180],a:[22]},
+ {c:'cock',id:'cosmo',n:'Космополитен',u:'Космополітен',abv:18,ml:120,p:[120,180],a:[18]},
+ {c:'cock',id:'pina',n:'Пина колада',u:'Піна колада',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'mary',n:'Кровавая Мэри',u:'Кривава Мері',abv:10,ml:180,p:[180,250],a:[10]},
+ {c:'cock',id:'wrus',n:'Белый русский',u:'Білий росіянин',abv:20,ml:120,p:[120,180],a:[20]},
+ {c:'cock',id:'aperol',n:'Апероль шприц',u:'Апероль шприц',abv:9,ml:180,p:[180,250],a:[9]},
+ {c:'cock',id:'sunrise',n:'Текила санрайз',u:'Текіла санрайз',abv:11,ml:170,p:[170,250],a:[11]},
+ {c:'shot',id:'teq',n:'Текила',u:'Текіла',abv:38,ml:50,p:[30,50],a:[38,40]},
+ {c:'shot',id:'samb',n:'Самбука',u:'Самбука',abv:40,ml:50,p:[30,50],a:[38,40,42]},
+ {c:'shot',id:'jag',n:'Ягермейстер',u:'Єгермейстер',abv:35,ml:40,p:[30,40,50],a:[35]},
+ {c:'shot',id:'b52',n:'Б-52',u:'Б-52',abv:26,ml:60,p:[45,60],a:[26]},
+ {c:'shot',id:'hiro',n:'Хиросима',u:'Хіросіма',abv:38,ml:50,p:[50],a:[38]},
+ {c:'shot',id:'boyar',n:'Боярский',u:'Боярський',abv:20,ml:50,p:[50],a:[20]},
+ {c:'shot',id:'mex',n:'Зелёный мексиканец',u:'Зелений мексиканець',abv:29,ml:50,p:[50],a:[29]},
+ {c:'shot',id:'abs',n:'Абсент',u:'Абсент',abv:70,ml:30,p:[20,30,50],a:[55,70]},
+ {c:'shot',id:'jbomb',n:'Ягербомб',u:'Єгербомб',abv:6,ml:240,p:[240],a:[6]}];
+const CATS=['base','cock','shot'];
+let cat='base';
+const TH=[100,200,250,300,350,400,500,600,700,800];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={cur:null,hist:[]};
+try{const raw=localStorage.getItem('litrobilder');if(raw)S=JSON.parse(raw)}catch(e){}
+const save=()=>{try{localStorage.setItem('litrobilder',JSON.stringify(S))}catch(e){}};
+let lang=S.lang==='uk'?'uk':'ru',T=L[lang];
+let drink=DR.find(d=>d.id==='vodka');
+const dn=d=>lang==='uk'?d.u:d.n;
+// имя в журнале: по id напитка, иначе по сохранённому русскому названию
+function itName(it){if(it.k==='snack'){const i=L.ru.sn.indexOf(it.n);return i>=0?T.sn[i]:it.n}const d=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n);return d?dn(d):it.n}
+
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const STOPS=[[0,'#f4e9dc'],[4,'#e5483a'],[7,'#3b6fd4'],[10,'#13265e']];
+function grad(P,v){if(v<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++){if(v<=P[i][0]){const[a0,c0]=P[i-1],[a1,c1]=P[i];const t=(v-a0)/(a1-a0),A=hex(c0),B=hex(c1);return'rgb('+A.map((x,k)=>Math.round(x+(B[k]-x)*t)).join(',')+')'}}return P[P.length-1][1]}
+function skinAt(v){return grad(STOPS,v)}
+// шкала: зелёный → красный → синий → тёмно-синий
+const SCALE=[[1,'#2fb84a'],[2,'#5cbf3a'],[4,'#e5483a'],[7,'#3b6fd4'],[10,'#13265e']];
+function scaleAt(v){return grad(SCALE,v)}
+
+const WHO_ML=60/0.789; // ВОЗ: 60 г чистого спирта за раз = эпизод тяжёлого пьянства (≈ 76 мл спирта ≈ 190 мл водки)
+const ELIM=12.7; // мл чистого спирта в час ≈ 10 г = 1 стандартная порция ВОЗ
+function calc(items,until){
+ until=until||Date.now();let vol=0,pure=0;const sets=[],snacks=[];
+ for(const it of items){if(it.k==='snack')snacks.push(it.ts);else{const p=it.ml*it.abv;vol+=it.ml;pure+=p;sets.push({t:it.ts,p})}}
+ const foodAt=t=>snacks.reduce((a,x)=>x<=t?a+Math.exp(-(t-x)/5400000):a,0);
+ const sc=v=>TH.filter(x=>v/.4>=x).length;
+ if(!sets.length)return{vol,pure,vodka:0,body:0,bodyV:0,pend:0,score:0,peak:0,food:foodAt(until),sober:0};
+ for(const x of sets){const f=foodAt(x.t);x.A=(f<.3?20:f<1.2?45:75)*60000;x.bio=f<.3?1:f<1.2?.9:.8}
+ let t=Math.max(Math.min(...sets.map(x=>x.t)),until-72*3600000),body=0,peak=0,prev=0,abs=0;
+ for(;t<=until+1;t+=60000){abs=0;for(const x of sets)if(t>x.t)abs+=x.p*x.bio*Math.min(1,(t-x.t)/x.A);body=Math.max(0,body+(abs-prev)-ELIM/60);prev=abs;if(body>peak)peak=body}
+ const tot=sets.reduce((a,x)=>a+x.p*x.bio,0);
+ return{vol,pure,vodka:pure/.4,body,bodyV:body/.4,pend:Math.max(0,tot-abs),score:sc(body),peak:sc(peak),food:foodAt(until),sober:(body+Math.max(0,tot-abs))/ELIM*60};
+}
+const fmt=n=>n>=1000?(n/1000).toFixed(2).replace(/\.?0+$/,'')+' л':Math.round(n)+' мл';
+const tm=ts=>new Date(ts).toLocaleTimeString(T.loc,{hour:'2-digit',minute:'2-digit'});
+const dt=ts=>new Date(ts).toLocaleDateString(T.loc,{day:'numeric',month:'long',year:'numeric'});
+const pct=a=>String(+(a*100).toFixed(1)).replace('.',',');
+
+const IMGS=[1,2,3,4,5,6,7,8,9,10].map(i=>{const im=new Image();im.src='img/s'+i+'.webp';return im.src});
+function drawGuy(sc){
+ const st=sc?Math.min(10,sc+1):1,pic=$('#pic');if(pic.getAttribute('src')!=='img/s'+st+'.webp')pic.setAttribute('src','img/s'+st+'.webp');pic.alt=T.stage+' '+st;
+ $('#stg').textContent=st;const t=$('#tint');t.style.background=skinAt(sc);t.style.opacity=sc?(.18+sc*.03).toFixed(2):0;
+ const g=$('#guy');g.style.setProperty('--a',(sc*.6)+'deg');g.style.setProperty('--d',(sc?Math.max(1.6,4.5-sc*.3):6)+'s');
+}
+
+function applyLang(){
+ T=L[lang];document.documentElement.lang=lang;document.title=T.title;
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=T[el.dataset.i];if(typeof v==='string')el.textContent=v});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('#tMinL').textContent=S.tMin+' '+T.min;
+ instText();
+ render();tick();
+}
+
+function render(){
+ const cur=S.cur,items=cur?cur.items:[],r=calc(items);
+ const pr=TH.filter(x=>(r.body+r.pend)/.4>=x).length; // стадия по всему выпитому (с учётом того, что ещё всасывается)
+ drawGuy(pr);$('#mood').textContent=T.mood[pr];$('#mood').style.color=pr?skinAt(Math.max(pr,3)):'';
+ $('#meter').innerHTML=TH.map((t,i)=>{const c=scaleAt(i+1);return i<r.score?'<i class="on" style="background:'+c+';--g:'+c+'">'+(i+1)+'</i>':i<pr?'<i class="soon" style="background:'+c+'" title="'+T.soon+'">'+(i+1)+'</i>':'<i>'+(i+1)+'</i>'}).join('');
+ const nx=TH[r.score];
+ let nl=(nx?T.toNext(r.score+1,Math.max(0,Math.ceil(nx-r.bodyV))):T.max)+(r.pend>1?T.pend(Math.round(r.pend/.4)):'')+(r.sober>1?T.sober(Math.floor(r.sober/60),Math.round(r.sober%60)):'');
+ if(r.pure<WHO_ML&&r.pure>0)nl+=T.toWho(Math.ceil((WHO_ML-r.pure)/.4));
+ $('#nextLvl').textContent=nl;
+ const al=$('#alarm');
+ if(cur&&r.pure>=WHO_ML){const crit=pr>=8,gr=Math.round(r.pure*.789);
+  al.className='alarm show'+(crit?' crit':'');
+  al.innerHTML='<b>⚠ '+(crit?T.aCrit:T.aWho)+'</b>'+T.aBody(gr)+(crit?T.aC(pr):T.aN);
+  const lvl=crit?2:1;if((cur.warned||0)<lvl){cur.warned=lvl;save();beep()}}
+ else al.className='alarm';
+ $('#sVol').textContent=fmt(r.vol);$('#sPure').textContent=Math.round(r.pure)+' мл';$('#sVodka').textContent=Math.round(r.bodyV)+' мл';
+ $('#belly').innerHTML=T.belly+'<strong>'+(r.food<.3?T.b0:r.food<1.2?T.b1:T.b2)+'</strong>';
+ $('#startedAt').textContent=cur?T.startedAt+tm(cur.start):T.notStarted;
+ $('#log').innerHTML=items.map((it,i)=>it.k==='snack'?'<li><span class="t">'+tm(it.ts)+'</span><span class="snack">'+T.snack+esc(itName(it))+'</span><span></span><button class="x" data-del="'+i+'" aria-label="'+T.del+'">×</button></li>':'<li><span class="t">'+tm(it.ts)+'</span><span><b>'+esc(itName(it))+'</b> <span class="mut">'+pct(it.abv)+'%</span></span><span class="n">'+it.ml+' мл</span><button class="x" data-del="'+i+'" aria-label="'+T.del+'">×</button></li>').join('');
+ $('#logEmpty').textContent=items.length?T.sets(items.filter(i=>i.k==='set').length,items.filter(i=>i.k==='snack').length):T.logEmpty;
+ $('#cats').innerHTML=CATS.map((c,i)=>'<button data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+T.cats[i]+'</button>').join('');
+ $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
+ $('#presets').innerHTML=drink.p.map(p=>'<button class="chip" data-p="'+p+'">'+p+'</button>').join('');
+ $('#abvs').innerHTML=drink.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('');
+ const ab=+$('#abv').value||drink.abv,ml=+$('#ml').value||0;$('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40));
+ $('#snacks').innerHTML=L.ru.sn.map((s,i)=>'<button class="chip" data-s="'+s+'">'+T.sn[i]+'</button>').join('');
+ renderMorning();renderHist();
+}
+function add(it){if(!S.cur)S.cur={start:Date.now(),items:[]};it.ts=Date.now();S.cur.items.push(it);save();render()}
+function showTab(id){document.querySelectorAll('.tabs button[data-t]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===id));['party','morning','hist'].forEach(k=>$('#'+k).hidden=k!==id)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lang){lang=b.dataset.lang;S.lang=lang;save();applyLang();return}
+ if(b.dataset.t){showTab(b.dataset.t);return}
+ if(b.dataset.cat){cat=b.dataset.cat;render();return}
+ if(b.dataset.d){drink=DR.find(d=>d.id===b.dataset.d);$('#ml').value=drink.ml;$('#abv').value=drink.abv;render();return}
+ if(b.dataset.p){$('#ml').value=b.dataset.p;render();return}
+ if(b.dataset.a){$('#abv').value=b.dataset.a;render();return}
+ if(b.dataset.tm){setMin(+b.dataset.tm);return}
+ if(b.id==='tStart'){unlockAudio();if(S.tEnd&&S.tEnd>Date.now()){S.tEnd=null}else startTimer();save();tick();return}
+ if(b.dataset.s){add({k:'snack',n:b.dataset.s});return}
+ if(b.dataset.del!=null){S.cur.items.splice(+b.dataset.del,1);save();render();return}
+ if(b.dataset.h){const s=S.hist.find(x=>x.id===b.dataset.sid);if(s){s.hang=+b.dataset.h;save();render()}return}
+ if(b.dataset.rep){openReport(S.hist.find(x=>x.id===b.dataset.rep));return}
+ if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96){add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});startTimer();save();tick()}return}
+ if(b.id==='undo'){if(S.cur&&S.cur.items.length){S.cur.items.pop();save();render()}return}
+ if(b.id==='finish'){if(!S.cur||!S.cur.items.some(i=>i.k==='set'))return;const r=calc(S.cur.items);const s={id:String(Date.now()),start:S.cur.start,end:Date.now(),items:S.cur.items,score:r.peak,hang:null};S.hist.unshift(s);S.cur=null;save();render();openReport(s);return}
+ if(b.dataset.day){selDay=selDay===b.dataset.day?null:b.dataset.day;renderHist();return}
+ if(b.id==='prevM'||b.id==='nextM'){calM+=b.id==='prevM'?-1:1;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}selDay=null;renderHist();return}
+ if(b.id==='close'){$('#modal').hidden=true;return}
+ if(b.id==='pdf'){makePdf(b);return}
+});
+
+function renderMorning(){
+ const s=S.hist[0];
+ $('#mFor').textContent=s?T.mFor(dt(s.start),s.score,fmt(calc(s.items).vol)):T.mNone;
+ $('#hang').innerHTML=T.hg.map((h,i)=>'<button data-h="'+(i+1)+'" data-sid="'+(s?s.id:'')+'" aria-pressed="'+(!!s&&s.hang===i+1)+'"><b style="background:'+scaleAt(i+1)+'">'+(i+1)+'</b><span>'+h+'<small>'+T.hd[i][0]+'<br><em>'+T.todo+'</em> '+T.hd[i][1]+'</small></span></button>').join('');
+}
+let calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=null;
+const dkey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function renderHist(){
+ const by={};for(const s of S.hist){const k=dkey(s.start);(by[k]=by[k]||[]).push(s)}
+ const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),off=(first.getDay()+6)%7,tk=dkey(Date.now());
+ $('#calT').textContent=first.toLocaleDateString(T.loc,{month:'long',year:'numeric'});
+ let h=T.wd.map(w=>'<span class="wd">'+w+'</span>').join('')+'<span class="empty"></span>'.repeat(off);
+ let nDays=0,vol=0;
+ for(let d=1;d<=days;d++){const k=calY+'-'+(calM+1)+'-'+d,ss=by[k];let st='',cls='',sub='';
+  if(ss){const sc=Math.max(...ss.map(x=>x.score)),hg=Math.max(0,...ss.map(x=>x.hang||0));cls=' drunk';st=' style="background:'+scaleAt(Math.max(sc,1))+'"';sub=hg?'<small>'+hg+'</small>':'';nDays++;ss.forEach(x=>vol+=calc(x.items).vol)}
+  h+='<button data-day="'+k+'" class="'+cls+(k===tk?' today':'')+(k===selDay?' sel':'')+'"'+st+'>'+d+sub+'</button>'}
+ $('#grid').innerHTML=h;
+ const w=T.eve[nDays%10===1&&nDays%100!==11?0:nDays%10>=2&&nDays%10<=4&&(nDays%100<10||nDays%100>=20)?1:2];
+ $('#calSum').textContent=nDays?T.calSum(nDays,w,fmt(vol)):T.calNone;
+ const list=selDay?(by[selDay]||[]):S.hist;
+ $('#histHead').textContent=selDay?(list.length?T.selDay:T.noDay)+T.again:T.all;
+ $('#histList').innerHTML=list.length?list.map(s=>{const r=calc(s.items);return'<div class="card hcard"><div><b>'+dt(s.start)+'</b> <span class="mut">'+tm(s.start)+'–'+tm(s.end)+'</span><div style="margin-top:6px"><span class="pill">'+T.pVol+fmt(r.vol)+'</span><span class="pill" style="background:'+scaleAt(Math.max(s.score,1))+';color:#fff">'+T.pDrunk+s.score+'/10</span><span class="pill">'+T.pHang+(s.hang?s.hang+'/10':'—')+'</span>'+(r.pure>=WHO_ML?'<span class="pill" style="background:#d7262e;color:#fff">'+T.who+'</span>':'')+'</div></div><button class="btn ghost" data-rep="'+s.id+'">PDF</button></div>'}).join(''):(selDay?'':'<div class="card mut">'+T.histNone+'</div>');
+}
+
+let repS=null;
+function repHtml(s){const r=calc(s.items);return'<h1>'+T.rH+'</h1><div style="color:#666">'+dt(s.start)+', '+tm(s.start)+'–'+tm(s.end)+'</div>'+
+ '<div><span class="box">'+T.sVolL+': <b>'+fmt(r.vol)+'</b></span><span class="box">'+T.rPure+': <b>'+Math.round(r.pure)+' мл</b></span><span class="box">'+T.rVodka+': <b>'+Math.round(r.vodka)+' мл</b></span><span class="box">'+T.rPeak+': <b>'+s.score+'/10</b> — '+T.mood[s.score]+'</span>'+(r.pure>=WHO_ML?'<span class="box" style="background:#d7262e;color:#fff">'+T.rWho(Math.round(r.pure*.789))+'</span>':'')+(s.hang?'<span class="box">'+T.rMorning+': <b>'+s.hang+'/10</b> — '+T.hg[s.hang-1]+'</span>':'')+'</div>'+
+ '<table><tr><th>'+T.rTime+'</th><th>'+T.rWhat+'</th><th class="r">'+T.rVol+'</th><th class="r">'+T.rAlc+'</th></tr>'+s.items.map(it=>it.k==='snack'?'<tr><td>'+tm(it.ts)+'</td><td style="color:#3d8a2a">'+T.snack+esc(itName(it))+'</td><td></td><td></td></tr>':'<tr><td>'+tm(it.ts)+'</td><td>'+esc(itName(it))+' '+pct(it.abv)+'%</td><td class="r">'+it.ml+' мл</td><td class="r">'+Math.round(it.ml*it.abv)+' мл</td></tr>').join('')+'</table><div style="color:#888;font-size:12px">'+T.rFoot+'</div>'}
+function openReport(s){if(!s)return;repS=s;const r=calc(s.items);
+ $('#mbody').innerHTML='<h2 style="margin:0 0 8px">'+T.mH+'</h2><p class="mut" style="margin:0 0 10px">'+dt(s.start)+' · '+T.mSets(s.items.filter(i=>i.k==='set').length)+' · '+fmt(r.vol)+' · '+T.mDrunk+' '+s.score+'/10</p><p style="margin:0 0 14px">'+T.mTip+'</p><div class="row"><button class="btn" id="pdf">'+T.pdf+'</button><button class="btn ghost" id="close">'+T.close+'</button></div><p class="mut" id="pdfMsg" style="margin:10px 0 0"></p>';
+ $('#modal').hidden=false}
+function loadLib(){return new Promise((ok,no)=>{if(window.html2pdf)return ok();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function makePdf(b){
+ const msg=$('#pdfMsg');b.disabled=true;msg.textContent=T.pBuild;
+ try{
+  const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+  await loadLib();const el=$('#rep');el.innerHTML=repHtml(repS);
+  const blob=await html2pdf().set({margin:8,filename:'otchet.pdf',html2canvas:{scale:2,backgroundColor:'#fff'},jsPDF:{format:'a4'}}).from(el).outputPdf('blob');
+  const name=T.file+new Date(repS.start).toLocaleDateString(T.loc)+'.pdf';
+  if(dl){await dl.save({filename:name,data:blob});msg.textContent=T.pOk}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T.pOkDl}
+ }catch(e){msg.textContent=T.pErr+(e&&e.message?e.message:T.pCancel)}
+ b.disabled=false}
+let ac=null;function unlockAudio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}if(ac.state==='suspended')ac.resume()}catch(e){}}
+function beep(){try{if(!ac)return;[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.3);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+if(!S.tMin)S.tMin=5;
+function setMin(m){S.tMin=Math.min(30,Math.max(1,m));$('#tMin').value=S.tMin;$('#tMinL').textContent=S.tMin+' '+T.min;if(S.tEnd&&S.tEnd>Date.now())startTimer();save();tick()}
+function startTimer(){S.tEnd=Date.now()+S.tMin*60000;S.tRang=false}
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+function tick(){
+ const now=Date.now(),left=S.tEnd?S.tEnd-now:null,el=$('#tLeft');
+ if(left!=null&&left>0){el.textContent=mmss(left);el.classList.remove('done');$('#tState').textContent=T.tRun;$('#tStart').textContent=T.tStop}
+ else if(left!=null&&left>-600000){el.textContent='00:00';el.classList.add('done');$('#tState').textContent=T.tDone;$('#tStart').textContent=T.tAgain;if(!S.tRang){S.tRang=true;save();beep()}}
+ else{el.textContent=mmss(S.tMin*60000);el.classList.remove('done');$('#tState').textContent=T.tRest;$('#tStart').textContent=T.tStart}
+ const last=S.cur&&[...S.cur.items].reverse().find(i=>i.k==='set');
+ $('#tSince').textContent=last?T.tSince(Math.floor((now-last.ts)/60000)):'';
+}
+$('#tMin').addEventListener('input',e=>setMin(+e.target.value));
+$('#ml').addEventListener('input',render);$('#abv').addEventListener('input',render);
+$('#tChips').innerHTML=[1,3,5,10,15,20,30].map(m=>'<button class="chip" data-tm="'+m+'">'+m+'</button>').join('');
+$('#tMin').value=S.tMin;$('#abv').value=drink.abv;
+let dp=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function instText(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('#instT').textContent=standalone()?T.instDone:ios?T.instIos+' '+T.instAnd.split('. ').slice(-1)[0]:T.instAnd;$('#instB').hidden=!dp}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;instText()});
+addEventListener('appinstalled',()=>{dp=null;instText()});
+document.addEventListener('click',async e=>{if(e.target.closest('#instB')&&dp){dp.prompt();await dp.userChoice;dp=null;instText()}});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+applyLang();
+{const h=new Date().getHours(),s=S.hist[0];if(!S.cur&&s&&!s.hang&&Date.now()-s.end<20*3600000&&h>=5&&h<16)showTab('morning')}
+setInterval(tick,1000);setInterval(()=>{if(S.cur&&!$('#party').hidden)render()},20000);
+}
+</script>
+</body>
+</html>
