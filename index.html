@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Дневник алкаша</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" id="mf" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0e0e10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Дневник алкаша">
+<meta name="apple-mobile-web-app-title" id="aat" content="Дневник алкаша">
+<script>try{if((JSON.parse(localStorage.getItem('litrobilder')||'{}')).lang==='uk'){document.getElementById('mf').href='manifest-uk.json';document.getElementById('aat').content='Щоденник алкаша';document.title='Щоденник алкаша';document.documentElement.lang='uk'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -665,7 +666,7 @@ function drawGuy(sc){
 }
 
 function applyLang(){
- T=L[lang];document.documentElement.lang=lang;document.title=T.title;
+ T=L[lang];document.documentElement.lang=lang;document.title=T.title;$('#mf').href=lang==='uk'?'manifest-uk.json':'manifest.json';$('#aat').content=T.title;
  document.querySelectorAll('[data-i]').forEach(el=>{const v=T[el.dataset.i];if(typeof v==='string')el.textContent=v});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('#tMinL').textContent=S.tMin+' '+T.min;
