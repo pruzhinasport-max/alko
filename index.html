@@ -194,6 +194,11 @@ h3{margin:0 0 10px;font-size:17px}
     <div class="row" style="margin-top:4px"><button class="btn" id="snOpen" data-i="snOpen">🍽 Выбрать закусь</button><button class="btn ghost" id="snMic" data-i="snMic">🎤 Голосом</button></div><div class="chips" id="snacks" style="margin-top:10px"></div>
     <p class="mut" style="margin:10px 0 0" data-i="snackP">С закусью спирт всасывается медленнее.</p>
   </div>
+  <div class="card">
+    <h3 data-i="sdH">🥤 Запивон (без алкоголя)</h3>
+    <div class="row" style="margin-top:4px"><button class="btn" id="sdOpen" data-i="sdOpen">🥤 Выбрать напиток</button><button class="btn ghost" id="sdMic" data-i="snMic">🎤 Голосом</button></div>
+    <p class="mut" style="margin:10px 0 0" data-i="sdP"></p>
+  </div>
 </div>
 <div class="card timer">
   <div><div class="tot"><span class="mut" data-i="total">Вечер идёт</span><b id="tTot">0:00:00</b></div><div class="tbig" id="tLeft">05:00</div><div class="mut" id="tState"></div></div>
@@ -212,6 +217,7 @@ h3{margin:0 0 10px;font-size:17px}
 .log .t{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
 .log .n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .log .snack{color:#9fd18b}
+.log .soft{color:#7cc3ff}
 .x{border:0;background:#1f1f25;color:var(--ink);width:40px;height:40px;border-radius:10px;font-size:18px}
 .x:disabled{opacity:.25}
 .x.del{color:#ff6b72}
@@ -231,6 +237,7 @@ h3{margin:0 0 10px;font-size:17px}
 <div class="card kcal" style="margin-top:14px">
   <h3 data-i="kcH">🔥 Калории вечера</h3>
   <div class="krow"><span data-i="kcFood">🥒 Закусь</span><b id="kFood">0 ккал</b></div>
+  <div class="krow"><span data-i="kcSoft">🥤 Запивон</span><b id="kSoft">0 ккал</b></div>
   <div class="krow"><span data-i="kcAlc">🍺 Алкоголь</span><b id="kAlc">0 ккал</b></div>
   <div class="mut" id="kAlcN" style="font-size:14px;margin:-4px 0 6px"></div>
   <div class="krow ktot"><span data-i="kcTot">Итого</span><b id="kTot">0 ккал</b></div>
@@ -347,7 +354,7 @@ jarB:'Скинуться на опохмел',jarS:'Банка monobank — за
  pdf:'Скачать PDF',close:'Закрыть',pBuild:'Собираю отчёт…',pOk:'Готово.',pOkDl:'Готово — PDF в загрузках.',pErr:'Не получилось сделать PDF: ',pCancel:'отменено',file:'Дневник алкаша ',
  cats:['Основное','Коктейли','Шоты'],
  mood:['Трезвый как стёклышко','Пошло тепло','Расслабон','Душа нараспашку','Красноречие попёрло','Тянет на песни','Обнимашки со всеми','Штормит','Вертолёты','Мордой в оливье','Синий-синий иней'],
- sn:['Селёдка','Огурец','Оливье','Шуба','Фрукты','Шоколад','Сыр','Сыр-косичка','Орешки','Сухарики'],snOpen:'🍽 Выбрать закусь',snMic:'🎤 Голосом',snPick:'Чем закусываем?',snSay:'🎤 Сказать голосом',snHint:'Нажми 🎤 и скажи, например: «сыр и орешки».',snListen:'Слушаю… говори, чем закусил.',snGot:'Добавлено: ',snNone:t=>'Не понял «'+t+'». Скажи иначе или выбери кнопкой.',snNoMic:'Голосовой ввод не поддерживается этим браузером — открой в Chrome или выбери кнопкой.',snErr:'Микрофон недоступен — разреши доступ к микрофону или выбери кнопкой.',kcH:'🔥 Калории вечера',kcFood:'🥒 Закусь',kcAlc:'🍺 Алкоголь',kcTot:'Итого',kcAlcN:(e,m)=>'из них сам спирт '+e+' ккал, сахар и соки '+m+' ккал',kcNote:f=>'Порция закуси: селёдка, сыр, косичка ~50 г; огурец 1 шт; оливье, шуба, фрукты ~150 г; шоколад ~25 г; орешки ~30 г; сухарики ~40 г. Калории спирта — «пустые»: пока печень жжёт спирт, жир почти не тратится. Отработать вечер — это примерно '+f+' мин бега.',kcEmpty:'Пока 0 ккал — ни подходов, ни закуси.',rKc:'Калории',kcU:'ккал',
+ sd:['Сок (апельсин, яблоко)','Томатный сок','Компот','Морс','Кола с сахаром','Кола без сахара','Швепс (тоник)','Лимонад (Спрайт, Фанта)','Энергетик','Квас','Пиво безалкогольное','Чай / кофе с сахаром','Чай / кофе без сахара','Вода / минералка'],sdH:'🥤 Запивон (без алкоголя)',sdOpen:'🥤 Выбрать напиток',sdPick:'Чем запиваем?',sdHint:'Выбери объём и нажми напиток — или 🎤 и скажи, например: «кола без сахара».',sdListen:'Слушаю… говори, чем запил.',sdP:'Газировка (кола, швепс, лимонад) ускоряет всасывание спирта — опьянение придёт быстрее. Лучший запивон — вода.',kcSoft:'🥤 Запивон',soft:'Запивон: ',delQd:'Вы действительно хотите удалить запивон?',editD:'Редактировать запивон',sdL:'Напиток',sn:['Селёдка','Огурец','Оливье','Шуба','Фрукты','Шоколад','Сыр','Сыр-косичка','Орешки','Сухарики'],snOpen:'🍽 Выбрать закусь',snMic:'🎤 Голосом',snPick:'Чем закусываем?',snSay:'🎤 Сказать голосом',snHint:'Нажми 🎤 и скажи, например: «сыр и орешки».',snListen:'Слушаю… говори, чем закусил.',snGot:'Добавлено: ',snNone:t=>'Не понял «'+t+'». Скажи иначе или выбери кнопкой.',snNoMic:'Голосовой ввод не поддерживается этим браузером — открой в Chrome или выбери кнопкой.',snErr:'Микрофон недоступен — разреши доступ к микрофону или выбери кнопкой.',kcH:'🔥 Калории вечера',kcFood:'🥒 Закусь',kcAlc:'🍺 Алкоголь',kcTot:'Итого',kcAlcN:(e,m)=>'из них сам спирт '+e+' ккал, сахар и соки '+m+' ккал',kcNote:f=>'Порция закуси: селёдка, сыр, косичка ~50 г; огурец 1 шт; оливье, шуба, фрукты ~150 г; шоколад ~25 г; орешки ~30 г; сухарики ~40 г. Калории спирта — «пустые»: пока печень жжёт спирт, жир почти не тратится. Отработать вечер — это примерно '+f+' мин бега.',kcEmpty:'Пока 0 ккал — ни подходов, ни закуси.',rKc:'Калории',kcU:'ккал',
  hg:['Лёгкий перегар','Лёгкий перегар, лёгкая головная боль','Средний перегар, умеренная головная боль','Средний перегар, умеренная головная боль, лёгкий тремор','Перегар, сильная головная боль, умеренный тремор','Жёсткий перегар, сильная головная боль, лёгкая тошнота','Конкретный перегар, сильная головная боль, жёсткая тошнота и рвота, конкретный тремор','Жесточайший перегар, головная боль, жесточайший тремор, сильная тошнота, частые позывы рвоты','Всё вышеперечисленное — только пару дней','Околобелочное состояние'],
  hd:[['Голова ясная, тело бодрое, выдаёт только запах. Работать и тренироваться можно.','стакан воды, нормальный завтрак, жвачка.'],
  ['Голова чуть тяжёлая, сушит, хочется пить. День в целом рабочий.','0,5–1 л воды, завтрак с белком, прогулка на свежем воздухе.'],
@@ -394,7 +401,7 @@ jarB:'Скинутися на похмілля',jarS:'Банка monobank — з
  pdf:'Завантажити PDF',close:'Закрити',pBuild:'Збираю звіт…',pOk:'Готово.',pOkDl:'Готово — PDF у завантаженнях.',pErr:'Не вдалося зробити PDF: ',pCancel:'скасовано',file:'Щоденник алкаша ',
  cats:['Основне','Коктейлі','Шоти'],
  mood:['Тверезий як скельце','Пішло тепло','Розслабон','Душа навстіж','Красномовство поперло','Тягне на пісні','Обіймашки з усіма','Штормить','Вертольоти','Мордою в олів’є','Синій-синій іній'],
- sn:['Оселедець','Огірок','Олів’є','Шуба','Фрукти','Шоколад','Сир','Сир-косичка','Горішки','Сухарики'],snOpen:'🍽 Обрати закусь',snMic:'🎤 Голосом',snPick:'Чим закушуємо?',snSay:'🎤 Сказати голосом',snHint:'Натисни 🎤 і скажи, наприклад: «сир і горішки».',snListen:'Слухаю… кажи, чим закусив.',snGot:'Додано: ',snNone:t=>'Не зрозумів «'+t+'». Скажи інакше або обери кнопкою.',snNoMic:'Голосове введення не підтримується цим браузером — відкрий у Chrome або обери кнопкою.',snErr:'Мікрофон недоступний — дозволь доступ до мікрофона або обери кнопкою.',kcH:'🔥 Калорії вечора',kcFood:'🥒 Закусь',kcAlc:'🍺 Алкоголь',kcTot:'Разом',kcAlcN:(e,m)=>'з них сам спирт '+e+' ккал, цукор і соки '+m+' ккал',kcNote:f=>'Порція закуски: оселедець, сир, косичка ~50 г; огірок 1 шт; олів’є, шуба, фрукти ~150 г; шоколад ~25 г; горішки ~30 г; сухарики ~40 г. Калорії спирту — «порожні»: поки печінка палить спирт, жир майже не витрачається. Відпрацювати вечір — це приблизно '+f+' хв бігу.',kcEmpty:'Поки 0 ккал — ні підходів, ні закуски.',rKc:'Калорії',kcU:'ккал',
+ sd:['Сік (апельсин, яблуко)','Томатний сік','Компот','Морс','Кола з цукром','Кола без цукру','Швепс (тонік)','Лимонад (Спрайт, Фанта)','Енергетик','Квас','Пиво безалкогольне','Чай / кава з цукром','Чай / кава без цукру','Вода / мінералка'],sdH:'🥤 Запивон (без алкоголю)',sdOpen:'🥤 Обрати напій',sdPick:'Чим запиваємо?',sdHint:'Обери об’єм і натисни напій — або 🎤 і скажи, наприклад: «кола без цукру».',sdListen:'Слухаю… кажи, чим запив.',sdP:'Газованка (кола, швепс, лимонад) пришвидшує всмоктування спирту — сп’яніння прийде швидше. Найкращий запивон — вода.',kcSoft:'🥤 Запивон',soft:'Запивон: ',delQd:'Ви дійсно хочете видалити запивон?',editD:'Редагувати запивон',sdL:'Напій',sn:['Оселедець','Огірок','Олів’є','Шуба','Фрукти','Шоколад','Сир','Сир-косичка','Горішки','Сухарики'],snOpen:'🍽 Обрати закусь',snMic:'🎤 Голосом',snPick:'Чим закушуємо?',snSay:'🎤 Сказати голосом',snHint:'Натисни 🎤 і скажи, наприклад: «сир і горішки».',snListen:'Слухаю… кажи, чим закусив.',snGot:'Додано: ',snNone:t=>'Не зрозумів «'+t+'». Скажи інакше або обери кнопкою.',snNoMic:'Голосове введення не підтримується цим браузером — відкрий у Chrome або обери кнопкою.',snErr:'Мікрофон недоступний — дозволь доступ до мікрофона або обери кнопкою.',kcH:'🔥 Калорії вечора',kcFood:'🥒 Закусь',kcAlc:'🍺 Алкоголь',kcTot:'Разом',kcAlcN:(e,m)=>'з них сам спирт '+e+' ккал, цукор і соки '+m+' ккал',kcNote:f=>'Порція закуски: оселедець, сир, косичка ~50 г; огірок 1 шт; олів’є, шуба, фрукти ~150 г; шоколад ~25 г; горішки ~30 г; сухарики ~40 г. Калорії спирту — «порожні»: поки печінка палить спирт, жир майже не витрачається. Відпрацювати вечір — це приблизно '+f+' хв бігу.',kcEmpty:'Поки 0 ккал — ні підходів, ні закуски.',rKc:'Калорії',kcU:'ккал',
  hg:['Легкий перегар','Легкий перегар, легкий головний біль','Середній перегар, помірний головний біль','Середній перегар, помірний головний біль, легкий тремор','Перегар, сильний головний біль, помірний тремор','Жорсткий перегар, сильний головний біль, легка нудота','Конкретний перегар, сильний головний біль, жорстка нудота й блювання, конкретний тремор','Найжорстокіший перегар, головний біль, найжорстокіший тремор, сильна нудота, часті позиви до блювання','Усе вищеперелічене — тільки пару днів','Передбілочний стан'],
  hd:[['Голова ясна, тіло бадьоре, видає тільки запах. Працювати й тренуватися можна.','склянка води, нормальний сніданок, жуйка.'],
  ['Голова трохи важка, сушить, хочеться пити. День загалом робочий.','0,5–1 л води, сніданок із білком, прогулянка на свіжому повітрі.'],
@@ -449,7 +456,7 @@ let lang=S.lang==='uk'?'uk':'ru',T=L[lang];
 let drink=DR.find(d=>d.id==='vodka');
 const dn=d=>lang==='uk'?d.u:d.n;
 // имя в журнале: по id напитка, иначе по сохранённому русскому названию
-function itName(it){if(it.k==='snack'){const i=L.ru.sn.indexOf(it.n);return i>=0?T.sn[i]:it.n}const d=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n);return d?dn(d):it.n}
+function itName(it){if(it.k==='soft'){const i=L.ru.sd.indexOf(it.n);return i>=0?T.sd[i]:it.n}if(it.k==='snack'){const i=L.ru.sn.indexOf(it.n);return i>=0?T.sn[i]:it.n}const d=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n);return d?dn(d):it.n}
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const STOPS=[[0,'#f4e9dc'],[4,'#e5483a'],[7,'#3b6fd4'],[10,'#13265e']];
@@ -468,7 +475,7 @@ const kOf=p=>(p.w*RW(p))/(80*.68);
 const whoMl=p=>WHO_ML*Math.min(1,(p.w*RW(p))/(70*.68));
 function calc(items,until,p){
  until=until||Date.now();p=p||prof();const k=kOf(p),EL=ELIM*p.w/80,who=whoMl(p),wg=Math.round(who*.789);let vol=0,pure=0;const sets=[],snacks=[];
- for(const it of items){if(it.k==='snack')snacks.push(it.ts);else{const p=it.ml*it.abv;vol+=it.ml;pure+=p;sets.push({t:it.ts,p})}}
+ for(const it of items){if(it.k==='soft')continue;if(it.k==='snack')snacks.push(it.ts);else{const p=it.ml*it.abv;vol+=it.ml;pure+=p;sets.push({t:it.ts,p})}}
  const foodAt=t=>snacks.reduce((a,x)=>x<=t?a+Math.exp(-(t-x)/5400000):a,0);
  const sc=v=>TH.filter(x=>v/.4/k>=x).length;
  if(!sets.length)return{vol,pure,vodka:0,body:0,bodyV:0,pend:0,score:0,peak:0,food:foodAt(until),sober:0,k,who,wg,prom:0};
@@ -484,20 +491,28 @@ const SEM=['🐟','🥒','🥗','🍲','🍎','🍫','🧀','🥨','🥜','🍞'
 const SKEY=[['селед','оселед','сельд','рыб','риб'],['огур','огір','огир','корнишон'],['олив','олів','салат'],['шуб'],['фрукт','яблук','яблок','банан','апельс','мандар','виноград','груш'],['шокол'],['сыр','сир'],['косич'],['орех','ореш','горіх','горіш','горих','арахис','арахіс','фисташ','фісташ','мигдал','миндал'],['сухар','грінк','гренк']];
 function snFromText(t){const w=t.toLowerCase().replace(/ё/g,'е').split(/[^a-zа-яіїєґ’']+/);const got=new Set();for(const x of w){if(!x)continue;let best=-1;SKEY.forEach((ks,i)=>{if(best<0&&ks.some(k=>x.startsWith(k)))best=i});if(best>=0)got.add(best)}if(got.has(7))got.delete(6);return[...got]}
 function snWin(){dlg('<h3 style="font-size:20px">'+T.snPick+'</h3><div class="sgrid">'+L.ru.sn.map((x,i)=>'<button class="chip" data-s="'+x+'">'+SEM[i]+' '+T.sn[i]+'<small class="kc">~'+SKC[i]+' '+T.kcU+'</small></button>').join('')+'</div><div class="row" style="margin-top:14px"><button class="btn" id="snSay">'+T.snSay+'</button><button class="btn ghost" id="dNo">'+T.close+'</button></div><p class="mut" id="snMsg" style="margin:10px 0 0">'+T.snHint+'</p>')}
+const SDK=[45,20,45,40,42,0,30,38,45,27,22,30,1,0]; // ккал на 100 мл
+const SDE=['🧃','🍅','🍒','🫐','🥤','🥤','🫧','🍋','⚡','🍞','🍺','☕','☕','💧'];
+const SDKEY=[['сок','сік','соч','апельс','яблоч','яблуч','мультифрукт','персик','виноград','ананас'],['томат'],['компот','узвар'],['морс'],['кол','пепс','coca','pepsi'],[],['швеп','тоник','тонік','schwep'],['лимонад','спрайт','фант','sprite','fanta','миринд','мірінд','ситро','буратин','газиров','газован'],['энерг','енерг','редбул','монстр','берн'],['квас'],['пив'],['чай','кофе','кава','каву','капуч'],[],['вод','минерал','мінерал','боржом','моршин']];
+function sdFromText(t){t=t.toLowerCase().replace(/ё/g,'е');const no=/без\s*(сахар|цукр)|зеро|zero|лайт|light|диет|дієт|макс|max/.test(t);const w=t.split(/[^a-zа-яіїєґ’']+/);const got=new Set();
+ for(const x of w){if(!x)continue;let best=-1;SDKEY.forEach((ks,i)=>{if(best<0&&ks.some(k=>x.startsWith(k)))best=i});if(best>=0)got.add(best)}
+ if(got.has(1))got.delete(0);if(no&&got.has(4)){got.delete(4);got.add(5)}if(no&&got.has(11)){got.delete(11);got.add(12)}return[...got]}
+let sdMl=250;
+function sdWin(){dlg('<h3 style="font-size:20px">'+T.sdPick+'</h3><div class="chips" id="sdMls">'+[200,250,330,500,1000].map(m=>'<button class="chip" data-sdml="'+m+'" aria-pressed="'+(m===sdMl)+'">'+m+' мл</button>').join('')+'</div><div class="sgrid">'+L.ru.sd.map((x,i)=>'<button class="chip" data-sd="'+i+'">'+SDE[i]+' '+T.sd[i]+'<small class="kc">'+SDK[i]+' '+T.kcU+' / 100 мл</small></button>').join('')+'</div><div class="row" style="margin-top:14px"><button class="btn" id="sdSay">'+T.snSay+'</button><button class="btn ghost" id="dNo">'+T.close+'</button></div><p class="mut" id="snMsg" style="margin:10px 0 0">'+T.sdHint+'</p>')}
 let rec=null;
-function snVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if($('#dlg').hidden)snWin();const m=$('#snMsg');
+function snVoice(sd){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if($('#dlg').hidden)(sd?sdWin:snWin)();const m=$('#snMsg');
  if(!SR){m.textContent=T.snNoMic;return}
  try{if(rec)rec.abort()}catch(e){}
  rec=new SR();rec.lang=T.loc;rec.interimResults=false;rec.maxAlternatives=3;
- let done=false;m.textContent=T.snListen;
- rec.onresult=e=>{done=true;const alts=[...e.results[0]].map(a=>a.transcript);let idx=[];for(const a of alts){idx=snFromText(a);if(idx.length)break}
+ let done=false;m.textContent=sd?T.sdListen:T.snListen;
+ rec.onresult=e=>{done=true;const alts=[...e.results[0]].map(a=>a.transcript);let idx=[];for(const a of alts){idx=(sd?sdFromText:snFromText)(a);if(idx.length)break}
   if(!idx.length){m.textContent=T.snNone(alts[0]||'');return}
-  idx.forEach(i=>{if(!S.cur)S.cur={start:Date.now(),items:[]};S.cur.items.push({k:'snack',n:L.ru.sn[i],ts:Date.now()})});save();render();
-  m.textContent=T.snGot+idx.map(i=>T.sn[i]).join(', ');setTimeout(()=>{$('#dlg').hidden=true},1400)};
+  idx.forEach(i=>{if(!S.cur)S.cur={start:Date.now(),items:[]};S.cur.items.push(sd?{k:'soft',n:L.ru.sd[i],ml:sdMl,ts:Date.now()}:{k:'snack',n:L.ru.sn[i],ts:Date.now()})});save();render();
+  m.textContent=T.snGot+idx.map(i=>sd?T.sd[i]+' '+sdMl+' мл':T.sn[i]).join(', ');setTimeout(()=>{$('#dlg').hidden=true},1400)};
  rec.onerror=e=>{done=true;m.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')?T.snErr:T.snNone('…')};
  rec.onend=()=>{if(!done)m.textContent=T.snNone('…')};
  try{rec.start()}catch(e){m.textContent=T.snErr}}
-function kcal(items){let food=0,eth=0,mix=0;for(const it of items){if(it.k==='snack'){const i=L.ru.sn.indexOf(it.n);food+=i>=0?SKC[i]:0}else{eth+=it.ml*it.abv*.789*7;const d=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n);mix+=(d?d.kc:0)*it.ml/100}}food=Math.round(food);eth=Math.round(eth);mix=Math.round(mix);return{food,eth,mix,alc:eth+mix,tot:food+eth+mix}}
+function kcal(items){let food=0,eth=0,mix=0,soft=0;for(const it of items){if(it.k==='soft'){const i=L.ru.sd.indexOf(it.n);soft+=(i>=0?SDK[i]:0)*it.ml/100}else if(it.k==='snack'){const i=L.ru.sn.indexOf(it.n);food+=i>=0?SKC[i]:0}else{eth+=it.ml*it.abv*.789*7;const d=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n);mix+=(d?d.kc:0)*it.ml/100}}food=Math.round(food);eth=Math.round(eth);mix=Math.round(mix);soft=Math.round(soft);return{food,eth,mix,soft,alc:eth+mix,tot:food+soft+eth+mix}}
 const fmt=n=>n>=1000?(n/1000).toFixed(2).replace(/\.?0+$/,'')+' л':Math.round(n)+' мл';
 const tm=ts=>new Date(ts).toLocaleTimeString(T.loc,{hour:'2-digit',minute:'2-digit'});
 const dt=ts=>new Date(ts).toLocaleDateString(T.loc,{day:'numeric',month:'long',year:'numeric'});
@@ -521,7 +536,7 @@ function applyLang(){
 
 const itemsOf=sid=>sid?(S.hist.find(x=>x.id===sid)||{items:[]}).items:(S.cur?S.cur.items:[]);
 const isToday=ts=>dkey(ts)===dkey(Date.now());
-function logRows(items,sid,canDel){return items.map((it,i)=>'<li><span class="t">'+tm(it.ts)+'</span>'+(it.k==='snack'?'<span class="snack">'+T.snack+esc(itName(it))+'</span><span></span>':'<span><b>'+esc(itName(it))+'</b> <span class="mut">'+pct(it.abv)+'%</span></span><span class="n">'+it.ml+' мл</span>')+'<span class="acts"><button class="x" data-sid="'+sid+'" data-ed="'+i+'" aria-label="'+T.edit+'">✎</button><button class="x" data-sid="'+sid+'" data-up="'+i+'" aria-label="'+T.up+'"'+(i?'':' disabled')+'>↑</button><button class="x" data-sid="'+sid+'" data-dn="'+i+'" aria-label="'+T.down+'"'+(i<items.length-1?'':' disabled')+'>↓</button>'+(canDel?'<button class="x del" data-sid="'+sid+'" data-del="'+i+'" aria-label="'+T.del+'">×</button>':'')+'</span></li>').join('')}
+function logRows(items,sid,canDel){return items.map((it,i)=>'<li><span class="t">'+tm(it.ts)+'</span>'+(it.k==='soft'?'<span class="soft">'+T.soft+esc(itName(it))+'</span><span class="n">'+it.ml+' мл</span>':it.k==='snack'?'<span class="snack">'+T.snack+esc(itName(it))+'</span><span></span>':'<span><b>'+esc(itName(it))+'</b> <span class="mut">'+pct(it.abv)+'%</span></span><span class="n">'+it.ml+' мл</span>')+'<span class="acts"><button class="x" data-sid="'+sid+'" data-ed="'+i+'" aria-label="'+T.edit+'">✎</button><button class="x" data-sid="'+sid+'" data-up="'+i+'" aria-label="'+T.up+'"'+(i?'':' disabled')+'>↑</button><button class="x" data-sid="'+sid+'" data-dn="'+i+'" aria-label="'+T.down+'"'+(i<items.length-1?'':' disabled')+'>↓</button>'+(canDel?'<button class="x del" data-sid="'+sid+'" data-del="'+i+'" aria-label="'+T.del+'">×</button>':'')+'</span></li>').join('')}
 function afterChange(sid){if(sid){const s=S.hist.find(x=>x.id===sid);if(s){s.items.sort((a,b)=>a.ts-b.ts);if(s.items.length){s.start=Math.min(s.start,s.items[0].ts);s.end=Math.max(s.end,s.items[s.items.length-1].ts)}s.score=calc(s.items,s.end,s.p||{w:80,sex:'m'}).peak}}save();render();if(sid&&!$('#hed').hidden)openHist(sid)}
 function openHist(sid){const s=S.hist.find(x=>x.id===sid);if(!s){$('#hed').hidden=true;return}const td=isToday(s.start);
  $('#hbody').innerHTML='<h3 style="font-size:20px">'+T.hEdH+dt(s.start)+'</h3><p class="mut" style="margin:0 0 6px">'+(td?'':T.onlyToday)+'</p><ul class="log">'+logRows(s.items,sid,td&&s.items.length>1)+'</ul><div class="row" style="margin-top:14px">'+(td?'<button class="btn" data-delev="'+sid+'">'+T.hDel+'</button>':'')+'<button class="btn ghost" id="hClose">'+T.close+'</button></div>';$('#hed').hidden=false}
@@ -555,7 +570,7 @@ function render(){
  $('#abvs').innerHTML=drink.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('');
  const ab=+$('#abv').value||drink.abv,ml=+$('#ml').value||0;$('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40));
  $('#snacks').innerHTML=L.ru.sn.slice(0,4).map((s,i)=>'<button class="chip" data-s="'+s+'">'+T.sn[i]+'<small class="kc">~'+SKC[i]+' '+T.kcU+'</small></button>').join('');
- {const kc=kcal(items);$('#kFood').textContent=kc.food+' '+T.kcU;$('#kAlc').textContent=kc.alc+' '+T.kcU;$('#kTot').textContent=kc.tot+' '+T.kcU;$('#kAlcN').textContent=kc.alc?T.kcAlcN(kc.eth,kc.mix):'';$('#kNote').textContent=kc.tot?T.kcNote(Math.round(kc.tot/10)):T.kcEmpty}
+ {const kc=kcal(items);$('#kFood').textContent=kc.food+' '+T.kcU;$('#kSoft').textContent=kc.soft+' '+T.kcU;$('#kAlc').textContent=kc.alc+' '+T.kcU;$('#kTot').textContent=kc.tot+' '+T.kcU;$('#kAlcN').textContent=kc.alc?T.kcAlcN(kc.eth,kc.mix):'';$('#kNote').textContent=kc.tot?T.kcNote(Math.round(kc.tot/10)):T.kcEmpty}
  renderProf();renderMorning();renderHist();showToast(0);
 }
 function add(it){if(!S.cur)S.cur={start:Date.now(),items:[]};it.ts=Date.now();S.cur.items.push(it);save();render()}
@@ -575,8 +590,12 @@ document.addEventListener('click',e=>{
  if(b.id==='tStart'){unlockAudio();if(S.tEnd&&S.tEnd>Date.now()){S.tEnd=null}else startTimer();save();tick();return}
  if(b.dataset.s){add({k:'snack',n:b.dataset.s});$('#dlg').hidden=true;return}
  if(b.id==='snOpen'){snWin();return}
- if(b.id==='snMic'||b.id==='snSay'){snVoice();return}
- if(b.dataset.del!=null){const sid=b.dataset.sid||'',i=+b.dataset.del,it=itemsOf(sid)[i];dlg('<h3 style="font-size:20px">'+(it.k==='snack'?T.delQs:T.delQ)+'</h3><p class="mut" style="margin:0 0 14px">'+tm(it.ts)+' · '+esc(itName(it))+(it.k==='set'?' · '+it.ml+' мл':'')+'</p><div class="row"><button class="btn" id="dYes" data-sid="'+sid+'" data-i2="'+i+'">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
+ if(b.id==='snMic'||b.id==='snSay'){snVoice(0);return}
+ if(b.id==='sdMic'||b.id==='sdSay'){snVoice(1);return}
+ if(b.id==='sdOpen'){sdWin();return}
+ if(b.dataset.sdml){sdMl=+b.dataset.sdml;document.querySelectorAll('[data-sdml]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(b.dataset.sd!=null){add({k:'soft',n:L.ru.sd[+b.dataset.sd],ml:sdMl});$('#dlg').hidden=true;return}
+ if(b.dataset.del!=null){const sid=b.dataset.sid||'',i=+b.dataset.del,it=itemsOf(sid)[i];dlg('<h3 style="font-size:20px">'+(it.k==='soft'?T.delQd:it.k==='snack'?T.delQs:T.delQ)+'</h3><p class="mut" style="margin:0 0 14px">'+tm(it.ts)+' · '+esc(itName(it))+(it.k!=='snack'?' · '+it.ml+' мл':'')+'</p><div class="row"><button class="btn" id="dYes" data-sid="'+sid+'" data-i2="'+i+'">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
  if(b.id==='dYes'){const sid=b.dataset.sid||'';itemsOf(sid).splice(+b.dataset.i2,1);if(!sid&&!S.cur.items.length)S.cur=null;$('#dlg').hidden=true;afterChange(sid);return}
  if(b.id==='delCur'){if(!S.cur)return;dlg('<h3 style="font-size:20px">'+T.delEvQ+'</h3><p class="mut" style="margin:0 0 14px">'+T.delEvNote+'</p><div class="row"><button class="btn" id="dCurYes">'+T.yes+'</button><button class="btn ghost" id="dNo">'+T.no+'</button></div>');return}
  if(b.id==='dCurYes'){S.cur=null;S.tEnd=null;$('#dlg').hidden=true;save();render();tick();return}
@@ -603,12 +622,14 @@ function dlg(h){$('#dbody').innerHTML=h;$('#dlg').hidden=false}
 const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function openEdit(i,sid){const it=itemsOf(sid)[i],tf='<label class="fld"><span class="mut">'+T.time+'</span><input id="eT" type="time" value="'+hhmm(it.ts)+'"></label>';
  if(it.k==='snack'){const si=Math.max(0,L.ru.sn.indexOf(it.n));dlg('<h3 style="font-size:20px">'+T.editS+'</h3><label class="fld"><span class="mut">'+T.snackL+'</span><select id="eS">'+L.ru.sn.map((x,k)=>'<option value="'+k+'"'+(k===si?' selected':'')+'>'+T.sn[k]+'</option>').join('')+'</select></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-sid="'+sid+'" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');return}
+ if(it.k==='soft'){const si=Math.max(0,L.ru.sd.indexOf(it.n));dlg('<h3 style="font-size:20px">'+T.editD+'</h3><label class="fld"><span class="mut">'+T.sdL+'</span><select id="eS">'+L.ru.sd.map((x,k)=>'<option value="'+k+'"'+(k===si?' selected':'')+'>'+T.sd[k]+'</option>').join('')+'</select></label><label class="fld"><span class="mut">'+T.mlL+'</span><input id="eM" type="number" inputmode="numeric" min="1" max="5000" value="'+it.ml+'"></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-sid="'+sid+'" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');return}
  const cd=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n)||drink;
  dlg('<h3 style="font-size:20px">'+T.edit+'</h3><label class="fld"><span class="mut">'+T.drinkL+'</span><select id="eD">'+DR.map(d=>'<option value="'+d.id+'"'+(d===cd?' selected':'')+'>'+dn(d)+' ('+String(d.abv).replace('.',',')+'%)</option>').join('')+'</select></label><label class="fld"><span class="mut">'+T.mlL+'</span><input id="eM" type="number" inputmode="numeric" min="1" max="5000" value="'+it.ml+'"></label><label class="fld"><span class="mut">'+T.abvL2+'</span><input id="eA" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="'+(+(it.abv*100).toFixed(1))+'"></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-sid="'+sid+'" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');
  $('#eD').onchange=e=>{const d=DR.find(x=>x.id===e.target.value);$('#eA').value=d.abv}}
 function setTime(ts,v){if(!/^\d\d:\d\d$/.test(v||''))return ts;const d=new Date(ts),[h,m]=v.split(':');d.setHours(+h,+m,0,0);let t=d.getTime();if(t>Date.now()+60000)t-=86400000;return t}
 function saveEdit(i,sid){const it=itemsOf(sid)[i];
- if(it.k==='snack'){it.n=L.ru.sn[+$('#eS').value]}
+ if(it.k==='soft'){const ml=Math.round(+$('#eM').value);if(!(ml>0&&ml<5000))return;it.n=L.ru.sd[+$('#eS').value];it.ml=ml}
+ else if(it.k==='snack'){it.n=L.ru.sn[+$('#eS').value]}
  else{const d=DR.find(x=>x.id===$('#eD').value),ml=Math.round(+$('#eM').value),ab=+$('#eA').value;if(!(ml>0&&ml<5000&&ab>0&&ab<=96))return;it.id=d.id;it.n=d.n;it.ml=ml;it.abv=ab/100}
  it.ts=setTime(it.ts,$('#eT').value);$('#dlg').hidden=true;if(!sid){S.cur.items.sort((a,b)=>a.ts-b.ts);S.cur.start=Math.min(S.cur.start,S.cur.items[0].ts)}afterChange(sid)}
 function renderProf(){$('#wt').value=S.w;document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===S.sex));$('#profP').textContent=T.profP(Math.round(whoMl(prof())*.789))}
@@ -638,8 +659,8 @@ function renderHist(){
 
 let repS=null;
 function repHtml(s){const r=calc(s.items,0,s.p||{w:80,sex:'m'});return'<h1>'+T.rH+'</h1><div style="color:#666">'+dt(s.start)+', '+tm(s.start)+'–'+tm(s.end)+'</div>'+
- '<div><span class="box">'+T.sVolL+': <b>'+fmt(r.vol)+'</b></span><span class="box">'+T.rPure+': <b>'+Math.round(r.pure)+' мл</b></span><span class="box">'+T.rVodka+': <b>'+Math.round(r.vodka)+' мл</b></span><span class="box">'+T.rPeak+': <b>'+s.score+'/10</b> — '+T.mood[s.score]+'</span>'+(r.pure>=r.who?'<span class="box" style="background:#d7262e;color:#fff">'+T.rWho(Math.round(r.pure*.789),r.wg)+'</span>':'')+(()=>{const kc=kcal(s.items);return'<span class="box">'+T.rKc+': <b>'+kc.tot+' '+T.kcU+'</b> ('+T.kcFood+' '+kc.food+' · '+T.kcAlc+' '+kc.alc+')</span>'})()+(s.hang?'<span class="box">'+T.rMorning+': <b>'+s.hang+'/10</b> — '+T.hg[s.hang-1]+'</span>':'')+'</div>'+
- '<table><tr><th>'+T.rTime+'</th><th>'+T.rWhat+'</th><th class="r">'+T.rVol+'</th><th class="r">'+T.rAlc+'</th></tr>'+s.items.map(it=>it.k==='snack'?'<tr><td>'+tm(it.ts)+'</td><td style="color:#3d8a2a">'+T.snack+esc(itName(it))+'</td><td></td><td></td></tr>':'<tr><td>'+tm(it.ts)+'</td><td>'+esc(itName(it))+' '+pct(it.abv)+'%</td><td class="r">'+it.ml+' мл</td><td class="r">'+Math.round(it.ml*it.abv)+' мл</td></tr>').join('')+'</table><div style="color:#888;font-size:12px">'+T.rFoot+'</div><div style="color:#b00;font-size:12px;margin-top:6px">'+T.disc+'</div>'}
+ '<div><span class="box">'+T.sVolL+': <b>'+fmt(r.vol)+'</b></span><span class="box">'+T.rPure+': <b>'+Math.round(r.pure)+' мл</b></span><span class="box">'+T.rVodka+': <b>'+Math.round(r.vodka)+' мл</b></span><span class="box">'+T.rPeak+': <b>'+s.score+'/10</b> — '+T.mood[s.score]+'</span>'+(r.pure>=r.who?'<span class="box" style="background:#d7262e;color:#fff">'+T.rWho(Math.round(r.pure*.789),r.wg)+'</span>':'')+(()=>{const kc=kcal(s.items);return'<span class="box">'+T.rKc+': <b>'+kc.tot+' '+T.kcU+'</b> ('+T.kcFood+' '+kc.food+' · '+T.kcSoft+' '+kc.soft+' · '+T.kcAlc+' '+kc.alc+')</span>'})()+(s.hang?'<span class="box">'+T.rMorning+': <b>'+s.hang+'/10</b> — '+T.hg[s.hang-1]+'</span>':'')+'</div>'+
+ '<table><tr><th>'+T.rTime+'</th><th>'+T.rWhat+'</th><th class="r">'+T.rVol+'</th><th class="r">'+T.rAlc+'</th></tr>'+s.items.map(it=>it.k==='soft'?'<tr><td>'+tm(it.ts)+'</td><td style="color:#1f6fb2">'+T.soft+esc(itName(it))+'</td><td class="r">'+it.ml+' мл</td><td></td></tr>':it.k==='snack'?'<tr><td>'+tm(it.ts)+'</td><td style="color:#3d8a2a">'+T.snack+esc(itName(it))+'</td><td></td><td></td></tr>':'<tr><td>'+tm(it.ts)+'</td><td>'+esc(itName(it))+' '+pct(it.abv)+'%</td><td class="r">'+it.ml+' мл</td><td class="r">'+Math.round(it.ml*it.abv)+' мл</td></tr>').join('')+'</table><div style="color:#888;font-size:12px">'+T.rFoot+'</div><div style="color:#b00;font-size:12px;margin-top:6px">'+T.disc+'</div>'}
 function openReport(s){if(!s)return;repS=s;const r=calc(s.items);
  $('#mbody').innerHTML='<h2 style="margin:0 0 8px">'+T.mH+'</h2><p class="mut" style="margin:0 0 10px">'+dt(s.start)+' · '+T.mSets(s.items.filter(i=>i.k==='set').length)+' · '+fmt(r.vol)+' · '+T.mDrunk+' '+s.score+'/10</p><p style="margin:0 0 14px">'+T.mTip+'</p><div class="row"><button class="btn" id="pdf">'+T.pdf+'</button><button class="btn ghost" id="close">'+T.close+'</button></div><p class="mut" id="pdfMsg" style="margin:10px 0 0"></p>';
  $('#modal').hidden=false}
