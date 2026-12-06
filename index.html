@@ -210,6 +210,12 @@ h3{margin:0 0 10px;font-size:17px}
     <div class="mut" id="dnote" style="margin-top:6px"></div>
     <div class="row"><button class="btn" id="addSet" data-i="addSet">+ Подход</button><button class="btn ghost" id="undo" data-i="undo">Отменить последнее</button></div>
   </div>
+<div class="card" id="logC" style="margin:0">
+  <h3 data-i="logH">Журнал вечера</h3>
+  <ul class="log" id="log"></ul>
+  <div class="end"><span class="mut" id="logEmpty"></span><button class="btn blue" id="finish" data-i="finish">Закончить вечер и сделать отчёт</button></div>
+  <button class="btn ghost" id="delCur" data-i="delCur" style="margin-top:10px">Удалить пьянку</button>
+</div>
   <div class="card kcal" style="margin:0">
   <h3 data-i="kcH">🔥 Калории вечера</h3>
   <div class="krow"><span data-i="kcFood">🥒 Закусь</span><b id="kFood">0 ккал</b></div>
@@ -261,12 +267,6 @@ h3{margin:0 0 10px;font-size:17px}
 .end{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}
 </style>
 <details class="card hacks" style="margin-top:14px"><summary data-i="lhH">🧠 Бухие лайфхаки — как пить и меньше пьянеть</summary><ul id="lhList"></ul><p class="mut" data-i="lhMyH" style="margin:10px 0 4px;font-weight:700"></p><ul id="lhMyth"></ul></details>
-<div class="card" style="margin-top:14px">
-  <h3 data-i="logH">Журнал вечера</h3>
-  <ul class="log" id="log"></ul>
-  <div class="end"><span class="mut" id="logEmpty"></span><button class="btn blue" id="finish" data-i="finish">Закончить вечер и сделать отчёт</button></div>
-  <button class="btn ghost" id="delCur" data-i="delCur" style="margin-top:10px">Удалить пьянку</button>
-</div>
 <div class="card" id="normC" style="margin-top:14px">
   <h3 data-i="nH">⚖️ Калории и БЖУ пьянки</h3>
   <p class="mut" data-i="nOnly" style="margin:-4px 0 6px;font-weight:700">Это только калории, учтённые за вашу пьянку. Если впишете, что съели за день до пьянки, — эти калории приплюсуются.</p>
