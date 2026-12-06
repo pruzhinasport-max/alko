@@ -108,6 +108,11 @@ header h1 span+span{color:var(--red)}
   </div>
 </div>
 
+<div class="card" style="margin-top:14px">
+  <h3 data-i="profH">Твои данные</h3>
+  <div class="row" style="margin-top:0"><input id="wt" type="number" inputmode="decimal" min="30" max="250" step="1" aria-label="kg"><span class="mut" data-i="wL">Вес, кг</span><span class="chips"><button class="chip" data-sex="m" data-i="male">Мужчина</button><button class="chip" data-sex="f" data-i="female">Женщина</button></span></div>
+  <p class="mut" id="profP" style="margin:8px 0 0"></p>
+</div>
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:14px}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -249,19 +254,19 @@ h3{margin:0 0 10px;font-size:17px}
 <script>
 {
 const L={
-ru:{loc:'ru-RU',instH:'Установить на телефон',instB:'Установить',instDone:'Приложение установлено — ищи иконку на экране телефона.',instIos:'iPhone: открой в Safari → кнопка «Поделиться» → «На экран Домой».',instAnd:'Android: нажми «Установить» или меню Chrome ⋮ → «Добавить на гл. экран». Записи хранятся только на твоём телефоне — у каждого свой дневник.',title:'Дневник алкаша',h1a:'Дневник',h1b:'алкаша',tParty:'Пьянка',tMorning:'Утро',tHist:'История',
+ru:{loc:'ru-RU',profH:'Твои данные',wL:'Вес, кг',male:'Мужчина',female:'Женщина',profP:l=>'Чем больше вес, тем больше воды в теле — спирт сильнее разбавляется, и пьянеешь медленнее. У женщин воды в теле меньше, поэтому они пьянеют быстрее. Шкала, промилле и протрезвление считаются под твой вес по формуле Видмарка. Порог ВОЗ — 60 г чистого спирта за раз; при весе меньше 70 кг (у женщин — меньше ~87 кг) дневник снижает его под тебя. Твой порог: '+l+' г.',prom:x=>'В крови ≈ '+x+' ‰. ',instH:'Установить на телефон',instB:'Установить',instDone:'Приложение установлено — ищи иконку на экране телефона.',instIos:'iPhone: открой в Safari → кнопка «Поделиться» → «На экран Домой».',instAnd:'Android: нажми «Установить» или меню Chrome ⋮ → «Добавить на гл. экран». Записи хранятся только на твоём телефоне — у каждого свой дневник.',title:'Дневник алкаша',h1a:'Дневник',h1b:'алкаша',tParty:'Пьянка',tMorning:'Утро',tHist:'История',
  meterH:'Шкала опьянения',sVolL:'Литраж',sPureL:'Чистый спирт',sVodkaL:'В крови сейчас, на водку',setH:'Подход: выбери напиток',abvL:'% крепость',
  addSet:'+ Подход',undo:'Отменить последнее',snackH:'Закусь между подходами',
  snackP:'С закусью спирт всасывается медленнее (до 75 мин вместо 20) и частично не доходит до крови. Закусь в желудке со временем «уходит», так что её надо обновлять.',
  restL:'Отдых:',logH:'Журнал вечера',finish:'Закончить вечер и сделать отчёт',hangH:'Шкала хуёвости',
  lgN:'в норме',lgR:'покраснел',lgB:'посинел',lgD:'тёмно-синий',lgH:'маленькая цифра — похмелье',
- foot:'Шуточный дневник, не медицинский прибор. Баллы — мл водки (40%) в крови: 1 = 100 мл … 10 = 800 мл. Опасный уровень — по ВОЗ: 60 г чистого спирта за один раз (≈ 6 стандартных порций по 10 г, ≈ 190 мл водки) считается эпизодом тяжёлого пьянства. Крепость — по таблице ВОЗ и классическим рецептам коктейлей; печень выводит ~10 г спирта в час, полное действие напитка — через 15–45 мин. Если реально дошёл до 9–10 — это уже не к дневнику, а к врачу.',
+ foot:'Шуточный дневник, не медицинский прибор. Баллы — мл водки (40%) в крови для мужчины 80 кг: 1 = 100 мл … 10 = 800 мл; под другой вес и пол шкала пересчитывается. Опасный уровень — по ВОЗ: 60 г чистого спирта за один раз (≈ 6 стандартных порций по 10 г, ≈ 190 мл водки) считается эпизодом тяжёлого пьянства. Крепость — по таблице ВОЗ и классическим рецептам коктейлей; печень выводит ~10 г спирта в час, полное действие напитка — через 15–45 мин. Если реально дошёл до 9–10 — это уже не к дневнику, а к врачу.',
  min:'мин',hr:'ч',notStarted:'Вечер ещё не начат',startedAt:'Начало: ',stage:'Стадия',
  toNext:(n,x)=>'До '+n+' балла: ещё ~'+x+' мл водки в крови. ',max:'Максимум. Дальше только скорая. ',pend:x=>'Ещё всасывается ~'+x+' мл водки. ',
- sober:(h,m)=>'Протрезвеешь примерно через '+h+' ч '+m+' мин.',toWho:x=>' До опасного уровня по ВОЗ (60 г спирта): ещё ~'+x+' мл водки.',
+ sober:(h,m)=>'Протрезвеешь примерно через '+h+' ч '+m+' мин.',toWho:(x,l)=>' До опасного уровня по ВОЗ ('+l+' г спирта): ещё ~'+x+' мл водки.',
  belly:'Закусь в желудке: ',b0:'пусто — всасывается за ~20 мин, бьёт быстро',b1:'есть — всасывается за ~45 мин',b2:'плотно — всасывается за ~75 мин',
  aWho:'Опасный уровень по ВОЗ',aCrit:'Риск отравления',
- aBody:g=>'Выпито '+g+' г чистого спирта — больше 60 г за раз. ВОЗ считает это тяжёлым эпизодом пьянства: резко растёт риск травм, отравления и проблем с сердцем. ',
+ aBody:(g,l)=>'Выпито '+g+' г чистого спирта — больше порога '+l+' г за раз. ВОЗ считает это тяжёлым эпизодом пьянства: резко растёт риск травм, отравления и проблем с сердцем. ',
  aC:n=>'Уже '+n+' стадия — хватит. Вода и спать, а если стало плохо — звони 103.',aN:'Пора тормозить: вода, закусь, пауза.',
  soon:'ещё всасывается',snack:'Закусь: ',del:'Удалить',sets:(a,b)=>'Подходов: '+a+' · закусей: '+b,logEmpty:'Пока ни одного подхода. Разминка — 50 водки.',
  dnote:(n,a,ml,p,v)=>n+' '+a+'%: в '+ml+' мл — '+p+' мл чистого спирта (≈'+v+' мл водки)',
@@ -270,7 +275,7 @@ ru:{loc:'ru-RU',instH:'Установить на телефон',instB:'Уста
  wd:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],eve:['вечер','вечера','вечеров'],calSum:(n,w,v)=>'За месяц: '+n+' '+w+', литраж '+v,calNone:'В этом месяце трезвость. Красавчик.',
  selDay:'Выбранный день',noDay:'В этот день ничего не пил',again:' · нажми день ещё раз, чтобы показать все',all:'Все вечера',
  pVol:'Литраж ',pDrunk:'Опьянение ',pHang:'Похмелье ',who:'⚠ ВОЗ',histNone:'Здесь будут твои вечера. Пока чисто — как печень спортсмена.',
- rH:'Дневник алкаша — отчёт',rPure:'Чистый спирт',rVodka:'На водку',rPeak:'Пик опьянения',rMorning:'Утро',rWho:g=>'⚠ Превышен порог ВОЗ: <b>'+g+' г</b> спирта при пределе 60 г',
+ rH:'Дневник алкаша — отчёт',rPure:'Чистый спирт',rVodka:'На водку',rPeak:'Пик опьянения',rMorning:'Утро',rWho:(g,l)=>'⚠ Превышен порог ВОЗ: <b>'+g+' г</b> спирта при пределе '+l+' г',
  rTime:'Время',rWhat:'Что',rVol:'Объём',rAlc:'Спирт',rFoot:'Шуточный отчёт. 1 балл = 100 мл водки … 10 баллов = 800 мл.',
  mH:'Отчёт за вечер',mSets:n=>'подходов: '+n,mDrunk:'опьянение',mTip:'Утром зайди во вкладку «Утро» и отметь шкалу хуёвости — она попадёт в PDF.',
  pdf:'Скачать PDF',close:'Закрыть',pBuild:'Собираю отчёт…',pOk:'Готово.',pOkDl:'Готово — PDF в загрузках.',pErr:'Не получилось сделать PDF: ',pCancel:'отменено',file:'Дневник алкаша ',
@@ -288,19 +293,19 @@ ru:{loc:'ru-RU',instH:'Установить на телефон',instB:'Уста
  ['Всё сразу и по максимуму: голова, тряска, частая рвота, сильная слабость.','не опохмеляться. Если несколько часов не получается удержать воду — врач или 103.'],
  ['Отходняк затянулся на два дня и больше: бессонница, тревога, давление скачет.','это уже не шутки — к врачу, сам не вытянешь.'],
  ['Трясёт, страшно без причины, не спится, может что-то мерещиться.','опасно для жизни — сразу звонить 103.']]},
-uk:{loc:'uk-UA',instH:'Встановити на телефон',instB:'Встановити',instDone:'Застосунок встановлено — шукай іконку на екрані телефона.',instIos:'iPhone: відкрий у Safari → кнопка «Поділитися» → «На початковий екран».',instAnd:'Android: натисни «Встановити» або меню Chrome ⋮ → «Додати на головний екран». Записи зберігаються лише на твоєму телефоні — у кожного свій щоденник.',title:'Щоденник алкаша',h1a:'Щоденник',h1b:'алкаша',tParty:'Пиятика',tMorning:'Ранок',tHist:'Історія',
+uk:{loc:'uk-UA',profH:'Твої дані',wL:'Вага, кг',male:'Чоловік',female:'Жінка',profP:l=>'Що більша вага, то більше води в тілі — спирт сильніше розбавляється, і п’янієш повільніше. У жінок води в тілі менше, тому вони п’яніють швидше. Шкала, проміле й протверезіння рахуються під твою вагу за формулою Відмарка. Поріг ВООЗ — 60 г чистого спирту за раз; при вазі менше 70 кг (у жінок — менше ~87 кг) щоденник знижує його під тебе. Твій поріг: '+l+' г.',prom:x=>'У крові ≈ '+x+' ‰. ',instH:'Встановити на телефон',instB:'Встановити',instDone:'Застосунок встановлено — шукай іконку на екрані телефона.',instIos:'iPhone: відкрий у Safari → кнопка «Поділитися» → «На початковий екран».',instAnd:'Android: натисни «Встановити» або меню Chrome ⋮ → «Додати на головний екран». Записи зберігаються лише на твоєму телефоні — у кожного свій щоденник.',title:'Щоденник алкаша',h1a:'Щоденник',h1b:'алкаша',tParty:'Пиятика',tMorning:'Ранок',tHist:'Історія',
  meterH:'Шкала сп’яніння',sVolL:'Літраж',sPureL:'Чистий спирт',sVodkaL:'У крові зараз, на горілку',setH:'Підхід: обери напій',abvL:'% міцність',
  addSet:'+ Підхід',undo:'Скасувати останнє',snackH:'Закусь між підходами',
  snackP:'Із закуссю спирт всмоктується повільніше (до 75 хв замість 20) і частково не доходить до крові. Закусь у шлунку з часом «іде», тож її треба оновлювати.',
  restL:'Відпочинок:',logH:'Журнал вечора',finish:'Завершити вечір і зробити звіт',hangH:'Шкала хуйовості',
  lgN:'у нормі',lgR:'почервонів',lgB:'посинів',lgD:'темно-синій',lgH:'маленька цифра — похмілля',
- foot:'Жартівливий щоденник, не медичний прилад. Бали — мл горілки (40%) у крові: 1 = 100 мл … 10 = 800 мл. Небезпечний рівень — за ВООЗ: 60 г чистого спирту за один раз (≈ 6 стандартних порцій по 10 г, ≈ 190 мл горілки) вважається епізодом важкого пияцтва. Міцність — за таблицею ВООЗ і класичними рецептами коктейлів; печінка виводить ~10 г спирту на годину, повна дія напою — через 15–45 хв. Якщо реально дійшов до 9–10 — це вже не до щоденника, а до лікаря.',
+ foot:'Жартівливий щоденник, не медичний прилад. Бали — мл горілки (40%) у крові для чоловіка 80 кг: 1 = 100 мл … 10 = 800 мл; під іншу вагу й стать шкала перераховується. Небезпечний рівень — за ВООЗ: 60 г чистого спирту за один раз (≈ 6 стандартних порцій по 10 г, ≈ 190 мл горілки) вважається епізодом важкого пияцтва. Міцність — за таблицею ВООЗ і класичними рецептами коктейлів; печінка виводить ~10 г спирту на годину, повна дія напою — через 15–45 хв. Якщо реально дійшов до 9–10 — це вже не до щоденника, а до лікаря.',
  min:'хв',hr:'год',notStarted:'Вечір ще не почато',startedAt:'Початок: ',stage:'Стадія',
  toNext:(n,x)=>'До '+n+' бала: ще ~'+x+' мл горілки в крові. ',max:'Максимум. Далі тільки швидка. ',pend:x=>'Ще всмоктується ~'+x+' мл горілки. ',
- sober:(h,m)=>'Протверезієш приблизно через '+h+' год '+m+' хв.',toWho:x=>' До небезпечного рівня за ВООЗ (60 г спирту): ще ~'+x+' мл горілки.',
+ sober:(h,m)=>'Протверезієш приблизно через '+h+' год '+m+' хв.',toWho:(x,l)=>' До небезпечного рівня за ВООЗ ('+l+' г спирту): ще ~'+x+' мл горілки.',
  belly:'Закусь у шлунку: ',b0:'порожньо — всмоктується за ~20 хв, б’є швидко',b1:'є — всмоктується за ~45 хв',b2:'щільно — всмоктується за ~75 хв',
  aWho:'Небезпечний рівень за ВООЗ',aCrit:'Ризик отруєння',
- aBody:g=>'Випито '+g+' г чистого спирту — понад 60 г за раз. ВООЗ вважає це важким епізодом пияцтва: різко зростає ризик травм, отруєння та проблем із серцем. ',
+ aBody:(g,l)=>'Випито '+g+' г чистого спирту — понад поріг '+l+' г за раз. ВООЗ вважає це важким епізодом пияцтва: різко зростає ризик травм, отруєння та проблем із серцем. ',
  aC:n=>'Уже '+n+' стадія — досить. Вода і спати, а якщо стало погано — дзвони 103.',aN:'Час гальмувати: вода, закусь, пауза.',
  soon:'ще всмоктується',snack:'Закусь: ',del:'Видалити',sets:(a,b)=>'Підходів: '+a+' · закусей: '+b,logEmpty:'Поки жодного підходу. Розминка — 50 горілки.',
  dnote:(n,a,ml,p,v)=>n+' '+a+'%: у '+ml+' мл — '+p+' мл чистого спирту (≈'+v+' мл горілки)',
@@ -309,7 +314,7 @@ uk:{loc:'uk-UA',instH:'Встановити на телефон',instB:'Вста
  wd:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],eve:['вечір','вечори','вечорів'],calSum:(n,w,v)=>'За місяць: '+n+' '+w+', літраж '+v,calNone:'Цього місяця тверезість. Красень.',
  selDay:'Обраний день',noDay:'Цього дня нічого не пив',again:' · натисни день ще раз, щоб показати всі',all:'Усі вечори',
  pVol:'Літраж ',pDrunk:'Сп’яніння ',pHang:'Похмілля ',who:'⚠ ВООЗ',histNone:'Тут будуть твої вечори. Поки чисто — як печінка спортсмена.',
- rH:'Щоденник алкаша — звіт',rPure:'Чистий спирт',rVodka:'На горілку',rPeak:'Пік сп’яніння',rMorning:'Ранок',rWho:g=>'⚠ Перевищено поріг ВООЗ: <b>'+g+' г</b> спирту при межі 60 г',
+ rH:'Щоденник алкаша — звіт',rPure:'Чистий спирт',rVodka:'На горілку',rPeak:'Пік сп’яніння',rMorning:'Ранок',rWho:(g,l)=>'⚠ Перевищено поріг ВООЗ: <b>'+g+' г</b> спирту при межі '+l+' г',
  rTime:'Час',rWhat:'Що',rVol:'Об’єм',rAlc:'Спирт',rFoot:'Жартівливий звіт. 1 бал = 100 мл горілки … 10 балів = 800 мл.',
  mH:'Звіт за вечір',mSets:n=>'підходів: '+n,mDrunk:'сп’яніння',mTip:'Зранку зайди у вкладку «Ранок» і відміть шкалу хуйовості — вона потрапить у PDF.',
  pdf:'Завантажити PDF',close:'Закрити',pBuild:'Збираю звіт…',pOk:'Готово.',pOkDl:'Готово — PDF у завантаженнях.',pErr:'Не вдалося зробити PDF: ',pCancel:'скасовано',file:'Щоденник алкаша ',
@@ -381,17 +386,22 @@ function scaleAt(v){return grad(SCALE,v)}
 
 const WHO_ML=60/0.789; // ВОЗ: 60 г чистого спирта за раз = эпизод тяжёлого пьянства (≈ 76 мл спирта ≈ 190 мл водки)
 const ELIM=12.7; // мл чистого спирта в час ≈ 10 г = 1 стандартная порция ВОЗ
-function calc(items,until){
- until=until||Date.now();let vol=0,pure=0;const sets=[],snacks=[];
+if(!S.w)S.w=80;if(!S.sex)S.sex='m';
+const prof=()=>({w:S.w,sex:S.sex});
+const RW=p=>p.sex==='f'?.55:.68; // доля воды по Видмарку
+const kOf=p=>(p.w*RW(p))/(80*.68);
+const whoMl=p=>WHO_ML*Math.min(1,(p.w*RW(p))/(70*.68));
+function calc(items,until,p){
+ until=until||Date.now();p=p||prof();const k=kOf(p),EL=ELIM*p.w/80,who=whoMl(p),wg=Math.round(who*.789);let vol=0,pure=0;const sets=[],snacks=[];
  for(const it of items){if(it.k==='snack')snacks.push(it.ts);else{const p=it.ml*it.abv;vol+=it.ml;pure+=p;sets.push({t:it.ts,p})}}
  const foodAt=t=>snacks.reduce((a,x)=>x<=t?a+Math.exp(-(t-x)/5400000):a,0);
- const sc=v=>TH.filter(x=>v/.4>=x).length;
- if(!sets.length)return{vol,pure,vodka:0,body:0,bodyV:0,pend:0,score:0,peak:0,food:foodAt(until),sober:0};
+ const sc=v=>TH.filter(x=>v/.4/k>=x).length;
+ if(!sets.length)return{vol,pure,vodka:0,body:0,bodyV:0,pend:0,score:0,peak:0,food:foodAt(until),sober:0,k,who,wg,prom:0};
  for(const x of sets){const f=foodAt(x.t);x.A=(f<.3?20:f<1.2?45:75)*60000;x.bio=f<.3?1:f<1.2?.9:.8}
  let t=Math.max(Math.min(...sets.map(x=>x.t)),until-72*3600000),body=0,peak=0,prev=0,abs=0;
- for(;t<=until+1;t+=60000){abs=0;for(const x of sets)if(t>x.t)abs+=x.p*x.bio*Math.min(1,(t-x.t)/x.A);body=Math.max(0,body+(abs-prev)-ELIM/60);prev=abs;if(body>peak)peak=body}
+ for(;t<=until+1;t+=60000){abs=0;for(const x of sets)if(t>x.t)abs+=x.p*x.bio*Math.min(1,(t-x.t)/x.A);body=Math.max(0,body+(abs-prev)-EL/60);prev=abs;if(body>peak)peak=body}
  const tot=sets.reduce((a,x)=>a+x.p*x.bio,0);
- return{vol,pure,vodka:pure/.4,body,bodyV:body/.4,pend:Math.max(0,tot-abs),score:sc(body),peak:sc(peak),food:foodAt(until),sober:(body+Math.max(0,tot-abs))/ELIM*60};
+ return{vol,pure,vodka:pure/.4,body,bodyV:body/.4,pend:Math.max(0,tot-abs),score:sc(body),peak:sc(peak),food:foodAt(until),sober:(body+Math.max(0,tot-abs))/EL*60,k,who,wg,prom:body*.789/(p.w*RW(p))};
 }
 const fmt=n=>n>=1000?(n/1000).toFixed(2).replace(/\.?0+$/,'')+' л':Math.round(n)+' мл';
 const tm=ts=>new Date(ts).toLocaleTimeString(T.loc,{hour:'2-digit',minute:'2-digit'});
@@ -416,17 +426,17 @@ function applyLang(){
 
 function render(){
  const cur=S.cur,items=cur?cur.items:[],r=calc(items);
- const pr=TH.filter(x=>(r.body+r.pend)/.4>=x).length; // стадия по всему выпитому (с учётом того, что ещё всасывается)
+ const pr=TH.filter(x=>(r.body+r.pend)/.4/r.k>=x).length; // стадия по всему выпитому (с учётом того, что ещё всасывается)
  drawGuy(pr);$('#mood').textContent=T.mood[pr];$('#mood').style.color=pr?skinAt(Math.max(pr,3)):'';
  $('#meter').innerHTML=TH.map((t,i)=>{const c=scaleAt(i+1);return i<r.score?'<i class="on" style="background:'+c+';--g:'+c+'">'+(i+1)+'</i>':i<pr?'<i class="soon" style="background:'+c+'" title="'+T.soon+'">'+(i+1)+'</i>':'<i>'+(i+1)+'</i>'}).join('');
  const nx=TH[r.score];
- let nl=(nx?T.toNext(r.score+1,Math.max(0,Math.ceil(nx-r.bodyV))):T.max)+(r.pend>1?T.pend(Math.round(r.pend/.4)):'')+(r.sober>1?T.sober(Math.floor(r.sober/60),Math.round(r.sober%60)):'');
- if(r.pure<WHO_ML&&r.pure>0)nl+=T.toWho(Math.ceil((WHO_ML-r.pure)/.4));
+ let nl=(r.prom>=.05?T.prom(r.prom.toFixed(1).replace('.',',')):'')+(nx?T.toNext(r.score+1,Math.max(0,Math.ceil(nx*r.k-r.bodyV))):T.max)+(r.pend>1?T.pend(Math.round(r.pend/.4)):'')+(r.sober>1?T.sober(Math.floor(r.sober/60),Math.round(r.sober%60)):'');
+ if(r.pure<r.who&&r.pure>0)nl+=T.toWho(Math.ceil((r.who-r.pure)/.4),r.wg);
  $('#nextLvl').textContent=nl;
  const al=$('#alarm');
- if(cur&&r.pure>=WHO_ML){const crit=pr>=8,gr=Math.round(r.pure*.789);
+ if(cur&&r.pure>=r.who){const crit=pr>=8,gr=Math.round(r.pure*.789);
   al.className='alarm show'+(crit?' crit':'');
-  al.innerHTML='<b>⚠ '+(crit?T.aCrit:T.aWho)+'</b>'+T.aBody(gr)+(crit?T.aC(pr):T.aN);
+  al.innerHTML='<b>⚠ '+(crit?T.aCrit:T.aWho)+'</b>'+T.aBody(gr,r.wg)+(crit?T.aC(pr):T.aN);
   const lvl=crit?2:1;if((cur.warned||0)<lvl){cur.warned=lvl;save();beep()}}
  else al.className='alarm';
  $('#sVol').textContent=fmt(r.vol);$('#sPure').textContent=Math.round(r.pure)+' мл';$('#sVodka').textContent=Math.round(r.bodyV)+' мл';
@@ -440,13 +450,14 @@ function render(){
  $('#abvs').innerHTML=drink.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('');
  const ab=+$('#abv').value||drink.abv,ml=+$('#ml').value||0;$('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40));
  $('#snacks').innerHTML=L.ru.sn.map((s,i)=>'<button class="chip" data-s="'+s+'">'+T.sn[i]+'</button>').join('');
- renderMorning();renderHist();
+ renderProf();renderMorning();renderHist();
 }
 function add(it){if(!S.cur)S.cur={start:Date.now(),items:[]};it.ts=Date.now();S.cur.items.push(it);save();render()}
 function showTab(id){document.querySelectorAll('.tabs button[data-t]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===id));['party','morning','hist'].forEach(k=>$('#'+k).hidden=k!==id)}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sex){S.sex=b.dataset.sex;save();render();return}
  if(b.dataset.lang){lang=b.dataset.lang;S.lang=lang;save();applyLang();return}
  if(b.dataset.t){showTab(b.dataset.t);return}
  if(b.dataset.cat){cat=b.dataset.cat;render();return}
@@ -461,13 +472,14 @@ document.addEventListener('click',e=>{
  if(b.dataset.rep){openReport(S.hist.find(x=>x.id===b.dataset.rep));return}
  if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96){add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});startTimer();save();tick()}return}
  if(b.id==='undo'){if(S.cur&&S.cur.items.length){S.cur.items.pop();save();render()}return}
- if(b.id==='finish'){if(!S.cur||!S.cur.items.some(i=>i.k==='set'))return;const r=calc(S.cur.items);const s={id:String(Date.now()),start:S.cur.start,end:Date.now(),items:S.cur.items,score:r.peak,hang:null};S.hist.unshift(s);S.cur=null;save();render();openReport(s);return}
+ if(b.id==='finish'){if(!S.cur||!S.cur.items.some(i=>i.k==='set'))return;const r=calc(S.cur.items);const s={id:String(Date.now()),start:S.cur.start,end:Date.now(),items:S.cur.items,score:r.peak,hang:null,p:prof()};S.hist.unshift(s);S.cur=null;save();render();openReport(s);return}
  if(b.dataset.day){selDay=selDay===b.dataset.day?null:b.dataset.day;renderHist();return}
  if(b.id==='prevM'||b.id==='nextM'){calM+=b.id==='prevM'?-1:1;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}selDay=null;renderHist();return}
  if(b.id==='close'){$('#modal').hidden=true;return}
  if(b.id==='pdf'){makePdf(b);return}
 });
 
+function renderProf(){$('#wt').value=S.w;document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===S.sex));$('#profP').textContent=T.profP(Math.round(whoMl(prof())*.789))}
 function renderMorning(){
  const s=S.hist[0];
  $('#mFor').textContent=s?T.mFor(dt(s.start),s.score,fmt(calc(s.items).vol)):T.mNone;
@@ -487,14 +499,14 @@ function renderHist(){
  $('#grid').innerHTML=h;
  const w=T.eve[nDays%10===1&&nDays%100!==11?0:nDays%10>=2&&nDays%10<=4&&(nDays%100<10||nDays%100>=20)?1:2];
  $('#calSum').textContent=nDays?T.calSum(nDays,w,fmt(vol)):T.calNone;
- const list=selDay?(by[selDay]||[]):S.hist;
+ const list=selDay?(by[selDay]||[]):S.hist;const P=s=>s.p||{w:80,sex:'m'};
  $('#histHead').textContent=selDay?(list.length?T.selDay:T.noDay)+T.again:T.all;
- $('#histList').innerHTML=list.length?list.map(s=>{const r=calc(s.items);return'<div class="card hcard"><div><b>'+dt(s.start)+'</b> <span class="mut">'+tm(s.start)+'–'+tm(s.end)+'</span><div style="margin-top:6px"><span class="pill">'+T.pVol+fmt(r.vol)+'</span><span class="pill" style="background:'+scaleAt(Math.max(s.score,1))+';color:#fff">'+T.pDrunk+s.score+'/10</span><span class="pill">'+T.pHang+(s.hang?s.hang+'/10':'—')+'</span>'+(r.pure>=WHO_ML?'<span class="pill" style="background:#d7262e;color:#fff">'+T.who+'</span>':'')+'</div></div><button class="btn ghost" data-rep="'+s.id+'">PDF</button></div>'}).join(''):(selDay?'':'<div class="card mut">'+T.histNone+'</div>');
+ $('#histList').innerHTML=list.length?list.map(s=>{const r=calc(s.items,0,P(s));return'<div class="card hcard"><div><b>'+dt(s.start)+'</b> <span class="mut">'+tm(s.start)+'–'+tm(s.end)+'</span><div style="margin-top:6px"><span class="pill">'+T.pVol+fmt(r.vol)+'</span><span class="pill" style="background:'+scaleAt(Math.max(s.score,1))+';color:#fff">'+T.pDrunk+s.score+'/10</span><span class="pill">'+T.pHang+(s.hang?s.hang+'/10':'—')+'</span>'+(r.pure>=r.who?'<span class="pill" style="background:#d7262e;color:#fff">'+T.who+'</span>':'')+'</div></div><button class="btn ghost" data-rep="'+s.id+'">PDF</button></div>'}).join(''):(selDay?'':'<div class="card mut">'+T.histNone+'</div>');
 }
 
 let repS=null;
-function repHtml(s){const r=calc(s.items);return'<h1>'+T.rH+'</h1><div style="color:#666">'+dt(s.start)+', '+tm(s.start)+'–'+tm(s.end)+'</div>'+
- '<div><span class="box">'+T.sVolL+': <b>'+fmt(r.vol)+'</b></span><span class="box">'+T.rPure+': <b>'+Math.round(r.pure)+' мл</b></span><span class="box">'+T.rVodka+': <b>'+Math.round(r.vodka)+' мл</b></span><span class="box">'+T.rPeak+': <b>'+s.score+'/10</b> — '+T.mood[s.score]+'</span>'+(r.pure>=WHO_ML?'<span class="box" style="background:#d7262e;color:#fff">'+T.rWho(Math.round(r.pure*.789))+'</span>':'')+(s.hang?'<span class="box">'+T.rMorning+': <b>'+s.hang+'/10</b> — '+T.hg[s.hang-1]+'</span>':'')+'</div>'+
+function repHtml(s){const r=calc(s.items,0,s.p||{w:80,sex:'m'});return'<h1>'+T.rH+'</h1><div style="color:#666">'+dt(s.start)+', '+tm(s.start)+'–'+tm(s.end)+'</div>'+
+ '<div><span class="box">'+T.sVolL+': <b>'+fmt(r.vol)+'</b></span><span class="box">'+T.rPure+': <b>'+Math.round(r.pure)+' мл</b></span><span class="box">'+T.rVodka+': <b>'+Math.round(r.vodka)+' мл</b></span><span class="box">'+T.rPeak+': <b>'+s.score+'/10</b> — '+T.mood[s.score]+'</span>'+(r.pure>=r.who?'<span class="box" style="background:#d7262e;color:#fff">'+T.rWho(Math.round(r.pure*.789),r.wg)+'</span>':'')+(s.hang?'<span class="box">'+T.rMorning+': <b>'+s.hang+'/10</b> — '+T.hg[s.hang-1]+'</span>':'')+'</div>'+
  '<table><tr><th>'+T.rTime+'</th><th>'+T.rWhat+'</th><th class="r">'+T.rVol+'</th><th class="r">'+T.rAlc+'</th></tr>'+s.items.map(it=>it.k==='snack'?'<tr><td>'+tm(it.ts)+'</td><td style="color:#3d8a2a">'+T.snack+esc(itName(it))+'</td><td></td><td></td></tr>':'<tr><td>'+tm(it.ts)+'</td><td>'+esc(itName(it))+' '+pct(it.abv)+'%</td><td class="r">'+it.ml+' мл</td><td class="r">'+Math.round(it.ml*it.abv)+' мл</td></tr>').join('')+'</table><div style="color:#888;font-size:12px">'+T.rFoot+'</div>'}
 function openReport(s){if(!s)return;repS=s;const r=calc(s.items);
  $('#mbody').innerHTML='<h2 style="margin:0 0 8px">'+T.mH+'</h2><p class="mut" style="margin:0 0 10px">'+dt(s.start)+' · '+T.mSets(s.items.filter(i=>i.k==='set').length)+' · '+fmt(r.vol)+' · '+T.mDrunk+' '+s.score+'/10</p><p style="margin:0 0 14px">'+T.mTip+'</p><div class="row"><button class="btn" id="pdf">'+T.pdf+'</button><button class="btn ghost" id="close">'+T.close+'</button></div><p class="mut" id="pdfMsg" style="margin:10px 0 0"></p>';
@@ -526,6 +538,7 @@ function tick(){
  $('#tSince').textContent=last?T.tSince(Math.floor((now-last.ts)/60000)):'';
 }
 $('#tMin').addEventListener('input',e=>setMin(+e.target.value));
+$('#wt').addEventListener('change',e=>{const w=Math.round(+e.target.value);if(w>=30&&w<=250){S.w=w;save()}render()});
 $('#ml').addEventListener('input',render);$('#abv').addEventListener('input',render);
 $('#tChips').innerHTML=[1,3,5,10,15,20,30].map(m=>'<button class="chip" data-tm="'+m+'">'+m+'</button>').join('');
 $('#tMin').value=S.tMin;$('#abv').value=drink.abv;
