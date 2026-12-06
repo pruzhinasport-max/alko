@@ -193,6 +193,15 @@ h3{margin:0 0 10px;font-size:17px}
     <div class="mut" id="dnote" style="margin-top:6px"></div>
     <div class="row"><button class="btn" id="addSet" data-i="addSet">+ Подход</button><button class="btn ghost" id="undo" data-i="undo">Отменить последнее</button></div>
   </div>
+  <div class="card kcal" style="margin:0">
+  <h3 data-i="kcH">🔥 Калории вечера</h3>
+  <div class="krow"><span data-i="kcFood">🥒 Закусь</span><b id="kFood">0 ккал</b></div>
+  <div class="krow"><span data-i="kcSoft">🥤 Запивон</span><b id="kSoft">0 ккал</b></div>
+  <div class="krow"><span data-i="kcAlc">🍺 Алкоголь</span><b id="kAlc">0 ккал</b></div>
+  <div class="mut" id="kAlcN" style="font-size:14px;margin:-4px 0 6px"></div>
+  <div class="krow ktot"><span data-i="kcTot">Итого</span><b id="kTot">0 ккал</b></div>
+  <div class="mut" id="kNote" style="margin-top:8px"></div>
+</div>
   <div class="card toast"><h3 data-i="toastH">🥂 Тост</h3><p id="toastT"></p><button class="btn ghost" id="toastB" data-i="toastB">Другой тост</button></div>
   <div class="card">
     <h3 data-i="snackH">Закусь между подходами</h3>
@@ -241,15 +250,6 @@ h3{margin:0 0 10px;font-size:17px}
   <ul class="log" id="log"></ul>
   <div class="end"><span class="mut" id="logEmpty"></span><button class="btn blue" id="finish" data-i="finish">Закончить вечер и сделать отчёт</button></div>
   <button class="btn ghost" id="delCur" data-i="delCur" style="margin-top:10px">Удалить пьянку</button>
-</div>
-<div class="card kcal" style="margin-top:14px">
-  <h3 data-i="kcH">🔥 Калории вечера</h3>
-  <div class="krow"><span data-i="kcFood">🥒 Закусь</span><b id="kFood">0 ккал</b></div>
-  <div class="krow"><span data-i="kcSoft">🥤 Запивон</span><b id="kSoft">0 ккал</b></div>
-  <div class="krow"><span data-i="kcAlc">🍺 Алкоголь</span><b id="kAlc">0 ккал</b></div>
-  <div class="mut" id="kAlcN" style="font-size:14px;margin:-4px 0 6px"></div>
-  <div class="krow ktot"><span data-i="kcTot">Итого</span><b id="kTot">0 ккал</b></div>
-  <div class="mut" id="kNote" style="margin-top:8px"></div>
 </div>
 <div class="card" id="normC" style="margin-top:14px">
   <h3 data-i="nH">⚖️ Калории и БЖУ вечера</h3>
