@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Дневник алкаша</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system
 h1,h2,.big{font-family:"Russo One",Manrope,sans-serif;font-weight:400;letter-spacing:.01em}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+.wrap{max-width:1100px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(4vw,14px,env(safe-area-inset-right,0px)) calc(60px + env(safe-area-inset-bottom,0px))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .mut{color:var(--mut);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -57,7 +57,7 @@ header h1 span+span{color:var(--red)}
   </div>
 </header>
 <button class="vbtn" id="vOpen"><span class="th"></span><span><b data-i="vB">Видеоинструкция</b><small data-i="vS">Как пользоваться — за 1 минуту</small></span></button>
-<div class="vmod" id="vMod" hidden><video id="vid" src="guide.mp4" poster="guide.jpg" controls playsinline preload="none"></video><button class="btn ghost" id="vClose" data-i="close">Закрыть</button></div>
+<div class="vmod" id="vMod" hidden><video id="vid" src="guide.mp4" poster="guide.jpg" controls playsinline preload="none"></video><button class="vx" id="vClose" aria-label="×">×</button></div>
 <p class="disc" data-i="disc">Приложение носит шуточный характер.</p>
 <div class="gate" id="gate" hidden><div class="card"><h2 style="margin:0 0 8px;font-size:26px" data-i="gateH">Сначала прочитай</h2><p style="margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.4" data-i="disc"></p><p class="mut" style="margin:0 0 14px" data-i="gateP"></p><button class="btn" id="gateOk" data-i="gateOk">Мне есть 18, понятно</button></div></div>
 
@@ -95,9 +95,10 @@ header h1 span+span{color:var(--red)}
 .vbtn .th::after{content:'▶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;background:rgba(0,0,0,.35);border-radius:10px}
 .vbtn b{display:block;font-size:19px}
 .vbtn small{color:var(--mut);font-size:14px}
-.vmod{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.vmod{position:fixed;inset:0;z-index:20;background:#000;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 56px) env(safe-area-inset-right,0px) calc(env(safe-area-inset-bottom,0px) + 8px) env(safe-area-inset-left,0px);height:100vh;height:100dvh}
 .vmod[hidden]{display:none}
-.vmod video{max-width:100%;max-height:calc(100vh - 90px);border-radius:14px;background:#000}
+.vmod video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.vmod .vx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 10px);width:44px;height:44px;border-radius:50%;border:0;background:#2a2a31;color:#fff;font-size:24px;line-height:1}
 .disc{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#2a1215;border:1px solid #5a1d22;font-size:13px;line-height:1.45;color:#f0c9cb}
 .disc b{color:#fff}
 .whoi{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45;background:#111114;border:1px solid var(--line)}
