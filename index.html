@@ -408,9 +408,9 @@ const tm=ts=>new Date(ts).toLocaleTimeString(T.loc,{hour:'2-digit',minute:'2-dig
 const dt=ts=>new Date(ts).toLocaleDateString(T.loc,{day:'numeric',month:'long',year:'numeric'});
 const pct=a=>String(+(a*100).toFixed(1)).replace('.',',');
 
-const IMGS=[1,2,3,4,5,6,7,8,9,10].map(i=>{const im=new Image();im.src='img/s'+i+'.webp';return im.src});
+const IMGS=[1,2,3,4,5,6,7,8,9,10].flatMap(i=>['s','w'].map(x=>{const im=new Image();im.src='img/'+x+i+'.webp';return im.src}));
 function drawGuy(sc){
- const st=sc?Math.min(10,sc+1):1,pic=$('#pic');if(pic.getAttribute('src')!=='img/s'+st+'.webp')pic.setAttribute('src','img/s'+st+'.webp');pic.alt=T.stage+' '+st;
+ const st=sc?Math.min(10,sc+1):1,pic=$('#pic'),src='img/'+(S.sex==='f'?'w':'s')+st+'.webp';if(pic.getAttribute('src')!==src)pic.setAttribute('src',src);pic.alt=T.stage+' '+st;
  $('#stg').textContent=st;const t=$('#tint');t.style.background=skinAt(sc);t.style.opacity=sc?(.18+sc*.03).toFixed(2):0;
  const g=$('#guy');g.style.setProperty('--a',(sc*.6)+'deg');g.style.setProperty('--d',(sc?Math.max(1.6,4.5-sc*.3):6)+'s');
 }
