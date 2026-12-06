@@ -228,6 +228,15 @@ h3{margin:0 0 10px;font-size:17px}
   <div class="end"><span class="mut" id="logEmpty"></span><button class="btn blue" id="finish" data-i="finish">Закончить вечер и сделать отчёт</button></div>
   <button class="btn ghost" id="delCur" data-i="delCur" style="margin-top:10px">Удалить пьянку</button>
 </div>
+<div class="card kcal" style="margin-top:14px">
+  <h3 data-i="kcH">🔥 Калории вечера</h3>
+  <div class="krow"><span data-i="kcFood">🥒 Закусь</span><b id="kFood">0 ккал</b></div>
+  <div class="krow"><span data-i="kcAlc">🍺 Алкоголь</span><b id="kAlc">0 ккал</b></div>
+  <div class="mut" id="kAlcN" style="font-size:14px;margin:-4px 0 6px"></div>
+  <div class="krow ktot"><span data-i="kcTot">Итого</span><b id="kTot">0 ккал</b></div>
+  <div class="mut" id="kNote" style="margin-top:8px"></div>
+</div>
+<style>.kcal .krow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;font-size:18px}.kcal .krow b{font-variant-numeric:tabular-nums}.kcal .ktot{border-top:1px solid var(--line);margin-top:4px}.kcal .ktot b{font-family:"Russo One";font-weight:400;font-size:26px;color:#ffd23f}.chip small.kc{color:#9fd18b}</style>
 <a class="jar" href="https://send.monobank.ua/jar/9yfL5f2vm4" target="_blank" rel="noopener"><span>🍺</span><span><b data-i="jarB">Скинуться на опохмел</b><small data-i="jarS">Банка monobank — любая сумма</small></span></a>
 </section>
 
@@ -338,7 +347,7 @@ jarB:'Скинуться на опохмел',jarS:'Банка monobank — за
  pdf:'Скачать PDF',close:'Закрыть',pBuild:'Собираю отчёт…',pOk:'Готово.',pOkDl:'Готово — PDF в загрузках.',pErr:'Не получилось сделать PDF: ',pCancel:'отменено',file:'Дневник алкаша ',
  cats:['Основное','Коктейли','Шоты'],
  mood:['Трезвый как стёклышко','Пошло тепло','Расслабон','Душа нараспашку','Красноречие попёрло','Тянет на песни','Обнимашки со всеми','Штормит','Вертолёты','Мордой в оливье','Синий-синий иней'],
- sn:['Селёдка','Огурец','Оливье','Шуба'],
+ sn:['Селёдка','Огурец','Оливье','Шуба'],kcH:'🔥 Калории вечера',kcFood:'🥒 Закусь',kcAlc:'🍺 Алкоголь',kcTot:'Итого',kcAlcN:(e,m)=>'из них сам спирт '+e+' ккал, сахар и соки '+m+' ккал',kcNote:f=>'Порция закуси: селёдка ~50 г, огурец 1 шт, оливье и шуба ~150 г. Калории спирта — «пустые»: пока печень жжёт спирт, жир почти не тратится. Отработать вечер — это примерно '+f+' мин бега.',kcEmpty:'Пока 0 ккал — ни подходов, ни закуси.',rKc:'Калории',kcU:'ккал',
  hg:['Лёгкий перегар','Лёгкий перегар, лёгкая головная боль','Средний перегар, умеренная головная боль','Средний перегар, умеренная головная боль, лёгкий тремор','Перегар, сильная головная боль, умеренный тремор','Жёсткий перегар, сильная головная боль, лёгкая тошнота','Конкретный перегар, сильная головная боль, жёсткая тошнота и рвота, конкретный тремор','Жесточайший перегар, головная боль, жесточайший тремор, сильная тошнота, частые позывы рвоты','Всё вышеперечисленное — только пару дней','Околобелочное состояние'],
  hd:[['Голова ясная, тело бодрое, выдаёт только запах. Работать и тренироваться можно.','стакан воды, нормальный завтрак, жвачка.'],
  ['Голова чуть тяжёлая, сушит, хочется пить. День в целом рабочий.','0,5–1 л воды, завтрак с белком, прогулка на свежем воздухе.'],
@@ -385,7 +394,7 @@ jarB:'Скинутися на похмілля',jarS:'Банка monobank — з
  pdf:'Завантажити PDF',close:'Закрити',pBuild:'Збираю звіт…',pOk:'Готово.',pOkDl:'Готово — PDF у завантаженнях.',pErr:'Не вдалося зробити PDF: ',pCancel:'скасовано',file:'Щоденник алкаша ',
  cats:['Основне','Коктейлі','Шоти'],
  mood:['Тверезий як скельце','Пішло тепло','Розслабон','Душа навстіж','Красномовство поперло','Тягне на пісні','Обіймашки з усіма','Штормить','Вертольоти','Мордою в олів’є','Синій-синій іній'],
- sn:['Оселедець','Огірок','Олів’є','Шуба'],
+ sn:['Оселедець','Огірок','Олів’є','Шуба'],kcH:'🔥 Калорії вечора',kcFood:'🥒 Закусь',kcAlc:'🍺 Алкоголь',kcTot:'Разом',kcAlcN:(e,m)=>'з них сам спирт '+e+' ккал, цукор і соки '+m+' ккал',kcNote:f=>'Порція закуски: оселедець ~50 г, огірок 1 шт, олів’є та шуба ~150 г. Калорії спирту — «порожні»: поки печінка палить спирт, жир майже не витрачається. Відпрацювати вечір — це приблизно '+f+' хв бігу.',kcEmpty:'Поки 0 ккал — ні підходів, ні закуски.',rKc:'Калорії',kcU:'ккал',
  hg:['Легкий перегар','Легкий перегар, легкий головний біль','Середній перегар, помірний головний біль','Середній перегар, помірний головний біль, легкий тремор','Перегар, сильний головний біль, помірний тремор','Жорсткий перегар, сильний головний біль, легка нудота','Конкретний перегар, сильний головний біль, жорстка нудота й блювання, конкретний тремор','Найжорстокіший перегар, головний біль, найжорстокіший тремор, сильна нудота, часті позиви до блювання','Усе вищеперелічене — тільки пару днів','Передбілочний стан'],
  hd:[['Голова ясна, тіло бадьоре, видає тільки запах. Працювати й тренуватися можна.','склянка води, нормальний сніданок, жуйка.'],
  ['Голова трохи важка, сушить, хочеться пити. День загалом робочий.','0,5–1 л води, сніданок із білком, прогулянка на свіжому повітрі.'],
@@ -398,36 +407,36 @@ jarB:'Скинутися на похмілля',jarS:'Банка monobank — з
  ['Відходняк затягнувся на два дні й більше: безсоння, тривога, тиск скаче.','це вже не жарти — до лікаря, сам не витягнеш.'],
  ['Трусить, страшно без причини, не спиться, може щось ввижатися.','небезпечно для життя — одразу дзвонити 103.']]}};
 const DR=[
- {c:'base',id:'beer',n:'Пиво',u:'Пиво',abv:5,ml:500,p:[330,500,1000],a:[4.5,5,8]},
- {c:'base',id:'wine',n:'Вино',u:'Вино',abv:12,ml:150,p:[100,150,250],a:[11,12,13]},
- {c:'base',id:'champ',n:'Шампанское',u:'Шампанське',abv:11.5,ml:150,p:[100,150,200],a:[10.5,11.5,12.5]},
- {c:'base',id:'fort',n:'Креплёное вино',u:'Кріплене вино',abv:18,ml:100,p:[60,100,200],a:[16,18,20,22]},
- {c:'base',id:'cognac',n:'Коньяк',u:'Коньяк',abv:40,ml:50,p:[30,50,100],a:[40,42]},
- {c:'base',id:'whisky',n:'Виски',u:'Віскі',abv:40,ml:50,p:[30,50,100],a:[40,43]},
- {c:'base',id:'vodka',n:'Водка',u:'Горілка',abv:40,ml:50,p:[50,100,150],a:[38,40,45]},
- {c:'base',id:'samogon',n:'Самогон',u:'Самогон',abv:56,ml:50,p:[50,100,150],a:[40,45,50,56,60,70]},
- {c:'base',id:'rum',n:'Ром',u:'Ром',abv:40,ml:50,p:[30,50,100],a:[37.5,40]},
- {c:'cock',id:'mojito',n:'Мохито',u:'Мохіто',abv:8,ml:250,p:[250,350],a:[8]},
- {c:'cock',id:'cuba',n:'Куба либре',u:'Куба лібре',abv:10,ml:200,p:[200,300],a:[10]},
- {c:'cock',id:'gt',n:'Джин-тоник',u:'Джин-тонік',abv:10,ml:200,p:[200,300],a:[10]},
- {c:'cock',id:'screw',n:'Отвёртка',u:'Викрутка',abv:10,ml:200,p:[200,300],a:[10]},
- {c:'cock',id:'lit',n:'Лонг-Айленд',u:'Лонг-Айленд',abv:14,ml:250,p:[250,350],a:[14]},
- {c:'cock',id:'marg',n:'Маргарита',u:'Маргарита',abv:22,ml:120,p:[120,180],a:[22]},
- {c:'cock',id:'cosmo',n:'Космополитен',u:'Космополітен',abv:18,ml:120,p:[120,180],a:[18]},
- {c:'cock',id:'pina',n:'Пина колада',u:'Піна колада',abv:10,ml:200,p:[200,300],a:[10]},
- {c:'cock',id:'mary',n:'Кровавая Мэри',u:'Кривава Мері',abv:10,ml:180,p:[180,250],a:[10]},
- {c:'cock',id:'wrus',n:'Белый русский',u:'Білий росіянин',abv:20,ml:120,p:[120,180],a:[20]},
- {c:'cock',id:'aperol',n:'Апероль шприц',u:'Апероль шприц',abv:9,ml:180,p:[180,250],a:[9]},
- {c:'cock',id:'sunrise',n:'Текила санрайз',u:'Текіла санрайз',abv:11,ml:170,p:[170,250],a:[11]},
- {c:'base',id:'teq',n:'Текила',u:'Текіла',abv:38,ml:50,p:[30,50],a:[38,40]},
- {c:'shot',id:'samb',n:'Самбука',u:'Самбука',abv:40,ml:50,p:[30,50],a:[38,40,42]},
- {c:'shot',id:'jag',n:'Ягермейстер',u:'Єгермейстер',abv:35,ml:40,p:[30,40,50],a:[35]},
- {c:'shot',id:'b52',n:'Б-52',u:'Б-52',abv:26,ml:60,p:[45,60],a:[26]},
- {c:'shot',id:'hiro',n:'Хиросима',u:'Хіросіма',abv:38,ml:50,p:[50],a:[38]},
- {c:'shot',id:'boyar',n:'Боярский',u:'Боярський',abv:20,ml:50,p:[50],a:[20]},
- {c:'shot',id:'mex',n:'Зелёный мексиканец',u:'Зелений мексиканець',abv:29,ml:50,p:[50],a:[29]},
- {c:'base',id:'abs',n:'Абсент',u:'Абсент',abv:70,ml:30,p:[20,30,50],a:[55,70]},
- {c:'shot',id:'jbomb',n:'Ягербомб',u:'Єгербомб',abv:6,ml:240,p:[240],a:[6]}];
+ {c:'base',id:'beer',kc:15,n:'Пиво',u:'Пиво',abv:5,ml:500,p:[330,500,1000],a:[4.5,5,8]},
+ {c:'base',id:'wine',kc:15,n:'Вино',u:'Вино',abv:12,ml:150,p:[100,150,250],a:[11,12,13]},
+ {c:'base',id:'champ',kc:20,n:'Шампанское',u:'Шампанське',abv:11.5,ml:150,p:[100,150,200],a:[10.5,11.5,12.5]},
+ {c:'base',id:'fort',kc:50,n:'Креплёное вино',u:'Кріплене вино',abv:18,ml:100,p:[60,100,200],a:[16,18,20,22]},
+ {c:'base',id:'cognac',kc:0,n:'Коньяк',u:'Коньяк',abv:40,ml:50,p:[30,50,100],a:[40,42]},
+ {c:'base',id:'whisky',kc:0,n:'Виски',u:'Віскі',abv:40,ml:50,p:[30,50,100],a:[40,43]},
+ {c:'base',id:'vodka',kc:0,n:'Водка',u:'Горілка',abv:40,ml:50,p:[50,100,150],a:[38,40,45]},
+ {c:'base',id:'samogon',kc:0,n:'Самогон',u:'Самогон',abv:56,ml:50,p:[50,100,150],a:[40,45,50,56,60,70]},
+ {c:'base',id:'rum',kc:0,n:'Ром',u:'Ром',abv:40,ml:50,p:[30,50,100],a:[37.5,40]},
+ {c:'cock',id:'mojito',kc:35,n:'Мохито',u:'Мохіто',abv:8,ml:250,p:[250,350],a:[8]},
+ {c:'cock',id:'cuba',kc:30,n:'Куба либре',u:'Куба лібре',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'gt',kc:25,n:'Джин-тоник',u:'Джин-тонік',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'screw',kc:32,n:'Отвёртка',u:'Викрутка',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'lit',kc:35,n:'Лонг-Айленд',u:'Лонг-Айленд',abv:14,ml:250,p:[250,350],a:[14]},
+ {c:'cock',id:'marg',kc:45,n:'Маргарита',u:'Маргарита',abv:22,ml:120,p:[120,180],a:[22]},
+ {c:'cock',id:'cosmo',kc:25,n:'Космополитен',u:'Космополітен',abv:18,ml:120,p:[120,180],a:[18]},
+ {c:'cock',id:'pina',kc:160,n:'Пина колада',u:'Піна колада',abv:10,ml:200,p:[200,300],a:[10]},
+ {c:'cock',id:'mary',kc:12,n:'Кровавая Мэри',u:'Кривава Мері',abv:10,ml:180,p:[180,250],a:[10]},
+ {c:'cock',id:'wrus',kc:105,n:'Белый русский',u:'Білий росіянин',abv:20,ml:120,p:[120,180],a:[20]},
+ {c:'cock',id:'aperol',kc:40,n:'Апероль шприц',u:'Апероль шприц',abv:9,ml:180,p:[180,250],a:[9]},
+ {c:'cock',id:'sunrise',kc:50,n:'Текила санрайз',u:'Текіла санрайз',abv:11,ml:170,p:[170,250],a:[11]},
+ {c:'base',id:'teq',kc:0,n:'Текила',u:'Текіла',abv:38,ml:50,p:[30,50],a:[38,40]},
+ {c:'shot',id:'samb',kc:130,n:'Самбука',u:'Самбука',abv:40,ml:50,p:[30,50],a:[38,40,42]},
+ {c:'shot',id:'jag',kc:60,n:'Ягермейстер',u:'Єгермейстер',abv:35,ml:40,p:[30,40,50],a:[35]},
+ {c:'shot',id:'b52',kc:150,n:'Б-52',u:'Б-52',abv:26,ml:60,p:[45,60],a:[26]},
+ {c:'shot',id:'hiro',kc:100,n:'Хиросима',u:'Хіросіма',abv:38,ml:50,p:[50],a:[38]},
+ {c:'shot',id:'boyar',kc:60,n:'Боярский',u:'Боярський',abv:20,ml:50,p:[50],a:[20]},
+ {c:'shot',id:'mex',kc:80,n:'Зелёный мексиканец',u:'Зелений мексиканець',abv:29,ml:50,p:[50],a:[29]},
+ {c:'base',id:'abs',kc:0,n:'Абсент',u:'Абсент',abv:70,ml:30,p:[20,30,50],a:[55,70]},
+ {c:'shot',id:'jbomb',kc:45,n:'Ягербомб',u:'Єгербомб',abv:6,ml:240,p:[240],a:[6]}];
 const CATS=['base','cock','shot'];
 let cat='base';
 const TH=[100,200,250,300,350,400,500,600,700,800];
@@ -469,6 +478,8 @@ function calc(items,until,p){
  const tot=sets.reduce((a,x)=>a+x.p*x.bio,0);
  return{vol,pure,vodka:pure/.4,body,bodyV:body/.4,pend:Math.max(0,tot-abs),score:sc(body),peak:sc(peak),food:foodAt(until),sober:(body+Math.max(0,tot-abs))/EL*60,k,who,wg,prom:body*.789/(p.w*RW(p))};
 }
+const SKC=[110,12,300,280]; // ккал на порцию: селёдка ~50 г, огурец 1 шт, оливье ~150 г, шуба ~150 г
+function kcal(items){let food=0,eth=0,mix=0;for(const it of items){if(it.k==='snack'){const i=L.ru.sn.indexOf(it.n);food+=i>=0?SKC[i]:0}else{eth+=it.ml*it.abv*.789*7;const d=DR.find(x=>x.id===it.id)||DR.find(x=>x.n===it.n);mix+=(d?d.kc:0)*it.ml/100}}food=Math.round(food);eth=Math.round(eth);mix=Math.round(mix);return{food,eth,mix,alc:eth+mix,tot:food+eth+mix}}
 const fmt=n=>n>=1000?(n/1000).toFixed(2).replace(/\.?0+$/,'')+' л':Math.round(n)+' мл';
 const tm=ts=>new Date(ts).toLocaleTimeString(T.loc,{hour:'2-digit',minute:'2-digit'});
 const dt=ts=>new Date(ts).toLocaleDateString(T.loc,{day:'numeric',month:'long',year:'numeric'});
@@ -525,7 +536,8 @@ function render(){
  $('#presets').innerHTML=drink.p.map(p=>'<button class="chip" data-p="'+p+'">'+p+'</button>').join('');
  $('#abvs').innerHTML=drink.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('');
  const ab=+$('#abv').value||drink.abv,ml=+$('#ml').value||0;$('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40));
- $('#snacks').innerHTML=L.ru.sn.map((s,i)=>'<button class="chip" data-s="'+s+'">'+T.sn[i]+'</button>').join('');
+ $('#snacks').innerHTML=L.ru.sn.map((s,i)=>'<button class="chip" data-s="'+s+'">'+T.sn[i]+'<small class="kc">~'+SKC[i]+' '+T.kcU+'</small></button>').join('');
+ {const kc=kcal(items);$('#kFood').textContent=kc.food+' '+T.kcU;$('#kAlc').textContent=kc.alc+' '+T.kcU;$('#kTot').textContent=kc.tot+' '+T.kcU;$('#kAlcN').textContent=kc.alc?T.kcAlcN(kc.eth,kc.mix):'';$('#kNote').textContent=kc.tot?T.kcNote(Math.round(kc.tot/10)):T.kcEmpty}
  renderProf();renderMorning();renderHist();showToast(0);
 }
 function add(it){if(!S.cur)S.cur={start:Date.now(),items:[]};it.ts=Date.now();S.cur.items.push(it);save();render()}
@@ -606,7 +618,7 @@ function renderHist(){
 
 let repS=null;
 function repHtml(s){const r=calc(s.items,0,s.p||{w:80,sex:'m'});return'<h1>'+T.rH+'</h1><div style="color:#666">'+dt(s.start)+', '+tm(s.start)+'–'+tm(s.end)+'</div>'+
- '<div><span class="box">'+T.sVolL+': <b>'+fmt(r.vol)+'</b></span><span class="box">'+T.rPure+': <b>'+Math.round(r.pure)+' мл</b></span><span class="box">'+T.rVodka+': <b>'+Math.round(r.vodka)+' мл</b></span><span class="box">'+T.rPeak+': <b>'+s.score+'/10</b> — '+T.mood[s.score]+'</span>'+(r.pure>=r.who?'<span class="box" style="background:#d7262e;color:#fff">'+T.rWho(Math.round(r.pure*.789),r.wg)+'</span>':'')+(s.hang?'<span class="box">'+T.rMorning+': <b>'+s.hang+'/10</b> — '+T.hg[s.hang-1]+'</span>':'')+'</div>'+
+ '<div><span class="box">'+T.sVolL+': <b>'+fmt(r.vol)+'</b></span><span class="box">'+T.rPure+': <b>'+Math.round(r.pure)+' мл</b></span><span class="box">'+T.rVodka+': <b>'+Math.round(r.vodka)+' мл</b></span><span class="box">'+T.rPeak+': <b>'+s.score+'/10</b> — '+T.mood[s.score]+'</span>'+(r.pure>=r.who?'<span class="box" style="background:#d7262e;color:#fff">'+T.rWho(Math.round(r.pure*.789),r.wg)+'</span>':'')+(()=>{const kc=kcal(s.items);return'<span class="box">'+T.rKc+': <b>'+kc.tot+' '+T.kcU+'</b> ('+T.kcFood+' '+kc.food+' · '+T.kcAlc+' '+kc.alc+')</span>'})()+(s.hang?'<span class="box">'+T.rMorning+': <b>'+s.hang+'/10</b> — '+T.hg[s.hang-1]+'</span>':'')+'</div>'+
  '<table><tr><th>'+T.rTime+'</th><th>'+T.rWhat+'</th><th class="r">'+T.rVol+'</th><th class="r">'+T.rAlc+'</th></tr>'+s.items.map(it=>it.k==='snack'?'<tr><td>'+tm(it.ts)+'</td><td style="color:#3d8a2a">'+T.snack+esc(itName(it))+'</td><td></td><td></td></tr>':'<tr><td>'+tm(it.ts)+'</td><td>'+esc(itName(it))+' '+pct(it.abv)+'%</td><td class="r">'+it.ml+' мл</td><td class="r">'+Math.round(it.ml*it.abv)+' мл</td></tr>').join('')+'</table><div style="color:#888;font-size:12px">'+T.rFoot+'</div><div style="color:#b00;font-size:12px;margin-top:6px">'+T.disc+'</div>'}
 function openReport(s){if(!s)return;repS=s;const r=calc(s.items);
  $('#mbody').innerHTML='<h2 style="margin:0 0 8px">'+T.mH+'</h2><p class="mut" style="margin:0 0 10px">'+dt(s.start)+' · '+T.mSets(s.items.filter(i=>i.k==='set').length)+' · '+fmt(r.vol)+' · '+T.mDrunk+' '+s.score+'/10</p><p style="margin:0 0 14px">'+T.mTip+'</p><div class="row"><button class="btn" id="pdf">'+T.pdf+'</button><button class="btn ghost" id="close">'+T.close+'</button></div><p class="mut" id="pdfMsg" style="margin:10px 0 0"></p>';
