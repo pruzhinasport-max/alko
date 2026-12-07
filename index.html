@@ -181,6 +181,9 @@ header h1 span+span{color:var(--red)}
 .chip{border:1px solid var(--line);background:#111114;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600}
 .chip[aria-pressed=true]{border-color:var(--red);background:#2a1215}
 .chip small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+#drinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.dchip{font-size:14px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;padding:6px 6px 8px;text-align:center;line-height:1.15}
+.dchip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;margin-bottom:6px;pointer-events:none}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .row input{width:110px;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0b0d;color:var(--ink)}
 .btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;font-weight:800;background:var(--red);color:#fff}
@@ -489,6 +492,8 @@ const DR=[
  {c:'base',id:'vodka',kc:0,n:'Водка',u:'Горілка',abv:40,ml:50,p:[50,100,150],a:[38,40,45]},
  {c:'base',id:'samogon',kc:0,n:'Самогон',u:'Самогон',abv:56,ml:50,p:[50,100,150],a:[40,45,50,56,60,70]},
  {c:'base',id:'rum',kc:0,n:'Ром',u:'Ром',abv:40,ml:50,p:[30,50,100],a:[37.5,40]},
+ {c:'base',id:'gin',kc:0,n:'Джин',u:'Джин',abv:40,ml:50,p:[30,50,100],a:[37.5,40,47]},
+ {c:'base',id:'liq',kc:230,n:'Ликёр',u:'Лікер',abv:17,ml:50,p:[30,50,100],a:[17,20,25,30]},
  {c:'cock',id:'mojito',kc:35,n:'Мохито',u:'Мохіто',abv:8,ml:250,p:[250,350],a:[8]},
  {c:'cock',id:'cuba',kc:30,n:'Куба либре',u:'Куба лібре',abv:10,ml:200,p:[200,300],a:[10]},
  {c:'cock',id:'gt',kc:25,n:'Джин-тоник',u:'Джин-тонік',abv:10,ml:200,p:[200,300],a:[10]},
@@ -511,6 +516,8 @@ const DR=[
  {c:'base',id:'abs',kc:0,n:'Абсент',u:'Абсент',abv:70,ml:30,p:[20,30,50],a:[55,70]},
  {c:'shot',id:'jbomb',kc:45,n:'Ягербомб',u:'Єгербомб',abv:6,ml:240,p:[240],a:[6]}];
 const CATS=['base','cock','shot'];
+const DIMG={beer:'beer',wine:'wine',champ:'champ',fort:'wine',cognac:'cognac',whisky:'whisky',vodka:'vodka',samogon:'vodka',rum:'rum',gin:'gin',liq:'liq',teq:'teq',abs:'abs',gt:'gin',marg:'teq',sunrise:'teq',wrus:'liq',b52:'liq',jbomb:'liq'};
+const dimg=d=>'img/d/'+(DIMG[d.id]||(d.c==='shot'?'liq':'cock'))+'.webp';
 let cat='base';
 const TH=[100,200,250,300,350,400,500,600,700,800];
 const $=s=>document.querySelector(s);
@@ -706,7 +713,7 @@ function render(){
  $('#delCur').hidden=!cur;
  $('#logEmpty').textContent=items.length?T.sets(items.filter(i=>i.k==='set').length,items.filter(i=>i.k==='snack').length):T.logEmpty;
  $('#cats').innerHTML=CATS.map((c,i)=>'<button data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+T.cats[i]+'</button>').join('');
- $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
+ $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip dchip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'"><img src="'+dimg(d)+'" alt="" loading="lazy">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
  $('#presets').innerHTML=drink.p.map(p=>'<button class="chip" data-p="'+p+'">'+p+'</button>').join('');
  $('#abvs').innerHTML=drink.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('');
  const ab=+$('#abv').value||drink.abv,ml=+$('#ml').value||0;$('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40));
