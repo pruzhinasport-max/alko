@@ -516,8 +516,9 @@ const DR=[
  {c:'base',id:'abs',kc:0,n:'Абсент',u:'Абсент',abv:70,ml:30,p:[20,30,50],a:[55,70]},
  {c:'shot',id:'jbomb',kc:45,n:'Ягербомб',u:'Єгербомб',abv:6,ml:240,p:[240],a:[6]}];
 const CATS=['base','cock','shot'];
-const DIMG={beer:'beer',wine:'wine',champ:'champ',fort:'wine',cognac:'cognac',whisky:'whisky',vodka:'vodka',samogon:'vodka',rum:'rum',gin:'gin',liq:'liq',teq:'teq',abs:'abs',gt:'gin',marg:'teq',sunrise:'teq',wrus:'liq',b52:'liq',jbomb:'liq'};
-const dimg=d=>'img/d/'+(DIMG[d.id]||(d.c==='shot'?'liq':'cock'))+'.webp';
+const DIMG={beer:'beer',wine:'wine',champ:'champ',fort:'wine',cognac:'cognac',whisky:'whisky',vodka:'vodka',samogon:'vodka',rum:'rum',gin:'gin',liq:'liq',teq:'teq',abs:'abs',b52:'liq',jbomb:'liq'};
+const CIMG=['mojito','cuba','gt','screw','lit','marg','cosmo','pina','mary','wrus','aperol','sunrise'];
+const dimg=d=>'img/d/'+(DIMG[d.id]||(CIMG.includes(d.id)?d.id:0)||(d.c==='shot'?'liq':'cock'))+'.webp';
 let cat='base';
 const TH=[100,200,250,300,350,400,500,600,700,800];
 const $=s=>document.querySelector(s);
