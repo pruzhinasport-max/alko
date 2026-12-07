@@ -609,7 +609,7 @@ jbomb:{ru:[['Ягермейстер','40 мл'],['Энергетик','200 мл'
  uk:[['Єгермейстер','40 мл'],['Енергетик','200 мл']],uh:'Енергетик у склянку, Єгермейстер у чарку. Опустити чарку в склянку й випити. ⚠ Енергетик маскує сп’яніння: здаєшся собі бадьорим, а п’янієш як завжди — тому хочеться ще. Більше одного за вечір — погана ідея.'}};
 const rcHtml=d=>{const r=RC[d.id];if(!r)return'';const ing=lang==='uk'?r.uk:r.ru;return'<details class="rcp"><summary>'+T.rcH+'</summary><ul>'+ing.map(x=>'<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>').join('')+'</ul><p>'+(lang==='uk'?r.uh:r.rh)+'</p></details>'};
 const DIMG={beer:'beer',wine:'wine',champ:'champ',fort:'fort',cognac:'cognac',whisky:'whisky',vodka:'vodka',samogon:'samogon',rum:'rum',gin:'gin',liq:'liq',teq:'teq',abs:'abs'};
-const CIMG=['beton','wcola','bomb','samb','jag','b52','hiro','boyar','mex','jbomb','mojito','cuba','gt','screw','lit','marg','cosmo','pina','mary','wrus','aperol','sunrise'];
+const CIMG=['tboom','kamik','b53','brain','orgasm','beton','wcola','bomb','samb','jag','b52','hiro','boyar','mex','jbomb','mojito','cuba','gt','screw','lit','marg','cosmo','pina','mary','wrus','aperol','sunrise'];
 const dimg=d=>'img/d/'+(DIMG[d.id]||(CIMG.includes(d.id)?d.id:0)||(d.c==='shot'?'liq':'cock'))+'.webp';
 let cat='base';
 const TH=[100,200,250,300,350,400,500,600,700,800];
