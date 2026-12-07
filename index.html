@@ -205,16 +205,7 @@ h3{margin:0 0 10px;font-size:17px}
     <h3 data-i="setH">Подход: выбери напиток</h3>
     <div class="cats" id="cats"></div>
     <div class="chips" id="drinks"></div>
-    <div class="row">
-      <input id="ml" type="number" inputmode="numeric" min="1" step="10" value="50" aria-label="ml"><span class="mut">мл</span>
-      <span class="chips" id="presets"></span>
-    </div>
-    <div class="row">
-      <input id="abv" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="40" aria-label="%"><span class="mut" data-i="abvL">% крепость</span>
-      <span class="chips" id="abvs"></span>
-    </div>
-    <div class="mut" id="dnote" style="margin-top:6px"></div>
-    <div class="trio"><button class="btn" id="addSet" data-i="addSet">+ Подход</button><button class="btn sn" id="snOpen" data-i="snShort">🍽 Закусь</button><button class="btn sd" id="sdOpen" data-i="sdShort">🥤 Запивон</button></div>
+    <div class="trio" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn sn" id="snOpen" data-i="snShort">🍽 Закусь</button><button class="btn sd" id="sdOpen" data-i="sdShort">🥤 Запивон</button></div>
     <div class="row" style="margin-top:8px"><button class="btn ghost" id="undo" data-i="undo">Отменить последнее</button></div>
   </div>
 <div class="card" id="logC" style="margin:0">
@@ -387,7 +378,7 @@ ru:{loc:'ru-RU',snShort:'🍽 Закусь',sdShort:'🥤 Запивон',mCur:(
  wi2:['ОПАСНАЯ ДОЗА!!!','Ты за порогом ВОЗ. Дальше — только хуже: остановись, пей воду, не оставайся один.'],
  wiN:'Порог ВОЗ для тебя: ',
 jarB:'Скинуться на опохмел',jarS:'Банка monobank — закинь автору любую сумму',profH:'Твои данные',profMore:'Почему это важно?',wL:'Вес, кг',male:'Мужчина',female:'Женщина',profP:l=>'Чем больше вес, тем больше воды в теле — спирт сильнее разбавляется, и пьянеешь медленнее. У женщин воды в теле меньше, поэтому они пьянеют быстрее. Шкала, промилле и протрезвление считаются под твой вес по формуле Видмарка. Порог ВОЗ — 60 г чистого спирта за раз; при весе меньше 70 кг (у женщин — меньше ~87 кг) дневник снижает его под тебя. Твой порог: '+l+' г.',prom:x=>'В крови ≈ '+x+' ‰. ',instH:'Установить на телефон',instB:'Установить',instDone:'Приложение установлено — ищи иконку на экране телефона.',instIos:'iPhone: открой в Safari → кнопка «Поделиться» → «На экран Домой».',instAnd:'Android: нажми «Установить» или меню Chrome ⋮ → «Добавить на гл. экран». Записи хранятся только на твоём телефоне — у каждого свой дневник.',title:'Дневник алкаша',h1a:'Дневник',h1b:'алкаша',tParty:'Пьянка',tMorning:'Утро',tHist:'История',
- meterH:'Шкала опьянения',sVolL:'Литраж',sPureL:'Чистый спирт',sVodkaL:'В крови сейчас, на водку',sWeakL:'🍺 Слабоалкогольные',sStrL:'🥃 Крепкие',setH:'Подход: выбери напиток',abvL:'% крепость',
+ meterH:'Шкала опьянения',sVolL:'Литраж',sPureL:'Чистый спирт',sVodkaL:'В крови сейчас, на водку',sWeakL:'🍺 Слабоалкогольные',sStrL:'🥃 Крепкие',setH:'Подход: нажми на напиток',abvL:'% крепость',
  addSet:'+ Подход',undo:'Отменить последнее',snackH:'Закусь между подходами',
  snackP:'С закусью спирт всасывается медленнее (до 75 мин вместо 20) и частично не доходит до крови. Закусь в желудке со временем «уходит», так что её надо обновлять.',
  restL:'Отдых:',logH:'Журнал вечера',finish:'Закончить вечер и сделать отчёт',hangH:'Шкала хуёвости',
@@ -439,7 +430,7 @@ uk:{loc:'uk-UA',snShort:'🍽 Закусь',sdShort:'🥤 Запивон',mCur:(
  wi2:['НЕБЕЗПЕЧНА ДОЗА!!!','Ти за порогом ВООЗ. Далі — тільки гірше: зупинись, пий воду, не залишайся сам.'],
  wiN:'Поріг ВООЗ для тебе: ',
 jarB:'Скинутися на похмілля',jarS:'Банка monobank — закинь автору будь-яку суму',profH:'Твої дані',profMore:'Чому це важливо?',wL:'Вага, кг',male:'Чоловік',female:'Жінка',profP:l=>'Що більша вага, то більше води в тілі — спирт сильніше розбавляється, і п’янієш повільніше. У жінок води в тілі менше, тому вони п’яніють швидше. Шкала, проміле й протверезіння рахуються під твою вагу за формулою Відмарка. Поріг ВООЗ — 60 г чистого спирту за раз; при вазі менше 70 кг (у жінок — менше ~87 кг) щоденник знижує його під тебе. Твій поріг: '+l+' г.',prom:x=>'У крові ≈ '+x+' ‰. ',instH:'Встановити на телефон',instB:'Встановити',instDone:'Застосунок встановлено — шукай іконку на екрані телефона.',instIos:'iPhone: відкрий у Safari → кнопка «Поділитися» → «На початковий екран».',instAnd:'Android: натисни «Встановити» або меню Chrome ⋮ → «Додати на головний екран». Записи зберігаються лише на твоєму телефоні — у кожного свій щоденник.',title:'Щоденник алкаша',h1a:'Щоденник',h1b:'алкаша',tParty:'Пиятика',tMorning:'Ранок',tHist:'Історія',
- meterH:'Шкала сп’яніння',sVolL:'Літраж',sPureL:'Чистий спирт',sVodkaL:'У крові зараз, на горілку',sWeakL:'🍺 Слабоалкогольні',sStrL:'🥃 Міцні',setH:'Підхід: обери напій',abvL:'% міцність',
+ meterH:'Шкала сп’яніння',sVolL:'Літраж',sPureL:'Чистий спирт',sVodkaL:'У крові зараз, на горілку',sWeakL:'🍺 Слабоалкогольні',sStrL:'🥃 Міцні',setH:'Підхід: натисни на напій',abvL:'% міцність',
  addSet:'+ Підхід',undo:'Скасувати останнє',snackH:'Закусь між підходами',
  snackP:'Із закуссю спирт всмоктується повільніше (до 75 хв замість 20) і частково не доходить до крові. Закусь у шлунку з часом «іде», тож її треба оновлювати.',
  restL:'Відпочинок:',logH:'Журнал вечора',finish:'Завершити вечір і зробити звіт',hangH:'Шкала хуйовості',
@@ -715,9 +706,6 @@ function render(){
  $('#logEmpty').textContent=items.length?T.sets(items.filter(i=>i.k==='set').length,items.filter(i=>i.k==='snack').length):T.logEmpty;
  $('#cats').innerHTML=CATS.map((c,i)=>'<button data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+T.cats[i]+'</button>').join('');
  $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip dchip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'"><img src="'+dimg(d)+'" alt="" loading="lazy">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
- $('#presets').innerHTML=drink.p.map(p=>'<button class="chip" data-p="'+p+'">'+p+'</button>').join('');
- $('#abvs').innerHTML=drink.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('');
- const ab=+$('#abv').value||drink.abv,ml=+$('#ml').value||0;$('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40));
  {const kc=kcal(items);$('#kFood').textContent=kc.food+' '+T.kcU;$('#kSoft').textContent=kc.soft+' '+T.kcU;$('#kAlc').textContent=kc.alc+' '+T.kcU;$('#kTot').textContent=kc.tot+' '+T.kcU;$('#kAlcN').textContent=kc.alc?T.kcAlcN(kc.eth,kc.mix):'';$('#kNote').textContent=kc.tot?T.kcNote(Math.round(kc.tot/10)):T.kcEmpty;renderNorm(items)}
  $('#lhList').innerHTML=T.lh.map(x=>'<li>'+x+'</li>').join('');$('#lhMyth').innerHTML=T.lhMy.map(x=>'<li>'+x+'</li>').join('');
  document.querySelectorAll('.mini').forEach(m=>m.textContent=cur?T.mini(pr?Math.min(10,pr+1):1,fmt(r.vol),kcal(items).tot):'');
@@ -738,9 +726,9 @@ document.addEventListener('click',e=>{
  if(b.dataset.lang){lang=b.dataset.lang;S.lang=lang;save();applyLang();return}
  if(b.dataset.t){showTab(b.dataset.t);return}
  if(b.dataset.cat){cat=b.dataset.cat;render();return}
- if(b.dataset.d){drink=DR.find(d=>d.id===b.dataset.d);$('#ml').value=drink.ml;$('#abv').value=drink.abv;render();return}
- if(b.dataset.p){$('#ml').value=b.dataset.p;render();return}
- if(b.dataset.a){$('#abv').value=b.dataset.a;render();return}
+ if(b.dataset.d){drink=DR.find(d=>d.id===b.dataset.d);render();drWin();return}
+ if(b.dataset.p){$('#ml').value=b.dataset.p;drUpd();return}
+ if(b.dataset.a){$('#abv').value=b.dataset.a;drUpd();return}
  if(b.dataset.tm){setMin(+b.dataset.tm);return}
  if(b.id==='tStart'){unlockAudio();if(S.tEnd&&S.tEnd>Date.now()){S.tEnd=null}else startTimer();save();tick();return}
  if(b.dataset.aid){const s=fcSess();if(!s)return;s.aid=s.aid||[];const k=s.aid.indexOf(b.dataset.aid);if(k>=0)s.aid.splice(k,1);else s.aid.push(b.dataset.aid);save();renderForecast();return}
@@ -774,7 +762,7 @@ document.addEventListener('click',e=>{
  if(b.id==='eSave'){saveEdit(+b.dataset.i2,b.dataset.sid||'');return}
  if(b.dataset.h){const s=b.dataset.sid?S.hist.find(x=>x.id===b.dataset.sid):(S.cur&&S.cur.items.some(i=>i.k==='set')?S.cur:null);if(s){s.hang=+b.dataset.h;save();render()}else{hView=+b.dataset.h;renderMorning()}return}
  if(b.dataset.rep){openReport(S.hist.find(x=>x.id===b.dataset.rep));return}
- if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96){showToast(1);add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});startTimer();save();tick()}return}
+ if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96){closeDlg();showToast(1);add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});startTimer();save();tick()}return}
  if(b.id==='undo'){if(S.cur&&S.cur.items.length){S.cur.items.pop();save();render()}return}
  if(b.id==='finish'){if(!S.cur||!S.cur.items.some(i=>i.k==='set'))return;const s={id:String(Date.now()),start:S.cur.start,end:Date.now(),items:S.cur.items,score:fullPeak(S.cur.items),hang:S.cur.hang||null,aid:S.cur.aid,p:prof(),day:S.dayKc||null};S.hist.unshift(s);S.cur=null;S.dayKc=null;save();render();openReport(s);return}
  if(b.dataset.day){selDay=selDay===b.dataset.day?null:b.dataset.day;if(selDay)prMode='day';renderHist();return}
@@ -785,6 +773,13 @@ document.addEventListener('click',e=>{
  if(b.dataset.pr){prMode=b.dataset.pr;renderPeriod();return}
 });
 
+function drWin(){const d=drink;dlg('<div class="dback"><button class="btn ghost" id="dBack">'+T.backB+'</button></div><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><img src="'+dimg(d)+'" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none"><div><h3 style="font-size:22px;margin:0">'+dn(d)+'</h3><div class="mut">'+String(d.abv).replace('.',',')+'%</div></div></div>'
+ +'<div class="row"><input id="ml" type="number" inputmode="numeric" min="1" step="10" value="'+d.ml+'" aria-label="ml"><span class="mut">мл</span><span class="chips" id="presets">'+d.p.map(p=>'<button class="chip" data-p="'+p+'">'+p+'</button>').join('')+'</span></div>'
+ +'<div class="row"><input id="abv" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="'+d.abv+'" aria-label="%"><span class="mut">'+T.abvL+'</span><span class="chips" id="abvs">'+d.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('')+'</span></div>'
+ +'<div class="mut" id="dnote" style="margin-top:8px"></div><div class="row" style="margin-top:14px"><button class="btn" id="addSet" style="flex:1">'+T.addSet+'</button><button class="btn ghost" id="dNo">'+T.cancel+'</button></div>');drUpd()}
+function drUpd(){const m=$('#ml'),a=$('#abv');if(!m||!a)return;const ab=+a.value||drink.abv,ml=+m.value||0;
+ document.querySelectorAll('#presets [data-p]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.p===ml));document.querySelectorAll('#abvs [data-a]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a===ab));
+ $('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40))}
 function dlg(h){if($('#dlg').hidden){try{history.pushState({p:page,dlg:1},'')}catch(e){}}$('#dbody').innerHTML=h;$('#dlg').hidden=false}
 function closeDlg(){if($('#dlg').hidden)return;$('#dlg').hidden=true;try{if(history.state&&history.state.dlg)history.back()}catch(e){}}
 const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -900,9 +895,9 @@ function tick(){
 $('#tMin').addEventListener('input',e=>setMin(+e.target.value));
 $('#tMinIn').addEventListener('change',e=>setMin(+e.target.value));
 $('#wt').addEventListener('change',e=>{const w=Math.round(+e.target.value);if(w>=30&&w<=250){S.w=w;save()}render()});
-$('#ml').addEventListener('input',render);$('#abv').addEventListener('input',render);
+document.addEventListener('input',e=>{if(e.target.id==='ml'||e.target.id==='abv')drUpd()});
 $('#tChips').innerHTML=[1,3,5,10,15,20,30].map(m=>'<button class="chip" data-tm="'+m+'">'+m+'</button>').join('');
-$('#tMin').value=Math.min(30,S.tMin);$('#tMinIn').value=S.tMin;$('#abv').value=drink.abv;
+$('#tMin').value=Math.min(30,S.tMin);$('#tMinIn').value=S.tMin;
 let dp=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function instText(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('#instT').textContent=standalone()?T.instDone:ios?T.instIos+' '+T.instAnd.split('. ').slice(-1)[0]:T.instAnd;$('#instB').hidden=!dp}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;instText()});
