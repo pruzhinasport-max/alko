@@ -507,7 +507,7 @@ const DR=[
  {c:'base',id:'abs',kc:0,n:'Абсент',u:'Абсент',abv:70,ml:30,p:[20,30,50],a:[55,70]},
  {c:'shot',id:'jbomb',kc:45,n:'Ягербомб',u:'Єгербомб',abv:6,ml:240,p:[240],a:[6]}];
 const CATS=['base','cock','shot'];
-const DIMG={beer:'beer',wine:'wine',champ:'champ',fort:'wine',cognac:'cognac',whisky:'whisky',vodka:'vodka',samogon:'vodka',rum:'rum',gin:'gin',liq:'liq',teq:'teq',abs:'abs'};
+const DIMG={beer:'beer',wine:'wine',champ:'champ',fort:'wine',cognac:'cognac',whisky:'whisky',vodka:'vodka',samogon:'samogon',rum:'rum',gin:'gin',liq:'liq',teq:'teq',abs:'abs'};
 const CIMG=['samb','jag','b52','hiro','boyar','mex','jbomb','mojito','cuba','gt','screw','lit','marg','cosmo','pina','mary','wrus','aperol','sunrise'];
 const dimg=d=>'img/d/'+(DIMG[d.id]||(CIMG.includes(d.id)?d.id:0)||(d.c==='shot'?'liq':'cock'))+'.webp';
 let cat='base';
