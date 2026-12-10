@@ -846,7 +846,7 @@ const PAGES=['home','party','morning','hist','toasts'];let page='home';
 function showTab(id,fromPop){if(!PAGES.includes(id))id='home';PAGES.forEach(k=>$('#'+k).hidden=k!==id);
  if(!fromPop&&id!==page){try{if(id==='home'){if(history.state&&history.state.p)history.back()}else if(page==='home')history.pushState({p:id},'');else history.replaceState({p:id},'')}catch(e){}}
  page=id;$('#vOpen').hidden=id!=='home';window.scrollTo(0,0)}
-window.addEventListener('popstate',e=>{if(!$('#dlg').hidden){$('#dlg').hidden=true;try{stopScan()}catch(_){}if(!(e.state&&e.state.dlg))return}const p=e.state&&e.state.p;page=p||'home';PAGES.forEach(k=>$('#'+k).hidden=k!==page);$('#vOpen').hidden=page!=='home'});
+window.addEventListener('popstate',e=>{if(!$('#dlg').hidden){$('#dlg').hidden=true;dlgShut=Date.now();try{stopScan()}catch(_){}if(!(e.state&&e.state.dlg))return}const p=e.state&&e.state.p;page=p||'home';PAGES.forEach(k=>$('#'+k).hidden=k!==page);$('#vOpen').hidden=page!=='home'});
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -929,7 +929,10 @@ function drUpd(){const m=$('#ml'),a=$('#abv');if(!m||!a)return;const ab=+a.value
  document.querySelectorAll('#presets [data-p]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.p===ml));document.querySelectorAll('#abvs [data-a]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a===ab));
  $('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40))}
 function dlg(h){if($('#dlg').hidden){try{history.pushState({p:page,dlg:1},'')}catch(e){}}$('#dbody').innerHTML=h;$('#dlg').hidden=false}
-function closeDlg(){if($('#dlg').hidden)return;$('#dlg').hidden=true;try{if(history.state&&history.state.dlg)history.back()}catch(e){}}
+let dlgShut=0;
+// защита от «сквозного» нажатия: 0,6 с после закрытия окна кнопки под ним не срабатывают (иначе «Отмена» попадала в «Отменить последнее»)
+document.addEventListener('click',e=>{if(Date.now()-dlgShut<600){const b=e.target.closest('button,a');if(b&&!b.closest('#dlg')){e.preventDefault();e.stopImmediatePropagation()}}},true);
+function closeDlg(){if($('#dlg').hidden)return;$('#dlg').hidden=true;dlgShut=Date.now();try{if(history.state&&history.state.dlg)history.back()}catch(e){}}
 const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function openEdit(i,sid){const it=itemsOf(sid)[i],tf='<label class="fld"><span class="mut">'+T.time+'</span><input id="eT" type="time" value="'+hhmm(it.ts)+'"></label>';
  if(it.k==='snack'&&L.ru.sn.indexOf(it.n)<0){dlg('<h3 style="font-size:20px">'+T.editS+'</h3><p style="margin:0 0 4px"><b>'+esc(it.n)+'</b> <span class="mut">'+(it.kc||0)+' '+T.kcU+' / 100 г</span></p><label class="fld"><span class="mut">'+T.gL2+'</span><input id="eG" type="number" inputmode="numeric" min="1" max="2000" value="'+snG(it)+'"></label>'+tf+'<div class="row" style="margin-top:16px"><button class="btn" id="eSave" data-sid="'+sid+'" data-i2="'+i+'">'+T.save+'</button><button class="btn ghost" id="eNo">'+T.cancel+'</button></div>');return}
