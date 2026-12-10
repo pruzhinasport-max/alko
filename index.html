@@ -197,6 +197,7 @@ header h1 span+span{color:var(--red)}
 .dpic.bump{animation:dbump .5s ease}
 @keyframes dbump{40%{transform:scale(1.12)}}
 .dcnt{margin-top:6px;font-size:14px}.dcnt b{color:var(--red);font-size:18px}
+.dhang{display:flex;gap:12px;align-items:flex-end;margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)}.dhl{flex:1;min-width:0}.dht{font-weight:800;font-size:14px}.dhtx{font-size:14px;margin-top:2px}
 .dmeter{margin:8px 0 4px}.dmeter i{height:18px;font-size:10px}
 .dchip{font-size:14px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;padding:6px 6px 8px;text-align:center;line-height:1.15}
 .dchip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;margin-bottom:6px;pointer-events:none}
@@ -902,7 +903,7 @@ document.addEventListener('click',e=>{
 function drWin(){const d=drink;dlg('<div class="dback"><button class="btn ghost" id="dBack">'+T.backB+'</button></div><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><img src="'+dimg(d)+'" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none"><div style="flex:1;min-width:0"><h3 style="font-size:22px;margin:0">'+dn(d)+'</h3><div class="mut">'+String(d.abv).replace('.',',')+'%</div><div id="dCnt" class="dcnt"></div></div><div id="dPic" class="dpic"></div></div><div id="dMeter" class="meter dmeter"></div>'
  +'<div class="row"><input id="ml" type="number" inputmode="numeric" min="1" step="10" value="'+d.ml+'" aria-label="ml"><span class="mut">мл</span><span class="chips" id="presets">'+d.p.map(p=>'<button class="chip" data-p="'+p+'">'+p+'</button>').join('')+'</span></div>'
  +'<div class="row"><input id="abv" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="'+d.abv+'" aria-label="%"><span class="mut">'+T.abvL+'</span><span class="chips" id="abvs">'+d.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('')+'</span></div>'
- +rcHtml(d)+'<div class="mut" id="dnote" style="margin-top:8px"></div><div class="row" style="margin-top:14px"><button class="btn" id="addSet" style="flex:1">'+T.addSet+'</button><button class="btn ghost" id="dNo">'+T.cancel+'</button></div>');drUpd();dMini()}
+ +rcHtml(d)+'<div class="mut" id="dnote" style="margin-top:8px"></div><div class="dhang"><div class="dhl"><div class="dht">'+esc(T.fcH)+'</div><div id="dHMeter" class="meter dmeter"></div><div id="dHTx" class="dhtx"></div></div><div id="dHPic" class="dpic"></div></div><div class="row" style="margin-top:14px"><button class="btn" id="addSet" style="flex:1">'+T.addSet+'</button><button class="btn ghost" id="dNo">'+T.cancel+'</button></div>');drUpd();dMini()}
 
 // счётчик подходов по напитку за текущий вечер + мини-картинка стадии и шкала в окне напитка
 const setsOf=id=>S.cur?S.cur.items.filter(i=>i.k==='set'&&i.id===id).length:0;
@@ -911,6 +912,11 @@ function dMini(bump){const box=$('#dPic'),mt=$('#dMeter'),cn=$('#dCnt');if(!box|
  box.innerHTML='<img src="img/'+(S.sex==='f'?'w':'s')+st+'.webp" alt=""><span>'+st+'</span>';
  mt.innerHTML=TH.map((t,i)=>{const c=scaleAt(i+1);return i<r.score?'<i class="on" style="background:'+c+';--g:'+c+'">'+(i+1)+'</i>':i<pr?'<i class="soon" style="background:'+c+'">'+(i+1)+'</i>':'<i>'+(i+1)+'</i>'}).join('');
  const n=setsOf(drink.id);cn.innerHTML=n?'<b>'+n+'</b> '+(lang==='uk'?'підх.':'подх.')+' · '+esc(T.mood[pr]||''):'<span class="mut">'+esc(T.mood[pr]||'')+'</span>';
+ const hb=$('#dHPic'),hm=$('#dHMeter'),ht=$('#dHTx');if(hb&&hm&&ht){const f=S.cur?forecast(S.cur):null,v=f?f.v:1,hc=hC(v);
+  hb.innerHTML='<img src="img/'+(S.sex==='f'?'hw':'h')+v+'.webp" alt=""><span style="background:'+hc+'">'+v+'</span>';
+  hm.innerHTML=T.hV.map((x,k)=>{const c=hC(k+1);return k<v?'<i class="on" style="background:'+c+';--g:'+c+'">'+(k+1)+'</i>':'<i>'+(k+1)+'</i>'}).join('');
+  ht.innerHTML='<b style="color:'+hc+'">'+esc(hTit(v-1))+'</b> — '+esc(T.hV[v-1]);
+  if(bump){hb.classList.remove('bump');void hb.offsetWidth;hb.classList.add('bump')}}
  if(bump){box.classList.remove('bump');void box.offsetWidth;box.classList.add('bump')}}
 function drUpd(){const m=$('#ml'),a=$('#abv');if(!m||!a)return;const ab=+a.value||drink.abv,ml=+m.value||0;
  document.querySelectorAll('#presets [data-p]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.p===ml));document.querySelectorAll('#abvs [data-a]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a===ab));
