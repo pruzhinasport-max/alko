@@ -190,6 +190,14 @@ header h1 span+span{color:var(--red)}
 .chip[aria-pressed=true]{border-color:var(--red);background:#2a1215}
 .chip small{display:block;font-weight:400;color:var(--mut);font-size:12px}
 #drinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.scnt{position:absolute;top:4px;right:4px;z-index:2;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--red);color:#fff;font-size:13px;line-height:24px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.dpic{position:relative;flex:none;width:58px;height:117px;border-radius:10px;overflow:hidden;background:#111}
+.dpic img{width:100%;height:100%;object-fit:cover;display:block}
+.dpic span{position:absolute;left:4px;top:4px;background:var(--red);color:#fff;font-family:"Russo One";font-size:13px;border-radius:6px;padding:0 6px}
+.dpic.bump{animation:dbump .5s ease}
+@keyframes dbump{40%{transform:scale(1.12)}}
+.dcnt{margin-top:6px;font-size:14px}.dcnt b{color:var(--red);font-size:18px}
+.dmeter{margin:8px 0 4px}.dmeter i{height:18px;font-size:10px}
 .dchip{font-size:14px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;padding:6px 6px 8px;text-align:center;line-height:1.15}
 .dchip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;margin-bottom:6px;pointer-events:none}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
@@ -512,7 +520,7 @@ hHint:'Натисни цифру — як ти сьогодні?',hFc:'Прог�
  ['Відходняк затягнувся на два дні й більше: безсоння, тривога, тиск скаче.','це вже не жарти — до лікаря, сам не витягнеш.'],
  ['Трусить, страшно без причини, не спиться, може щось ввижатися.','небезпечно для життя — одразу дзвонити 103.']]}};
 const DR=[
- {c:'base',id:'beer',kc:15,n:'Пиво',u:'Пиво',abv:5,ml:500,p:[330,500,1000],a:[4.5,5,8]},
+ {c:'base',id:'beer',kc:15,n:'Пиво',u:'Пиво',abv:5,ml:500,p:[330,500,2000],a:[4.5,5,8]},
  {c:'base',id:'wine',kc:15,n:'Вино',u:'Вино',abv:12,ml:150,p:[100,150,250],a:[11,12,13]},
  {c:'base',id:'champ',kc:20,n:'Шампанское',u:'Шампанське',abv:11.5,ml:150,p:[100,150,200],a:[10.5,11.5,12.5]},
  {c:'base',id:'fort',kc:50,n:'Креплёное вино',u:'Кріплене вино',abv:18,ml:100,p:[60,100,200],a:[16,18,20,22]},
@@ -817,7 +825,7 @@ function render(){
  $('#delCur').hidden=!cur;
  $('#logEmpty').textContent=items.length?T.sets(items.filter(i=>i.k==='set').length,items.filter(i=>i.k==='snack').length):T.logEmpty;
  $('#cats').innerHTML=CATS.map((c,i)=>'<button data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+T.cats[i]+'</button>').join('');
- $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip dchip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'"><img src="'+dimg(d)+'" alt="" loading="lazy">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
+ $('#drinks').innerHTML=DR.filter(d=>d.c===cat).map(d=>'<button class="chip dchip" data-d="'+d.id+'" aria-pressed="'+(d===drink)+'" style="position:relative">'+(setsOf(d.id)?'<b class="scnt">'+setsOf(d.id)+'</b>':'')+'<img src="'+dimg(d)+'" alt="" loading="lazy">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('');
  {const kc=kcal(items);$('#kFood').textContent=kc.food+' '+T.kcU;$('#kSoft').textContent=kc.soft+' '+T.kcU;$('#kAlc').textContent=kc.alc+' '+T.kcU;$('#kTot').textContent=kc.tot+' '+T.kcU;$('#kAlcN').textContent=kc.alc?T.kcAlcN(kc.eth,kc.mix):'';$('#kNote').textContent=kc.tot?T.kcNote(Math.round(kc.tot/10)):T.kcEmpty;renderNorm(items)}
  $('#lhList').innerHTML=T.lh.map(x=>'<li>'+x+'</li>').join('');$('#lhMyth').innerHTML=T.lhMy.map(x=>'<li>'+x+'</li>').join('');
  document.querySelectorAll('.mini').forEach(m=>m.textContent=cur?T.mini(pr?Math.min(10,pr+1):1,fmt(r.vol),kcal(items).tot):'');
@@ -875,7 +883,7 @@ document.addEventListener('click',e=>{
  if(b.id==='eSave'){saveEdit(+b.dataset.i2,b.dataset.sid||'');return}
  if(b.dataset.h){const s=b.dataset.sid?S.hist.find(x=>x.id===b.dataset.sid):(S.cur&&S.cur.items.some(i=>i.k==='set')?S.cur:null);if(s){s.hang=+b.dataset.h;save();render()}else{hView=+b.dataset.h;renderMorning()}return}
  if(b.dataset.rep){openReport(S.hist.find(x=>x.id===b.dataset.rep));return}
- if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96&&addTo&&!$('#hed').hidden){closeDlg();add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});return}if(ml>0&&ml<5000&&ab>0&&ab<=96){closeDlg();showToast(1);add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});save();tick()}return}
+ if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96&&addTo&&!$('#hed').hidden){closeDlg();add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});return}if(ml>0&&ml<5000&&ab>0&&ab<=96){showToast(1);add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});save();tick();dMini(true)}return}
  if(b.id==='undo'){if(S.cur&&S.cur.items.length){S.cur.items.pop();save();render()}return}
  if(b.id==='finish'||b.id==='psEnd'){if(!S.cur)return;if(S.cur.items.some(i=>i.k==='set'))endCur(Date.now(),true);else{endCur(Date.now(),false);S.autoMsg=2;save();render()}return}
  if(b.id==='psGo'){if(!S.cur){S.cur={start:Date.now(),items:[],la:Date.now()};S.autoMsg=0;save();render();tick()}return}
@@ -891,10 +899,19 @@ document.addEventListener('click',e=>{
  if(b.dataset.pr){prMode=b.dataset.pr;renderPeriod();return}
 });
 
-function drWin(){const d=drink;dlg('<div class="dback"><button class="btn ghost" id="dBack">'+T.backB+'</button></div><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><img src="'+dimg(d)+'" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none"><div><h3 style="font-size:22px;margin:0">'+dn(d)+'</h3><div class="mut">'+String(d.abv).replace('.',',')+'%</div></div></div>'
+function drWin(){const d=drink;dlg('<div class="dback"><button class="btn ghost" id="dBack">'+T.backB+'</button></div><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><img src="'+dimg(d)+'" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none"><div style="flex:1;min-width:0"><h3 style="font-size:22px;margin:0">'+dn(d)+'</h3><div class="mut">'+String(d.abv).replace('.',',')+'%</div><div id="dCnt" class="dcnt"></div></div><div id="dPic" class="dpic"></div></div><div id="dMeter" class="meter dmeter"></div>'
  +'<div class="row"><input id="ml" type="number" inputmode="numeric" min="1" step="10" value="'+d.ml+'" aria-label="ml"><span class="mut">мл</span><span class="chips" id="presets">'+d.p.map(p=>'<button class="chip" data-p="'+p+'">'+p+'</button>').join('')+'</span></div>'
  +'<div class="row"><input id="abv" type="number" inputmode="decimal" min="0.5" max="96" step="0.5" value="'+d.abv+'" aria-label="%"><span class="mut">'+T.abvL+'</span><span class="chips" id="abvs">'+d.a.map(a=>'<button class="chip" data-a="'+a+'">'+String(a).replace('.',',')+'%</button>').join('')+'</span></div>'
- +rcHtml(d)+'<div class="mut" id="dnote" style="margin-top:8px"></div><div class="row" style="margin-top:14px"><button class="btn" id="addSet" style="flex:1">'+T.addSet+'</button><button class="btn ghost" id="dNo">'+T.cancel+'</button></div>');drUpd()}
+ +rcHtml(d)+'<div class="mut" id="dnote" style="margin-top:8px"></div><div class="row" style="margin-top:14px"><button class="btn" id="addSet" style="flex:1">'+T.addSet+'</button><button class="btn ghost" id="dNo">'+T.cancel+'</button></div>');drUpd();dMini()}
+
+// счётчик подходов по напитку за текущий вечер + мини-картинка стадии и шкала в окне напитка
+const setsOf=id=>S.cur?S.cur.items.filter(i=>i.k==='set'&&i.id===id).length:0;
+function dMini(bump){const box=$('#dPic'),mt=$('#dMeter'),cn=$('#dCnt');if(!box||!mt)return;
+ const items=S.cur?S.cur.items:[],r=calc(items),pr=TH.filter(x=>(r.body+r.pend)/.4/r.k>=x).length,st=pr?Math.min(10,pr+1):1;
+ box.innerHTML='<img src="img/'+(S.sex==='f'?'w':'s')+st+'.webp" alt=""><span>'+st+'</span>';
+ mt.innerHTML=TH.map((t,i)=>{const c=scaleAt(i+1);return i<r.score?'<i class="on" style="background:'+c+';--g:'+c+'">'+(i+1)+'</i>':i<pr?'<i class="soon" style="background:'+c+'">'+(i+1)+'</i>':'<i>'+(i+1)+'</i>'}).join('');
+ const n=setsOf(drink.id);cn.innerHTML=n?'<b>'+n+'</b> '+(lang==='uk'?'підх.':'подх.')+' · '+esc(T.mood[pr]||''):'<span class="mut">'+esc(T.mood[pr]||'')+'</span>';
+ if(bump){box.classList.remove('bump');void box.offsetWidth;box.classList.add('bump')}}
 function drUpd(){const m=$('#ml'),a=$('#abv');if(!m||!a)return;const ab=+a.value||drink.abv,ml=+m.value||0;
  document.querySelectorAll('#presets [data-p]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.p===ml));document.querySelectorAll('#abvs [data-a]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a===ab));
  $('#dnote').textContent=T.dnote(dn(drink),String(ab).replace('.',','),ml,Math.round(ml*ab/100),Math.round(ml*ab/40))}
