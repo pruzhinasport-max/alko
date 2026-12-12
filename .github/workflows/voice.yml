@@ -1,0 +1,59 @@
+name: Озвучка ElevenLabs
+on:
+  workflow_dispatch:
+    inputs:
+      voice_m:
+        description: 'Voice ID мужского голоса (ElevenLabs → Voices → ⋯ → Copy voice ID)'
+        required: false
+      voice_f:
+        description: 'Voice ID женского голоса'
+        required: false
+      only:
+        description: 'Что озвучить: all — всё, phrase — только фразы, toast — только тосты'
+        default: all
+        type: choice
+        options: [all, phrase, toast]
+      max_credits:
+        description: 'Не тратить больше кредитов, чем'
+        default: '28000'
+permissions:
+  contents: write
+concurrency: voice
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Голоса
+        id: v
+        env:
+          VM_IN: ${{ github.event.inputs.voice_m }}
+          VF_IN: ${{ github.event.inputs.voice_f }}
+        run: |
+          VM=$(printf '%s' "$VM_IN" | tr -cd 'A-Za-z0-9'); VF=$(printf '%s' "$VF_IN" | tr -cd 'A-Za-z0-9')
+          if [ -z "$VM" ] && [ -f voice/manifest.json ]; then VM=$(node -p "require('./voice/manifest.json').voices.m||''"); fi
+          if [ -z "$VF" ] && [ -f voice/manifest.json ]; then VF=$(node -p "require('./voice/manifest.json').voices.f||''"); fi
+          if [ -z "$VM$VF" ]; then echo "::error::Укажи Voice ID хотя бы одного голоса"; exit 1; fi
+          echo "m=$VM" >> "$GITHUB_OUTPUT"; echo "f=$VF" >> "$GITHUB_OUTPUT"
+      - name: Тексты
+        run: node voice/build.mjs
+      - name: Озвучка
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE_M: ${{ steps.v.outputs.m }}
+          VOICE_F: ${{ steps.v.outputs.f }}
+          ONLY: ${{ github.event.inputs.only }}
+          MAX_CREDITS: ${{ github.event.inputs.max_credits }}
+        run: node voice/gen.mjs
+      - name: Сохранить в репозиторий
+        if: always()
+        run: |
+          git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
+          git add voice
+          git diff --cached --quiet && echo "Нечего сохранять" && exit 0
+          git commit -m "Озвучка ElevenLabs: обновлены mp3"
+          git pull --rebase origin main && git push

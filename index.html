@@ -51,7 +51,7 @@ header h1 span+span{color:var(--red)}
 <header>
   <h1><span data-i="h1a">Дневник</span> <span data-i="h1b">алкаша</span></h1>
   <div class="hr" style="display:flex;gap:8px;align-items:center">
-  <button id="sndB" class="sndb" aria-label="Звук">🔊</button>
+  <button id="sndB" class="sndb" aria-label="Звук">🔊</button><button id="voiceB" class="sndb" aria-label="Озвучка">🗣️</button>
   <div class="tabs lang" aria-label="Язык / Мова"><button data-lang="ru" aria-pressed="true">RU</button><button data-lang="uk" aria-pressed="false">UA</button></div>
   </div>
 </header>
@@ -306,7 +306,7 @@ h3{margin:0 0 10px;font-size:17px}
 <section id="toasts" hidden>
 <div class="back"><button class="btn ghost" data-t="home" data-i="backB">← Назад</button><span class="mini mut"></span></div>
 <div class="cats" id="tCats" style="margin-bottom:12px"></div>
-<div class="card toast"><h3 data-i="toastH">🥂 Тост</h3><p id="toastT"></p><div class="row" style="margin-top:0"><button class="btn ghost" id="toastB" data-i="toastB">Другой тост</button><button class="btn" id="tShare">📤</button><button class="btn ghost" id="tImg">⬇️</button><button class="btn ghost" id="tCopy">📋</button></div><div class="mut" id="tMsg" style="margin-top:8px;font-size:14px;min-height:1.2em"></div></div>
+<div class="card toast"><h3 data-i="toastH">🥂 Тост</h3><p id="toastT"></p><div class="row" style="margin-top:0"><button class="btn ghost" id="toastB" data-i="toastB">Другой тост</button><button class="btn ghost" id="tSay" aria-label="Прочитать тост">🔊</button><button class="btn" id="tShare">📤</button><button class="btn ghost" id="tImg">⬇️</button><button class="btn ghost" id="tCopy">📋</button></div><div class="mut" id="tMsg" style="margin-top:8px;font-size:14px;min-height:1.2em"></div></div>
 <div class="card" style="margin-top:14px"><h3 id="toastAllH" data-i="toastAll">Все тосты</h3><ol id="toastList" class="tlist"></ol></div>
 </section>
 <style>
@@ -913,13 +913,36 @@ function playFor(it){if(S.snd===false)return;try{
 function sndUi(){const b=$('#sndB');if(b){b.textContent=S.snd===false?'🔇':'🔊';b.setAttribute('aria-pressed',S.snd!==false)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#sndB');if(!b)return;S.snd=S.snd===false;save();sndUi();if(S.snd)sClink('shot')});
 
+// ===== Озвучка: mp3 ElevenLabs из voice/manifest.json, если нет — голос телефона =====
+let VP=null,VMF=null,vAud=null,vPrio=0,vEnd=0;
+function vLoad(){if(vLoad.p)return vLoad.p;const j=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);return vLoad.p=Promise.all([j('voice/phrases.json'),j('voice/manifest.json')]).then(([p,m])=>{VP=p;VMF=m})}
+const vSx=()=>S.sex==='f'?'f':'m';
+function vStop(){try{if(vAud){vAud.pause();vAud=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function vTts(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t),pre=lang==='uk'?'uk':'ru';u.lang=lang==='uk'?'uk-UA':'ru-RU';
+ const vs=speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith(pre));if(vs.length)u.voice=vs[0];u.rate=1.05;u.pitch=vSx()==='f'?1.15:.9;
+ vEnd=Date.now()+15000;u.onend=()=>vEnd=0;speechSynthesis.speak(u)}catch(e){}}
+function vSay(t,prio,force){if(!t||(S.voice===false&&!force))return;const now=Date.now();if(now<vEnd&&prio<vPrio)return;vStop();vPrio=prio||0;
+ const f=VMF&&VMF[lang]&&VMF[lang][vSx()]&&VMF[lang][vSx()][t];
+ if(f){const a=new Audio(f);vAud=a;vEnd=now+20000;a.onended=()=>{if(vAud===a)vEnd=0};a.play().catch(()=>vTts(t))}else vTts(t)}
+function vKey(k,prio,idx,delay){if(S.voice===false)return;vLoad().then(()=>{const a=VP&&VP[lang]&&VP[lang][vSx()]&&VP[lang][vSx()][k];if(!a||!a.length)return;const t=idx!=null?a[Math.min(idx,a.length-1)]:a[Math.floor(Math.random()*a.length)];setTimeout(()=>vSay(t,prio),delay||0)})}
+function vOnAdd(it){if(it.k!=='set'||!S.cur||(addTo&&!$('#hed').hidden))return;const its=S.cur.items,sets=its.filter(i=>i.k==='set').length;
+ const d=it.id==='beer'?2600:WINE.includes(it.id)?1100:700;
+ if(!sets){vKey('start',1,null,d);return}
+ let streak=0;for(let i=its.length-1;i>=0&&its[i].k!=='snack';i--)if(its[i].k==='set')streak++;
+ if(streak>=2)vKey('snack',1,null,d);else vKey('set',0,null,d)}
+function voiceUi(){const b=$('#voiceB');if(b){b.textContent=S.voice===false?'🤐':'🗣️';b.setAttribute('aria-pressed',S.voice!==false)}}
+document.addEventListener('click',e=>{const b=e.target.closest('#voiceB,#tSay');if(!b)return;
+ if(b.id==='voiceB'){S.voice=S.voice===false;save();voiceUi();if(S.voice)vKey('set',3)}
+ else vLoad().then(()=>vSay(curToast(),3,true))});
+document.addEventListener('pointerdown',()=>{vLoad();try{speechSynthesis.getVoices()}catch(e){}},{once:true});
+
 function applyLang(){
  T=L[lang];document.documentElement.lang=lang;document.title=T.title;$('#mf').href=lang==='uk'?'manifest-uk.json':'manifest.json';$('#aat').content=T.title;
  document.querySelectorAll('[data-i]').forEach(el=>{const v=T[el.dataset.i];if(typeof v==='string')el.textContent=v});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('#tMinL').textContent=S.tMin+' '+T.min;
  instText();
- render();tick();renderMusic();sndUi();
+ render();tick();renderMusic();sndUi();voiceUi();
 }
 
 const itemsOf=sid=>sid?(S.hist.find(x=>x.id===sid)||{items:[]}).items:(S.cur?S.cur.items:[]);
@@ -988,11 +1011,12 @@ function render(){
  let nl=(r.prom>=.05?T.prom(r.prom.toFixed(1).replace('.',',')):'')+(nx?T.toNext(r.score+1,Math.max(0,Math.ceil(nx*r.k-r.bodyV))):T.max)+(r.pend>1?T.pend(Math.round(r.pend/.4)):'')+(r.sober>1?T.sober(Math.floor(r.sober/60),Math.round(r.sober%60)):'');
  if(r.pure<r.who&&r.pure>0)nl+=T.toWho(Math.ceil((r.who-r.pure)/.4),r.wg);
  $('#nextLvl').textContent=nl;
+ if(cur){if(cur.vSt==null)cur.vSt=r.score;else if(r.score>cur.vSt){cur.vSt=r.score;save();vKey('stage',2,r.score-1,1200);if(r.score>=8&&!cur.vEn){cur.vEn=1;vKey('enough',1,null,7000)}}}
  const al=$('#alarm');
  if(cur&&r.pure>=r.who){const crit=pr>=8,gr=Math.round(r.pure*.789);
   al.className='alarm show'+(crit?' crit':'');
   al.innerHTML='<b>⚠ '+T.dang+(crit?' '+T.aCrit:'')+'</b><div style="font-weight:700">'+T.dangSub(r.wg)+'</div>'+T.aBody(gr,r.wg)+'<ul>'+T.cons.map(c=>'<li>'+c+'</li>').join('')+'</ul><div style="margin-top:6px">'+(crit?T.aC(pr):T.aN)+'</div>';
-  const lvl=crit?2:1;if((cur.warned||0)<lvl){cur.warned=lvl;save();beep()}}
+  const lvl=crit?2:1;if((cur.warned||0)<lvl){cur.warned=lvl;save();beep();vKey('danger',3,null,400)}}
  else al.className='alarm';
  {const f=r.pure/r.who,w=$('#whoi'),k=r.pure<=0?null:f>=1?T.wi2:f>=.5?T.wi1:T.wi0;w.className='whoi '+(r.pure<=0?'':f>=1?'w3':f>=.5?'w2':'w1');w.innerHTML=k?'<b>'+(f>=1?'⚠ ':'')+k[0]+'</b>'+k[1]:'<b>'+T.wi0[0]+'</b>'+T.wiN+r.wg+' г.'}
  $('#sVol').textContent=fmt(r.vol);{const sp=split(items);$('#sWeak').textContent=fmt(sp.w);$('#sStr').textContent=fmt(sp.st)}$('#sPure').textContent=Math.round(r.pure)+' мл';$('#sVodka').textContent=Math.round(r.bodyV)+' мл';
@@ -1009,7 +1033,7 @@ function render(){
  renderTCats();
  renderProf();renderMorning();renderHist();showToast(0);renderStat();
 }
-function add(it){playFor(it);if(addTo&&!$('#hed').hidden){const s=S.hist.find(x=>x.id===addTo);if(s){const v=($('#hT')||{}).value;it.ts=setTime(s.end,v);s.items.push(it);afterChange(s.id);return}}
+function add(it){playFor(it);vOnAdd(it);if(addTo&&!$('#hed').hidden){const s=S.hist.find(x=>x.id===addTo);if(s){const v=($('#hT')||{}).value;it.ts=setTime(s.end,v);s.items.push(it);afterChange(s.id);return}}
  if(!S.cur)S.cur={start:Date.now(),items:[]};S.autoMsg=0;it.ts=Date.now();S.cur.la=it.ts;S.cur.items.push(it);save();render()}
 const PAGES=['home','party','morning','hist','toasts','music'];let page='home';
 function showTab(id,fromPop){if(!PAGES.includes(id))id='home';PAGES.forEach(k=>$('#'+k).hidden=k!==id);
@@ -1062,11 +1086,11 @@ document.addEventListener('click',e=>{
  if(b.dataset.up!=null||b.dataset.dn!=null){const sid=b.dataset.sid||'',a=+(b.dataset.up??b.dataset.dn),c=b.dataset.up!=null?a-1:a+1,I=itemsOf(sid);if(c<0||c>=I.length)return;const t=I[a].ts;I[a].ts=I[c].ts;I[c].ts=t;[I[a],I[c]]=[I[c],I[a]];afterChange(sid);return}
  if(b.dataset.ed!=null){openEdit(+b.dataset.ed,b.dataset.sid||'');return}
  if(b.id==='eSave'){saveEdit(+b.dataset.i2,b.dataset.sid||'');return}
- if(b.dataset.h){const s=b.dataset.sid?S.hist.find(x=>x.id===b.dataset.sid):(S.cur&&S.cur.items.some(i=>i.k==='set')?S.cur:null);if(s){s.hang=+b.dataset.h;save();render()}else{hView=+b.dataset.h;renderMorning()}return}
+ if(b.dataset.h){vKey(+b.dataset.h<=4?'mLight':'mHeavy',2);const s=b.dataset.sid?S.hist.find(x=>x.id===b.dataset.sid):(S.cur&&S.cur.items.some(i=>i.k==='set')?S.cur:null);if(s){s.hang=+b.dataset.h;save();render()}else{hView=+b.dataset.h;renderMorning()}return}
  if(b.dataset.rep){openReport(S.hist.find(x=>x.id===b.dataset.rep));return}
  if(b.id==='addSet'){unlockAudio();const ml=Math.round(+$('#ml').value),ab=+$('#abv').value;if(ml>0&&ml<5000&&ab>0&&ab<=96&&addTo&&!$('#hed').hidden){closeDlg();add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});return}if(ml>0&&ml<5000&&ab>0&&ab<=96){showToast(1);add({k:'set',id:drink.id,n:drink.n,abv:ab/100,ml});save();tick();dMini(true)}return}
  if(b.id==='undo'){if(S.cur&&S.cur.items.length){S.cur.items.pop();save();render()}return}
- if(b.id==='finish'||b.id==='psEnd'){if(!S.cur)return;if(S.cur.items.some(i=>i.k==='set'))endCur(Date.now(),true);else{endCur(Date.now(),false);S.autoMsg=2;save();render()}return}
+ if(b.id==='finish'||b.id==='psEnd'){if(!S.cur)return;if(S.cur.items.some(i=>i.k==='set')){endCur(Date.now(),true);vKey('finish',2)}else{endCur(Date.now(),false);S.autoMsg=2;save();render()}return}
  if(b.id==='psGo'){if(!S.cur){S.cur={start:Date.now(),items:[],la:Date.now()};S.autoMsg=0;save();render();tick()}return}
  if(b.id==='hAddD'){dlg('<div class="dback"><button class="btn ghost" id="dBack">'+T.backB+'</button></div><h3 style="font-size:20px">'+T.hPick+'</h3>'+CATS.map((c,i)=>'<h4 style="margin:12px 0 6px">'+T.cats[i]+'</h4><div class="chips hpick">'+DR.filter(d=>d.c===c).map(d=>'<button class="chip dchip" data-hd="'+d.id+'"><img src="'+dimg(d)+'" alt="" loading="lazy">'+dn(d)+'<small>'+String(d.abv).replace('.',',')+'%</small></button>').join('')+'</div>').join(''));return}
  if(b.dataset.hd){drink=DR.find(d=>d.id===b.dataset.hd);drWin();return}
@@ -1223,7 +1247,7 @@ function tick(){
  autoEnd();tickStat();
  const now=Date.now(),left=S.tEnd?S.tEnd-now:null,el=$('#tLeft');
  if(left!=null&&left>0){el.textContent=mmss(left);el.classList.remove('done');$('#tState').textContent=T.tRun;$('#tStart').textContent=T.tStop}
- else if(left!=null&&left>-600000){el.textContent='00:00';el.classList.add('done');$('#tState').textContent=T.tDone;$('#tStart').textContent=T.tAgain;if(!S.tRang){S.tRang=true;save();beep()}}
+ else if(left!=null&&left>-600000){el.textContent='00:00';el.classList.add('done');$('#tState').textContent=T.tDone;$('#tStart').textContent=T.tAgain;if(!S.tRang){S.tRang=true;save();beep();vKey('rest',1,null,800)}}
  else{el.textContent=mmss(S.tMin*60000);el.classList.remove('done');$('#tState').textContent=T.tRest;$('#tStart').textContent=T.tStart}
  {const e=S.cur?Math.max(0,Math.floor((now-S.cur.start)/1000)):0;$('#tTot').textContent=Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0')}
  const last=S.cur&&[...S.cur.items].reverse().find(i=>i.k==='set');
