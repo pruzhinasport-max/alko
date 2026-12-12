@@ -19,8 +19,14 @@ for (const lang of LANGS) {
 }
 const toc = JSON.parse(html.match(/const TOC=(\{.*?\});\n/)[1].replace(/\\u003c/g, '<'));
 const out = [], seen = new Set();
+// Что реально произносит ElevenLabs v3: пьяная подача через теги (в приложении текст без тегов)
+const tts = (sex, kind, t) => {
+  let s = t.replace(/\bИк!\s*/gi, '[hiccups] ');
+  if (kind === 'toast') { const i = s.search(/[.!?…]\s+\S/); if (i > 0) s = s.slice(0, i + 1) + ' [hiccups]' + s.slice(i + 1); }
+  return (sex === 'm' ? '[drunk] [slurring] ' : '[drunk] [giggles] ') + s;
+};
 const push = (lang, sex, kind, text) => {
-  const k = lang + sex + text; if (!text || seen.has(k)) return; seen.add(k); out.push({ lang, sex, kind, text });
+  const k = lang + sex + text; if (!text || seen.has(k)) return; seen.add(k); out.push({ lang, sex, kind, text, tts: tts(sex, kind, text) });
 };
 for (const lang of LANGS) for (const sex of ['m', 'f']) {
   for (const arr of Object.values(P[lang][sex])) for (const t of arr) push(lang, sex, 'phrase', t);
@@ -28,5 +34,5 @@ for (const lang of LANGS) for (const sex of ['m', 'f']) {
   for (const [, arr] of toc[lang]) for (const t of arr) push(lang, sex, 'toast', t);
 }
 fs.writeFileSync(dir + 'texts.json', JSON.stringify(out, null, 0));
-const chars = k => out.filter(x => x.kind === k).reduce((n, x) => n + x.text.length, 0);
+const chars = k => out.filter(x => x.kind === k).reduce((n, x) => n + x.tts.length, 0);
 console.log(`Текстов: ${out.length}. Символов: фразы ${chars('phrase')}, тосты ${chars('toast')}`);

@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       voice_m:
-        description: 'Voice ID мужского голоса (сейчас Evelon; Gogi Kavkaz — XNrB7jz2HCkpU5yK08kP)'
+        description: 'Voice ID мужского голоса (сейчас Alexei; Evelon — mOTbMAOniC3yoEvgo4bi, Gogi — XNrB7jz2HCkpU5yK08kP)'
         required: false
-        default: 'mOTbMAOniC3yoEvgo4bi'
+        default: 'AcvYIdxAokX5Ipfbi2t0'
       voice_f:
         description: 'Voice ID женского голоса (сейчас Lyan)'
         required: false
@@ -17,7 +17,7 @@ on:
         options: [all, phrase, toast, test]
       max_credits:
         description: 'Не тратить больше кредитов, чем'
-        default: '28000'
+        default: '33000'
 permissions:
   contents: write
 concurrency: voice

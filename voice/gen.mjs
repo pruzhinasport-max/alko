@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 const dir = new URL('.', import.meta.url).pathname;
 const KEY = process.env.ELEVENLABS_API_KEY;
 const VOICE = { m: (process.env.VOICE_M || '').trim(), f: (process.env.VOICE_F || '').trim() };
-const MODEL = { phrase: process.env.MODEL_PHRASE || 'eleven_multilingual_v2', toast: process.env.MODEL_TOAST || 'eleven_flash_v2_5' };
+const MODEL = { phrase: process.env.MODEL_PHRASE || 'eleven_v3', toast: process.env.MODEL_TOAST || 'eleven_v3' };
 const COST = m => /flash|turbo/.test(m) ? 0.5 : 1; // примерная цена в кредитах за символ
 const MAX = +(process.env.MAX_CREDITS || 28000);
 const ONLY = process.env.ONLY || 'all';
@@ -13,22 +13,25 @@ if (!KEY) { console.error('Нет секрета ELEVENLABS_API_KEY'); process.e
 const texts = JSON.parse(fs.readFileSync(dir + 'texts.json', 'utf8'));
 const file = x => {
   const v = VOICE[x.sex], m = MODEL[x.kind];
-  const h = crypto.createHash('sha1').update(v + '|' + m + '|' + x.text).digest('hex').slice(0, 12);
+  const h = crypto.createHash('sha1').update(v + '|' + m + '|' + (x.tts || x.text)).digest('hex').slice(0, 12);
   return `${x.lang}-${x.sex}/${h}.mp3`;
 };
-const todo = texts.filter(x => VOICE[x.sex] && (ONLY === 'all' || ONLY === x.kind) && !fs.existsSync(dir + file(x)));
-const need = Math.ceil(todo.reduce((n, x) => n + x.text.length * COST(MODEL[x.kind]), 0));
-console.log(`Нужно озвучить: ${todo.length} шт., примерно ${need} кредитов (лимит ${MAX})`);
-if (need > MAX) { console.error('Больше лимита. Запусти с ONLY=phrase или подними MAX_CREDITS.'); process.exit(1); }
+// порядок: фразы, потом тосты ru, потом uk; берём сколько влезает в лимит, остальное — при следующем запуске
+const rank = x => (x.kind === 'phrase' ? 0 : 10) + (x.lang === 'ru' ? 0 : 5);
+const all = texts.filter(x => VOICE[x.sex] && (ONLY === 'all' || ONLY === x.kind) && !fs.existsSync(dir + file(x))).sort((a, b) => rank(a) - rank(b));
+const cost = x => (x.tts || x.text).length * COST(MODEL[x.kind]);
+let need = 0; const todo = [];
+for (const x of all) { if (need + cost(x) > MAX) break; need += cost(x); todo.push(x); }
+console.log(`Нужно озвучить: ${all.length} шт. Сейчас: ${todo.length} шт., примерно ${Math.ceil(need)} кредитов (лимит ${MAX}). Останется на потом: ${all.length - todo.length}`);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let done = 0, fail = 0;
 async function one(x) {
-  const fmt = x.kind === 'phrase' ? 'mp3_44100_64' : 'mp3_22050_32';
+  const fmt = x.kind === 'phrase' ? 'mp3_44100_64' : 'mp3_44100_32';
   for (let a = 0; a < 4; a++) {
     const r = await fetch(`${process.env.API_BASE || 'https://api.elevenlabs.io'}/v1/text-to-speech/${VOICE[x.sex]}?output_format=${fmt}`, {
       method: 'POST', headers: { 'xi-api-key': KEY, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
-      body: JSON.stringify({ text: x.text, model_id: MODEL[x.kind], ...(/flash|turbo/.test(MODEL[x.kind]) && !x.noLang ? { language_code: x.lang } : {}),
-        voice_settings: { stability: 0.4, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true } })
+      body: JSON.stringify({ text: x.tts || x.text, model_id: MODEL[x.kind], ...(/flash|turbo/.test(MODEL[x.kind]) && !x.noLang ? { language_code: x.lang } : {}),
+        voice_settings: /v3/.test(MODEL[x.kind]) ? { stability: 0.0, similarity_boost: 0.8, style: 0.6, use_speaker_boost: true } : { stability: 0.4, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true } })
     });
     if (r.ok) { const p = dir + file(x); fs.mkdirSync(p.replace(/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(p, Buffer.from(await r.arrayBuffer())); done++; return; }
     const msg = (await r.text()).slice(0, 300);
