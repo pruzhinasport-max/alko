@@ -3,14 +3,16 @@ on:
   workflow_dispatch:
     inputs:
       voice_m:
-        description: 'Voice ID мужского голоса (ElevenLabs → Voices → ⋯ → Copy voice ID)'
+        description: 'Voice ID мужского голоса (сейчас Gogi Kavkaz)'
         required: false
+        default: 'XNrB7jz2HCkpU5yK08kP'
       voice_f:
-        description: 'Voice ID женского голоса'
+        description: 'Voice ID женского голоса (сейчас Lyan)'
         required: false
+        default: 'tnVKC6NjwhdRxoQIfKue'
       only:
         description: 'Что озвучить: all — всё, phrase — только фразы, toast — только тосты'
-        default: all
+        default: phrase
         type: choice
         options: [all, phrase, toast]
       max_credits:
