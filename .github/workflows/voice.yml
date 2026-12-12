@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       voice_m:
-        description: 'Voice ID мужского голоса (сейчас Gogi Kavkaz)'
+        description: 'Voice ID мужского голоса (сейчас Evelon; Gogi Kavkaz — XNrB7jz2HCkpU5yK08kP)'
         required: false
-        default: 'XNrB7jz2HCkpU5yK08kP'
+        default: 'mOTbMAOniC3yoEvgo4bi'
       voice_f:
         description: 'Voice ID женского голоса (сейчас Lyan)'
         required: false
