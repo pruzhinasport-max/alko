@@ -919,7 +919,11 @@ function vLoad(){if(vLoad.p)return vLoad.p;const j=u=>fetch(u).then(r=>r.ok?r.js
 const vSx=()=>S.sex==='f'?'f':'m';
 function vStop(){try{if(vAud){vAud.pause();vAud=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 function vTts(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t),pre=lang==='uk'?'uk':'ru';u.lang=lang==='uk'?'uk-UA':'ru-RU';
- const vs=speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith(pre));if(vs.length)u.voice=vs[0];u.rate=1.05;u.pitch=vSx()==='f'?1.15:.9;
+ const vs=speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(pre));
+ const M=/(^|[^e])male|муж|чолов|dmitr|дмитр|pavel|павел|maxim|максим|ostap|остап|yuri|юри|ivan|иван|#male|ruc|rud|ukb/i,F=/female|жен|irina|ирина|svetlana|светлана|milena|милена|lesya|леся|polina|полина|anna|анна|#female|ruf|rue|uka/i;
+ const want=vSx()==='f'?F:M,other=vSx()==='f'?M:F;
+ u.voice=vs.find(v=>want.test(v.name+' '+v.voiceURI))||vs.find(v=>!other.test(v.name+' '+v.voiceURI))||vs[0]||null;
+ u.rate=.9;u.pitch=vSx()==='f'?1.1:.6;
  vEnd=Date.now()+15000;u.onend=()=>vEnd=0;speechSynthesis.speak(u)}catch(e){}}
 function vSay(t,prio,force){if(!t||(S.voice===false&&!force))return;const now=Date.now();if(now<vEnd&&prio<vPrio)return;vStop();vPrio=prio||0;
  const f=VMF&&VMF[lang]&&VMF[lang][vSx()]&&VMF[lang][vSx()][t];
