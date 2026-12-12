@@ -29,7 +29,8 @@ const push = (lang, sex, kind, text) => {
   const k = lang + sex + text; if (!text || seen.has(k)) return; seen.add(k); out.push({ lang, sex, kind, text, tts: tts(sex, kind, text) });
 };
 for (const lang of LANGS) for (const sex of ['m', 'f']) {
-  for (const arr of Object.values(P[lang][sex])) for (const t of arr) push(lang, sex, 'phrase', t);
+  // фразы подходов не озвучиваем — голос только в тостах
+  // for (const arr of Object.values(P[lang][sex])) for (const t of arr) push(lang, sex, 'phrase', t);
   for (const t of firm[lang][sex]) push(lang, sex, 'toast', t);
   for (const [, arr] of toc[lang]) for (const t of arr) push(lang, sex, 'toast', t);
 }

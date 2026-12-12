@@ -12,7 +12,7 @@ on:
         default: 'tnVKC6NjwhdRxoQIfKue'
       only:
         description: 'Что озвучить: all — всё, phrase — только фразы, toast — только тосты'
-        default: phrase
+        default: all
         type: choice
         options: [all, phrase, toast, test, accent]
       max_credits:

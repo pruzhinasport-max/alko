@@ -51,7 +51,7 @@ header h1 span+span{color:var(--red)}
 <header>
   <h1><span data-i="h1a">Дневник</span> <span data-i="h1b">алкаша</span></h1>
   <div class="hr" style="display:flex;gap:8px;align-items:center">
-  <button id="sndB" class="sndb" aria-label="Звук">🔊</button><button id="voiceB" class="sndb" aria-label="Озвучка">🗣️</button>
+  <button id="sndB" class="sndb" aria-label="Звук">🔊</button>
   <div class="tabs lang" aria-label="Язык / Мова"><button data-lang="ru" aria-pressed="true">RU</button><button data-lang="uk" aria-pressed="false">UA</button></div>
   </div>
 </header>
@@ -928,7 +928,8 @@ function vTts(t){try{if(!window.speechSynthesis)return;const u=new SpeechSynthes
 function vSay(t,prio,force){if(!t||(S.voice===false&&!force))return;const now=Date.now();if(now<vEnd&&prio<vPrio)return;vStop();vPrio=prio||0;
  const f=VMF&&VMF[lang]&&VMF[lang][vSx()]&&VMF[lang][vSx()][t];
  if(f){const a=new Audio(f);vAud=a;vEnd=now+20000;a.onended=()=>{if(vAud===a)vEnd=0};a.play().catch(()=>vTts(t))}else vTts(t)}
-function vKey(k,prio,idx,delay){if(S.voice===false)return;vLoad().then(()=>{const a=VP&&VP[lang]&&VP[lang][vSx()]&&VP[lang][vSx()][k];if(!a||!a.length)return;const t=idx!=null?a[Math.min(idx,a.length-1)]:a[Math.floor(Math.random()*a.length)];setTimeout(()=>vSay(t,prio),delay||0)})}
+function vKey(k,prio,idx,delay){return; // озвучка подходов/стадий отключена — голос только в тостах
+ if(S.voice===false)return;vLoad().then(()=>{const a=VP&&VP[lang]&&VP[lang][vSx()]&&VP[lang][vSx()][k];if(!a||!a.length)return;const t=idx!=null?a[Math.min(idx,a.length-1)]:a[Math.floor(Math.random()*a.length)];setTimeout(()=>vSay(t,prio),delay||0)})}
 function vOnAdd(it){if(it.k!=='set'||!S.cur||(addTo&&!$('#hed').hidden))return;const its=S.cur.items,sets=its.filter(i=>i.k==='set').length;
  const d=it.id==='beer'?2600:WINE.includes(it.id)?1100:700;
  if(!sets){vKey('start',1,null,d);return}
