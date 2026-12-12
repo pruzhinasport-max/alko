@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 </head>
 <body>
 <style>
+header .sndb{width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 header h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05}
 header h1 span+span{color:var(--red)}
@@ -49,7 +50,8 @@ header h1 span+span{color:var(--red)}
 <div class="wrap">
 <header>
   <h1><span data-i="h1a">Дневник</span> <span data-i="h1b">алкаша</span></h1>
-  <div class="hr">
+  <div class="hr" style="display:flex;gap:8px;align-items:center">
+  <button id="sndB" class="sndb" aria-label="Звук">🔊</button>
   <div class="tabs lang" aria-label="Язык / Мова"><button data-lang="ru" aria-pressed="true">RU</button><button data-lang="uk" aria-pressed="false">UA</button></div>
   </div>
 </header>
@@ -870,13 +872,48 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 });
 function alertMus(m){const el=$('#mEmpty');el.textContent=m;el.style.color='var(--red)';setTimeout(()=>{el.style.color='';renderMusic()},2500)}
 
+// ===== Звуки (синтез Web Audio, без чужих файлов) =====
+let NB=null;
+function sAC(){try{unlockAudio()}catch(e){}return ac}
+function noiseBuf(a){if(NB)return NB;const n=a.sampleRate*3,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NB=b}
+function nz(a,t,dur,type,f,q,peak,att,out){const src=a.createBufferSource();src.buffer=noiseBuf(a);const fl=a.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);fl.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);src.connect(fl);fl.connect(g);g.connect(out);src.start(t,Math.random()*2);src.stop(t+dur+.05);return fl}
+function tone(a,t,f,dur,peak,out,type,f2){const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.02)}
+function master(a,v){const g=a.createGain();g.gain.value=v;const c=a.createDynamicsCompressor();g.connect(c);c.connect(a.destination);return g}
+function sPour(len){const a=sAC();if(!a)return;const t=a.currentTime+.02,L=len||2.4,out=master(a,.9);
+ // струя: шум, тон которого растёт по мере наполнения бокала
+ const src=a.createBufferSource();src.buffer=noiseBuf(a);const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(450,t);bp.frequency.exponentialRampToValueAtTime(1500,t+L);
+ const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.12);g.gain.setValueAtTime(.55,t+L-.35);g.gain.exponentialRampToValueAtTime(0.0001,t+L);
+ const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=7;lg.gain.value=.18;lfo.connect(lg);lg.connect(g.gain);lfo.start(t);lfo.stop(t+L);
+ src.connect(bp);bp.connect(g);g.connect(out);src.start(t);src.stop(t+L+.05);
+ // бульки в струе
+ for(let x=t+.08;x<t+L-.3;x+=.035+Math.random()*.07){const f=350+Math.random()*500+((x-t)/L)*500;tone(a,x,f,.03+Math.random()*.03,.05+Math.random()*.05,out,'sine',f*1.6)}
+ // пена шипит и оседает
+ nz(a,t+L*.55,L*.45+1.6,'highpass',4500,.5,.16,.4,out);
+ for(let x=t+L*.6;x<t+L+1.4;x+=.015+Math.random()*.05)tone(a,x,2500+Math.random()*3500,.012,.012+Math.random()*.02,out)}
+function sClink(kind){const a=sAC();if(!a)return;const out=master(a,kind==='wine'?.8:1.3),t=a.currentTime+.02;
+ const P=kind==='wine'?[[1180,1.6],[2950,.9],[5260,.55],[7900,.35]]:[[2050,.9],[4700,.55],[7600,.35],[9800,.22]];
+ [0,.07].forEach((d,k)=>{const det=k?1.06:1;nz(a,t+d,.04,'highpass',3000,.7,.25,.002,out);
+  P.forEach(([f,dec],i)=>tone(a,t+d,f*det*(1+(Math.random()-.5)*.01),dec*(k?.8:1),(i?.12:.22)/(i+1)*(k?.7:1),out))})}
+function sCrunch(){const a=sAC();if(!a)return;const out=master(a,1),t=a.currentTime+.02;
+ tone(a,t,180,.12,.35,out,'sine',90); // укус
+ let x=t;for(let i=0;i<9;i++){x+=.012+Math.random()*.04;nz(a,x,.03+Math.random()*.06,'bandpass',1800+Math.random()*3500,1.2+Math.random(),.5+Math.random()*.4,.002,out)}
+ nz(a,t+.05,.35,'bandpass',900,.8,.12,.01,out); // сочность
+ x=t+.45;for(let i=0;i<4;i++){x+=.13+Math.random()*.06;nz(a,x,.07,'bandpass',1500+Math.random()*1500,1,.18,.003,out)}} // жуём
+const SPIR=['cognac','whisky','vodka','samogon','rum','gin','teq','abs'],WINE=['wine','champ','fort','liq','aperol'];
+function playFor(it){if(S.snd===false)return;try{
+ if(it.k==='set'){const d=DR.find(x=>x.id===it.id)||{};
+  if(it.id==='beer')sPour(2.4);else if(WINE.includes(it.id))sClink('wine');else if(d.c==='shot'||SPIR.includes(it.id))sClink('shot');else sPour(1.4)}
+ else if(it.k==='snack'&&/огур|огір|корнишон|cucumber|pickle/i.test(it.n||''))sCrunch();}catch(e){}}
+function sndUi(){const b=$('#sndB');if(b){b.textContent=S.snd===false?'🔇':'🔊';b.setAttribute('aria-pressed',S.snd!==false)}}
+document.addEventListener('click',e=>{const b=e.target.closest('#sndB');if(!b)return;S.snd=S.snd===false;save();sndUi();if(S.snd)sClink('shot')});
+
 function applyLang(){
  T=L[lang];document.documentElement.lang=lang;document.title=T.title;$('#mf').href=lang==='uk'?'manifest-uk.json':'manifest.json';$('#aat').content=T.title;
  document.querySelectorAll('[data-i]').forEach(el=>{const v=T[el.dataset.i];if(typeof v==='string')el.textContent=v});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('#tMinL').textContent=S.tMin+' '+T.min;
  instText();
- render();tick();renderMusic();
+ render();tick();renderMusic();sndUi();
 }
 
 const itemsOf=sid=>sid?(S.hist.find(x=>x.id===sid)||{items:[]}).items:(S.cur?S.cur.items:[]);
@@ -966,7 +1003,7 @@ function render(){
  renderTCats();
  renderProf();renderMorning();renderHist();showToast(0);renderStat();
 }
-function add(it){if(addTo&&!$('#hed').hidden){const s=S.hist.find(x=>x.id===addTo);if(s){const v=($('#hT')||{}).value;it.ts=setTime(s.end,v);s.items.push(it);afterChange(s.id);return}}
+function add(it){playFor(it);if(addTo&&!$('#hed').hidden){const s=S.hist.find(x=>x.id===addTo);if(s){const v=($('#hT')||{}).value;it.ts=setTime(s.end,v);s.items.push(it);afterChange(s.id);return}}
  if(!S.cur)S.cur={start:Date.now(),items:[]};S.autoMsg=0;it.ts=Date.now();S.cur.la=it.ts;S.cur.items.push(it);save();render()}
 const PAGES=['home','party','morning','hist','toasts','music'];let page='home';
 function showTab(id,fromPop){if(!PAGES.includes(id))id='home';PAGES.forEach(k=>$('#'+k).hidden=k!==id);
