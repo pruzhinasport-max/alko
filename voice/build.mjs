@@ -23,7 +23,7 @@ const out = [], seen = new Set();
 const tts = (sex, kind, t) => {
   let s = t.replace(/\bИк!\s*/gi, '[hiccups] ');
   if (kind === 'toast') { const i = s.search(/[.!?…]\s+\S/); if (i > 0) s = s.slice(0, i + 1) + ' [hiccups]' + s.slice(i + 1); }
-  return (sex === 'm' ? '[drunk] [slurring] ' : '[drunk] [giggles] ') + s;
+  return (sex === 'm' ? '[drunk] ' : '[drunk] [giggles] ') + s;
 };
 const push = (lang, sex, kind, text) => {
   const k = lang + sex + text; if (!text || seen.has(k)) return; seen.add(k); out.push({ lang, sex, kind, text, tts: tts(sex, kind, text) });

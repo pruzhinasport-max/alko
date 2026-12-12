@@ -14,7 +14,7 @@ on:
         description: 'Что озвучить: all — всё, phrase — только фразы, toast — только тосты'
         default: phrase
         type: choice
-        options: [all, phrase, toast, test]
+        options: [all, phrase, toast, test, accent]
       max_credits:
         description: 'Не тратить больше кредитов, чем'
         default: '33000'
@@ -43,6 +43,14 @@ jobs:
           echo "m=$VM" >> "$GITHUB_OUTPUT"; echo "f=$VF" >> "$GITHUB_OUTPUT"
       - name: Тексты
         run: node voice/build.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ударения
+        continue-on-error: true
+        run: |
+          pip install -q ruaccent ukrainian-word-stress
+          python voice/accent.py
       - name: Озвучка
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -50,7 +58,7 @@ jobs:
           VOICE_F: ${{ steps.v.outputs.f }}
           ONLY: ${{ github.event.inputs.only }}
           MAX_CREDITS: ${{ github.event.inputs.max_credits }}
-        run: if [ "$ONLY" = test ]; then node voice/test.mjs; else node voice/gen.mjs; fi
+        run: if [ "$ONLY" = test ]; then node voice/test.mjs; elif [ "$ONLY" = accent ]; then echo "Только ударения, без озвучки"; else node voice/gen.mjs; fi
       - name: Сохранить в репозиторий
         if: always()
         run: |
