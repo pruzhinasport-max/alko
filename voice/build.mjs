@@ -21,7 +21,7 @@ const toc = JSON.parse(html.match(/const TOC=(\{.*?\});\n/)[1].replace(/\\u003c/
 const out = [], seen = new Set();
 // Что реально произносит ElevenLabs v3: пьяная подача через теги (в приложении текст без тегов)
 const tts = (sex, kind, t) => {
-  let s = t.replace(/\bИк!\s*/gi, '[hiccups] ');
+  let s = t.replace(/(^|[\s.…!])ик!\s*/gi, '$1[hiccups] ');
   if (kind === 'toast') { const i = s.search(/[.!?…]\s+\S/); if (i > 0) s = s.slice(0, i + 1) + ' [hiccups]' + s.slice(i + 1); }
   return (sex === 'm' ? '[drunk] ' : '[drunk] [giggles] ') + s;
 };
