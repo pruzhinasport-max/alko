@@ -899,10 +899,16 @@ function sCrunch(){const a=sAC();if(!a)return;const out=master(a,1),t=a.currentT
  let x=t;for(let i=0;i<9;i++){x+=.012+Math.random()*.04;nz(a,x,.03+Math.random()*.06,'bandpass',1800+Math.random()*3500,1.2+Math.random(),.5+Math.random()*.4,.002,out)}
  nz(a,t+.05,.35,'bandpass',900,.8,.12,.01,out); // сочность
  x=t+.45;for(let i=0;i<4;i++){x+=.13+Math.random()*.06;nz(a,x,.07,'bandpass',1500+Math.random()*1500,1,.18,.003,out)}} // жуём
+// файлы звуков пользователя (если файла нет или не загрузился — играет синтез)
+const SF={beer:'snd/beer.mp3'},SB={};
+function sLoad(k){const a=sAC();if(!a||!SF[k]||SB[k])return SB[k];SB[k]=fetch(SF[k]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(x=>new Promise((ok,no)=>a.decodeAudioData(x,ok,no))).catch(()=>null);return SB[k]}
+function playFile(k,fb){const a=sAC(),p=sLoad(k);if(!a||!p){fb();return}let done=false;const to=setTimeout(()=>{if(!done){done=true;fb()}},600);
+ p.then(buf=>{if(done)return;done=true;clearTimeout(to);if(!buf){fb();return}const src=a.createBufferSource();src.buffer=buf;const g=a.createGain();g.gain.value=1;src.connect(g);g.connect(a.destination);src.start()})}
+document.addEventListener('pointerdown',()=>{if(S.snd!==false)Object.keys(SF).forEach(sLoad)},{once:true});
 const SPIR=['cognac','whisky','vodka','samogon','rum','gin','teq','abs'],WINE=['wine','champ','fort','liq','aperol'];
 function playFor(it){if(S.snd===false)return;try{
  if(it.k==='set'){const d=DR.find(x=>x.id===it.id)||{};
-  if(it.id==='beer')sPour(2.4);else if(WINE.includes(it.id))sClink('wine');else if(d.c==='shot'||SPIR.includes(it.id))sClink('shot');else sPour(1.4)}
+  if(it.id==='beer')playFile('beer',()=>sPour(2.4));else if(WINE.includes(it.id))sClink('wine');else if(d.c==='shot'||SPIR.includes(it.id))sClink('shot');else sPour(1.4)}
  else if(it.k==='snack'&&/огур|огір|корнишон|cucumber|pickle/i.test(it.n||''))sCrunch();}catch(e){}}
 function sndUi(){const b=$('#sndB');if(b){b.textContent=S.snd===false?'🔇':'🔊';b.setAttribute('aria-pressed',S.snd!==false)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#sndB');if(!b)return;S.snd=S.snd===false;save();sndUi();if(S.snd)sClink('shot')});
