@@ -14,7 +14,7 @@ on:
         description: 'Что озвучить: all — всё, phrase — только фразы, toast — только тосты'
         default: phrase
         type: choice
-        options: [all, phrase, toast]
+        options: [all, phrase, toast, test]
       max_credits:
         description: 'Не тратить больше кредитов, чем'
         default: '28000'
@@ -50,7 +50,7 @@ jobs:
           VOICE_F: ${{ steps.v.outputs.f }}
           ONLY: ${{ github.event.inputs.only }}
           MAX_CREDITS: ${{ github.event.inputs.max_credits }}
-        run: node voice/gen.mjs
+        run: if [ "$ONLY" = test ]; then node voice/test.mjs; else node voice/gen.mjs; fi
       - name: Сохранить в репозиторий
         if: always()
         run: |

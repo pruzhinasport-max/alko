@@ -1,0 +1,89 @@
+[
+ {
+  "name": "1-Evelon-medlenno",
+  "voice": "mOTbMAOniC3yoEvgo4bi",
+  "model": "eleven_multilingual_v2",
+  "text": "Ста-адия... семь. Ик!... Што-о-ормит, бра-атан... Ну, за нас!",
+  "settings": {
+   "stability": 0.25,
+   "similarity_boost": 0.8,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 0.75
+  }
+ },
+ {
+  "name": "2-Alexei-medlenno",
+  "voice": "AcvYIdxAokX5Ipfbi2t0",
+  "model": "eleven_multilingual_v2",
+  "text": "Ста-адия... семь. Ик!... Што-о-ормит, бра-атан... Ну, за нас!",
+  "settings": {
+   "stability": 0.25,
+   "similarity_boost": 0.8,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 0.75
+  }
+ },
+ {
+  "name": "3-Alexei-pyaniy-v3",
+  "voice": "AcvYIdxAokX5Ipfbi2t0",
+  "model": "eleven_v3",
+  "text": "[drunk] [slurring] Ста-адия... семь. [hiccups] Што-о-ормит, бра-атан... [laughs] Ну, за нас!",
+  "settings": {
+   "stability": 0.0,
+   "similarity_boost": 0.8,
+   "style": 0.6,
+   "use_speaker_boost": true
+  }
+ },
+ {
+  "name": "4-Evelon-pyaniy-v3",
+  "voice": "mOTbMAOniC3yoEvgo4bi",
+  "model": "eleven_v3",
+  "text": "[drunk] [slurring] Ста-адия... семь. [hiccups] Што-о-ормит, бра-атан... [laughs] Ну, за нас!",
+  "settings": {
+   "stability": 0.0,
+   "similarity_boost": 0.8,
+   "style": 0.6,
+   "use_speaker_boost": true
+  }
+ },
+ {
+  "name": "5-Lyan-medlenno",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "model": "eleven_multilingual_v2",
+  "text": "Ой... подход засчитан. Ик! Хорошо пошла-а... Наливай ещё, подруга...",
+  "settings": {
+   "stability": 0.25,
+   "similarity_boost": 0.8,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 0.75
+  }
+ },
+ {
+  "name": "6-Lyan-pyanaya-v3",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "model": "eleven_v3",
+  "text": "[drunk] [giggles] Ой... подход засчитан. [hiccups] Хорошо пошла-а... Наливай ещё, подруга...",
+  "settings": {
+   "stability": 0.0,
+   "similarity_boost": 0.8,
+   "style": 0.6,
+   "use_speaker_boost": true
+  }
+ },
+ {
+  "name": "7-Alexei-pyaniy-v3-ukr",
+  "voice": "AcvYIdxAokX5Ipfbi2t0",
+  "model": "eleven_v3",
+  "text": "[drunk] [slurring] Ста-адія... сім. [hiccups] Што-о-ормить, бра-ате... [laughs] Ну, за нас!",
+  "settings": {
+   "stability": 0.0,
+   "similarity_boost": 0.8,
+   "style": 0.6,
+   "use_speaker_boost": true
+  }
+ }
+]
